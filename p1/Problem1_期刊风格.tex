@@ -1,0 +1,308 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese]{ctexart}
+\usepackage[top=1.76cm,bottom=1.76cm,left=2.25cm,right=2.25cm,headheight=14pt,headsep=4.5mm,footskip=7.5mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,xcolor,fancyhdr,caption,float,setspace,placeins}
+\usepackage{fontspec}
+\usepackage[super,square,sort&compress]{natbib}
+\usepackage[unicode,colorlinks=true,linkcolor=DeepTeal,citecolor=DeepTeal,urlcolor=DeepTeal,bookmarksnumbered]{hyperref}
+
+\setmainfont{Times New Roman}
+\setsansfont{Microsoft YaHei}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{SimHei}
+
+\definecolor{DeepTeal}{HTML}{1F3B4D}
+\definecolor{MutedSlate}{HTML}{394E59}
+\definecolor{RuleLight}{HTML}{93A5AC}
+
+\hypersetup{
+  pdftitle={Problem 1：新闻内容、给定语义特征与点击排序的实证分析},
+  pdfsubject={《高维数据分析》2026 秋季期末项目},
+  pdfkeywords={新闻排序，预训练语义嵌入，奇异值谱分析，成对学习，结构化微调}
+}
+
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{5.5pt}
+\setlength{\textfloatsep}{6.5pt}
+\setlength{\floatsep}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand\theequation{\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}《高维数据分析》期末项目 \textperiodcentered{} Problem 1}
+\fancyhead[R]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}\rightmark}
+\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{start}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}}
+
+\ctexset{
+  section={
+    name={,、},
+    number=\chinese{section},
+    format=\centering\sffamily\bfseries\fontsize{13.5bp}{18bp}\selectfont\color{DeepTeal},
+    beforeskip=9.5bp,
+    afterskip=5bp,
+    aftername={},
+    afterindent=true
+  },
+  subsection={
+    name={（,）},
+    number=\chinese{subsection},
+    format=\sffamily\bfseries\fontsize{12bp}{16bp}\selectfont\color{DeepTeal},
+    indent=1em,
+    beforeskip=7bp,
+    afterskip=3.5bp,
+    aftername={},
+    afterindent=true
+  }
+}
+
+\newcommand{\btxt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\itemp}[2]{\par\noindent\hspace*{2em}\btxt{#1}#2\par}
+\newcommand{\smallnote}{\fontsize{9.5bp}{13.5bp}\selectfont}
+\DeclareCaptionFont{tcap}{\sffamily\bfseries\fontsize{10.5bp}{14bp}\selectfont\color{DeepTeal}}
+\captionsetup{font=tcap,labelsep=quad,skip=4bp,justification=centering}
+\captionsetup[table]{position=top}
+\newcommand{\fignote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{0.98\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newcommand{\tblnote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newenvironment{tbl}[2]{\begin{table}[htbp]\centering\caption{#1}\label{#2}\fontsize{9.5bp}{12.5bp}\selectfont}{\end{table}}
+
+\begin{document}
+\thispagestyle{start}
+
+\begin{center}
+{\sffamily\bfseries\fontsize{16.5bp}{22bp}\selectfont\color{DeepTeal} 新闻内容、给定语义特征与点击排序的实证分析\par}
+\vspace{4bp}
+{\fontsize{11bp}{15bp}\selectfont\color{MutedSlate} 《高维数据分析》2026 秋季期末项目 \textperiodcentered{} Problem 1 专题报告\par}
+\end{center}
+\vspace{4bp}
+
+\begingroup
+\fontsize{10.5bp}{15.5bp}\selectfont
+\noindent\btxt{摘\quad 要}\quad
+面向 MIND-small 新闻点击排序任务，本文严格在附件 \texttt{sample\_split.csv} 指定的开发集（31\,697 次展示、10\,024 名读者，2019 年 11 月 9—14 日）内建立无泄漏的自然日前向时间协议，系统考察新闻内容与点击行为的关系、给定 384 维预训练语义特征（\texttt{all-MiniLM-L6-v2}）的作用与局限，并构建递进式初始排序模型。实证发现：首先，新闻冷启动极为突出，验证日（11 月 13 日，6\,327 次展示）中 44.4\% 的候选曝光与 52.5\% 的真实点击来自训练期从未出现过的新新闻，未见读者占 24.2\%，历史超过 5 条的展示占 83.1\%。其次，内容与点击存在明确关联，历史子类别匹配使点击率由 3.02\% 翻倍至 6.07\%，展示内全历史最大语义余弦相似度（\texttt{cos\_max\_full}）的点击分离度（+0.0541）达到均值余弦（+0.0240）的两倍以上。再次，对 25\,170 篇训练新闻的 384 维协方差谱分解揭示了一个关键的高维统计错位：语义空间的无监督方差高度分散（有效秩 123.32/384，前 32 维仅解释 38.80\% 方差），但展示内点击语义信号高度集中在头部主子空间（前 32 维承载 88.25\% 点击信号，后 320 维占据 43.38\% 方差却贡献不足 9.4\% 信号）。最后，在固定验证集上，仅凭零参数完整历史均值余弦即取得 $\mathrm{nDCG}@10=0.3786$，超过 9 项纯行为成对 $L_2$ 模型（0.3708）；融合行为与 5 项多粒度语义相似度的初始主模型 \texttt{M3b}（14 项特征）达到最优（$\mathrm{AUC}=0.6677$、$\mathrm{MRR}=0.3727$、$\mathrm{nDCG}@5=0.3526$、$\mathrm{nDCG}@10=0.4097$），相对纯行为提升 +0.0390（95\% 读者聚类 CI $[+0.0331,+0.0447]$），而追加静态词数特征（\texttt{M3c}）反致小幅回落（$-0.0024$）。据此，本文提出面向 Problem 2 与 Problem 3 的核心模型选择问题：如何在冻结 384 维预训练匹配与基础行为之上引入可量化的结构化参数适配约束（对角微调与残差低秩微调），并在不同历史范围、读者群体与缩减训练规模下权衡偏差与方差。
+
+\smallskip
+\noindent\btxt{关键词}\quad 新闻排序\quad 预训练语义嵌入\quad 奇异值谱分析\quad 成对学习\quad 结构化参数学习
+\par\endgroup
+
+\section{任务建模、样本范围与评测口径}
+
+\subsection{排序问题与统计推断标准}
+记一次新闻展示（impression）为 $i$，对应读者 $u_i$、展示日期 $t_i$、按时间先后排列的阅读历史序列 $\mathcal{H}_i=(h_{i,1},\dots,h_{i,L_i})$ 以及当次曝光的候选新闻集合 $\mathcal{C}_i=\{c_{i,1},\dots,c_{i,m_i}\}$。记候选 $j\in\mathcal{C}_i$ 的点击标签为 $y_{i,j}\in\{0,1\}$。排序模型的目标是为当次展示内的全部候选输出实值打分 $s_{i,j}$，按得分降序排列，使实际被点击的新闻尽可能位于前列\textsuperscript{[1]}。
+
+排序性能按\btxt{展示级宏平均}计量：先在每次展示内部对全部候选计算指标，再跨展示等权平均。主指标采用前 10 位归一化折损累计增益（$\mathrm{nDCG}@10$），辅助报告曲线下面积（$\mathrm{AUC}$）、平均倒数排名（$\mathrm{MRR}$）与 $\mathrm{nDCG}@5$：
+\begin{equation}
+\mathrm{DCG}@K(i)=\sum_{r=1}^{\min(K,m_i)}\frac{\mathrm{rel}_{i,(r)}}{\log_2(r+1)},\qquad
+\mathrm{nDCG}@K(i)=\frac{\mathrm{DCG}@K(i)}{\mathrm{IDCG}@K(i)},
+\label{eq:ndcg}
+\end{equation}
+其中 $\mathrm{rel}_{i,(r)}\in\{0,1\}$ 为排序后第 $r$ 位候选的点击标签，$\mathrm{IDCG}@K(i)$ 为理想排序下的最大折损增益。为彻底消除原始候选顺序对零参数或常值基线的干扰，得分并列时采用精确期望处理：$\mathrm{AUC}$ 同分对计 $0.5$，$\mathrm{MRR}$ 与 $\mathrm{nDCG}@K$ 取同分区间均匀随机排列的理论期望。
+
+由于同一读者在验证日可能触发多次展示、展示间误差存在读者内相关，所有模型配对增益与子群差异均采用\btxt{读者聚类配对自助法（reader-clustered paired bootstrap）}估计不确定性：以读者为整群有放回重抽样 $2\,000$ 次，保留被抽中读者的全部验证展示，取经验分布的 $2.5\%$ 与 $97.5\%$ 分位数作为 $95\%$ 置信区间（CI）。考察子群异质性时直接对组间差构建聚类 CI，不以两组区间是否重叠代替正式检验。
+
+\subsection{样本范围与严格前向时间协议}
+本文严格遵循附件 \texttt{sample\_split.csv} 的划分口径：全部探索性分析、特征构建、模型拟合与选模均限定在 \texttt{source=train, split=development} 指定的 \btxt{31\,697} 次展示内；\texttt{dev} 包中的 \texttt{E1}（14\,749 次）与 \texttt{E2}（14\,528 次）均发生于 2019 年 11 月 15 日，在整个开发与建模阶段严格锁定，仅待后续最终方案确定后分别评价。
+
+开发集覆盖 2019 年 11 月 9 日至 14 日共 6 个自然日，包含 10\,024 名独立读者、1\,181\,137 次候选曝光与 48\,066 次点击；平均每次展示含 37.26 篇候选、1.516 次点击，整体候选点击率（CTR）为 4.07\%。附件提供的 384 维新闻语义向量（\texttt{sentence-transformers/\allowbreak all-MiniLM-L6-v2}，L2 归一化）在开发集 2\,248\,538 次历史与候选新闻引用中覆盖率为 \btxt{100.00\%}（0 缺失）。
+
+为保证 Problem 1—3 共用同一无泄漏时间底座，我们在开发集内按自然日切分为三段（表~\ref{tab:split}、图~\ref{fig:1}a）：11 月 9—12 日（4 天，19\,321 次展示，61.0\%）作为开发训练集 \texttt{dev\_train}；11 月 13 日（1 天，6\,327 次展示，20.0\%）作为固定验证集 \texttt{dev\_val}；11 月 14 日（1 天，6\,049 次展示，19.1\%）保留为开发内较晚检验集 \texttt{dev\_late}，本节不予触碰，留待 Problem 2 做时间外稳定性检验。
+
+\begin{tbl}{开发样本按自然日切分的构成与基本统计}{tab:split}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+日期（星期） & 样本角色 & 展示次数 & 独立读者数 & 候选曝光数 & 点击数 & CTR（\%） \\
+\midrule
+11/09（六） & \texttt{dev\_train} & 2\,790 & 2\,037 & 107\,606 & 4\,130 & 3.84 \\
+11/10（日） & \texttt{dev\_train} & 2\,983 & 2\,115 & 104\,206 & 4\,430 & 4.25 \\
+11/11（一） & \texttt{dev\_train} & 6\,712 & 4\,305 & 237\,002 & 9\,865 & 4.16 \\
+11/12（二） & \texttt{dev\_train} & 6\,836 & 4\,441 & 239\,536 & 10\,529 & 4.40 \\
+\midrule
+\btxt{训练集小计} & \btxt{\texttt{dev\_train}} & \textbf{19\,321} & \textbf{8\,081} & \textbf{688\,350} & \textbf{28\,954} & \textbf{4.21} \\
+11/13（三） & \btxt{\texttt{dev\_val}} & \textbf{6\,327} & \textbf{4\,220} & \textbf{249\,408} & \textbf{9\,618} & \textbf{3.86} \\
+11/14（四） & \btxt{\texttt{dev\_late}} & \textbf{6\,049} & \textbf{4\,024} & \textbf{243\,379} & \textbf{9\,494} & \textbf{3.90} \\
+\midrule
+\btxt{开发集总计} & \btxt{\texttt{development}} & \textbf{31\,697} & \textbf{10\,024} & \textbf{1\,181\,137} & \textbf{48\,066} & \textbf{4.07} \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad 全部记录严格取自 \texttt{sample\_split.csv} 中的 \texttt{development} 样本。独立读者数在小计与总计行按跨日去重统计，故不等于各日读者数之和。}
+\end{tbl}
+
+对照 \texttt{dev\_val} 与 \texttt{dev\_train} 的重叠结构，可识别出本任务的三个关键场景特征（图~\ref{fig:1}b）：第一，\btxt{新闻冷启动占比极高}，\texttt{dev\_val} 中 44.4\% 的候选曝光（110\,821/249\,408）和 \btxt{52.5\%} 的真实点击（5\,045/9\,618，涉及 3\,866 次展示）发生在训练期从未作为候选出现过的新新闻上；第二，\btxt{未见读者比例可观}，\texttt{dev\_val} 中 75.8\% 的展示（4\,797 次，3\,035 人）来自 \texttt{dev\_train} 出现过的读者（\texttt{seen}），24.2\%（1\,530 次，1\,185 人）来自未见读者（\texttt{unseen}）；第三，\btxt{长历史展示占绝对多数}，全开发集中空历史（$L=0$）仅占 2.2\%（708 次），$1\le L\le 5$ 占 14.7\%（4\,647 次），$6\le L\le 20$ 占 35.5\%（11\,263 次），$L>20$ 占 47.6\%（15\,079 次），合计 83.1\% 的展示会被“仅保留末 5 条历史”截断。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/fig1_sample_and_coldstart.pdf}
+\caption{开发样本时间切分方案与冷启动、未见读者、长历史结构}\label{fig:1}
+\fignote{注\quad （a）按自然日将 31\,697 次开发展示划分为训练、固定验证与开发内较晚检验三段。（b）汇报验证日冷启动新新闻在候选曝光与真实点击中的占比、未见读者占比及开发集历史超过 5 条的展示占比。}
+\end{figure}
+
+\section{新闻内容与点击行为的关系分析}
+
+为防止事后窥探验证集，新闻类别、历史匹配与静态文本特征的点击率统计均在 \texttt{dev\_train}（688\,350 次候选曝光）上完成；展示内配对比较则在 \texttt{dev\_val} 上按同一次展示内部“已点击候选均值减未点击候选均值”计量，以剔除不同展示在候选数、时段与基准点击率上的差异。
+
+\subsection{新闻类别、历史匹配与静态文本的描述性关联}
+在统计各类别表现时，本文区分两个口径：\btxt{曝光占比}指某类新闻的候选曝光次数占 \texttt{dev\_train} 全部候选曝光次数（688\,350 次）的比例，反映平台分发体量；\btxt{点击率（CTR）}指该类新闻的点击次数除以其曝光次数，反映读者在该类新闻上的相对偏好。从 \texttt{dev\_train} 的统计看，新闻内容与点击行为在三个层面呈现明显分化（图~\ref{fig:2}）：
+
+\itemp{1、主类别的曝光占比与点击率明显分化（图~\ref{fig:2}a）。}{\texttt{news}（曝光占比 29.2\%，CTR 4.50\%）曝光占比最高，\texttt{sports}（11.2\%，5.31\%）与 \texttt{finance}（9.6\%，4.23\%）次之；\texttt{tv}（4.6\%，\btxt{6.61\%}）与 \texttt{music}（4.2\%，\btxt{6.58\%}）虽曝光有限，但点击率远超开发集均值（4.07\%）；相比之下，\texttt{travel}（4.8\%，2.66\%）、\texttt{entertainment}（6.2\%，2.92\%）与 \texttt{foodanddrink}（5.9\%，2.92\%）的点击率明显偏低。}
+
+\itemp{2、历史主题匹配带来大幅点击率抬升（图~\ref{fig:2}b）。}{在有阅读历史的展示中，当候选新闻主类别曾出现在读者历史中时，CTR 为 \btxt{4.72\%}，未出现时为 2.87\%（约为 1.64 倍）；当更细粒度的子类别（\texttt{subcategory}）匹配时，CTR 进一步升至 \btxt{6.07\%}，未匹配时仅 3.02\%（达 \btxt{2.01 倍}）。}
+
+\itemp{3、静态文本结构与点击存在边际关联（图~\ref{fig:2}b）。}{含摘要新闻（占全部曝光的 95.6\%）的 CTR 为 4.24\%，缺摘要新闻（占 4.4\%）的 CTR 为 3.46\%；按标题词数分档，标题 $\le 8$ 词（CTR 3.74\%）与 9—11 词（CTR 3.64\%）偏低，12—14 词（CTR 5.14\%）与 $\ge 15$ 词（CTR 5.02\%）明显更高。不过，标题长度与点击率的相关性往往混杂了频道来源与编辑排版风格，其真实排序价值仍须通过时间外验证加以检验。}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/fig2_content_click_eda.pdf}
+\caption{新闻类别曝光与点击率分化及历史匹配、静态文本特征对比}\label{fig:2}
+\fignote{注\quad 统计基于 \texttt{dev\_train}（11 月 9—12 日，688\,350 次候选曝光）。（a）虚线为开发集平均 CTR（4.07\%）。（b）主/子类别匹配统计限定于阅读历史非空的展示。}
+\end{figure}
+
+\subsection{展示内配对比较：行为热度与语义相似度的分离度}
+表~\ref{tab:paired} 汇报了 \texttt{dev\_val} 上各行为与语义特征的展示内配对差（点击均值减未点击均值）及其 95\% 读者聚类 CI。所有指标的配对差均严格为正且区间远离零：前向平滑流行度 \texttt{pop\_logit} 的配对差达 +0.1507，历史主/子类别占比为 +0.0578 与 +0.0322；五项 384 维语义余弦相似度均为正，且\btxt{最大值聚合（\texttt{cos\_max\_full} = +0.0541，\texttt{cos\_max5} = +0.0432）的展示内分离度达到均值聚合（\texttt{cos\_full\_mean} = +0.0240）的两倍以上}（图~\ref{fig:3}b）。上述结果属于给定曝光日志中的观察相关性，受原始推荐位次、时效与读者自我选择混杂，不作因果推断。
+
+\begin{tbl}{固定验证集 \texttt{dev\_val} 上各内容与行为特征的展示内配对差}{tab:paired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+特征名称 & 统计口径 & 展示内配对差 & 95\% 读者聚类 CI & 适用展示数 \\
+\midrule
+\texttt{pop\_logit} & 前向平滑新闻 CTR 的 logit & +0.1507 & $[+0.1378,\,+0.1627]$ & 6\,327 \\
+\texttt{hist\_cat\_frac} & 候选主类别在历史中的占比 & +0.0578 & $[+0.0527,\,+0.0627]$ & 6\,168 \\
+\texttt{hist\_sub\_frac} & 候选子类别在历史中的占比 & +0.0322 & $[+0.0293,\,+0.0351]$ & 6\,168 \\
+\texttt{cos\_full\_mean} & 384 维语义：与全历史均值余弦 & +0.0240 & $[+0.0227,\,+0.0252]$ & 6\,168 \\
+\texttt{cos\_last5\_mean} & 384 维语义：与末 5 条均值余弦 & +0.0249 & $[+0.0233,\,+0.0265]$ & 6\,168 \\
+\texttt{cos\_last1} & 384 维语义：与末 1 条余弦 & +0.0246 & $[+0.0217,\,+0.0276]$ & 6\,168 \\
+\texttt{cos\_max5} & 384 维语义：与近 5 条最大余弦 & +0.0432 & $[+0.0403,\,+0.0461]$ & 6\,168 \\
+\texttt{cos\_max\_full} & 384 维语义：与全历史最大余弦 & \textbf{+0.0541} & $\mathbf{[+0.0512,\,+0.0569]}$ & 6\,168 \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad \texttt{pop\_logit} 取先验 $\pi_0=0.04$、伪计数 $m=20$，仅由 \texttt{dev\_train} 累计统计。区间由 2\,000 次读者整群自助重抽样获得。}
+\end{tbl}
+
+\section{给定 384 维语义特征的作用与局限}
+
+为从高维统计视角诊断给定预训练向量 \texttt{all-MiniLM-L6-v2} 的内在几何结构，我们在 \texttt{dev\_train} 涉及的 $N_{\text{news}}=25\,170$ 篇新闻上，对中心化向量矩阵 $\tilde{\mathbf{E}}\in\mathbb{R}^{N_{\text{news}}\times 384}$ 计算协方差矩阵的特征分解 $\widehat{\boldsymbol{\Sigma}}=\frac{1}{N_{\text{news}}}\tilde{\mathbf{E}}^\top\tilde{\mathbf{E}}=\sum_{k=1}^{384}\lambda_k \mathbf{v}_k \mathbf{v}_k^\top$（$\lambda_1\ge\dots\ge\lambda_{384}\ge 0$），并按主轴将 \texttt{dev\_train} 展示内的点击语义信号精确分解：
+\begin{equation}
+\Delta_k = \frac{1}{N_{\text{hist}}}\sum_{i:\,L_i>0}(\bar{\mathbf{h}}_i^\top \mathbf{v}_k)\big((\bar{\mathbf{e}}_i^{+}-\bar{\mathbf{e}}_i^{-})^\top \mathbf{v}_k\big),\qquad
+\sum_{k=1}^{384}\Delta_k = \frac{1}{N_{\text{hist}}}\sum_{i:\,L_i>0}\bar{\mathbf{h}}_i^\top(\bar{\mathbf{e}}_i^{+}-\bar{\mathbf{e}}_i^{-}),
+\label{eq:spectrum}
+\end{equation}
+其中 $\bar{\mathbf{h}}_i$ 为读者完整历史均值向量，$\bar{\mathbf{e}}_i^{+}$ 与 $\bar{\mathbf{e}}_i^{-}$ 分别为同展示已点击与未点击候选的均值向量。式~\eqref{eq:spectrum} 将冻结余弦相似度的总点击区分度拆解到 384 个正交主轴上，结果见图~\ref{fig:3}a。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/fig3_embedding_spectrum.pdf}
+\caption{给定 384 维语义特征的谱结构与聚合粒度诊断}\label{fig:3}
+\fignote{注\quad （a）按 \texttt{dev\_train}（25\,170 篇新闻）协方差特征值降序，比较前 $k$ 个主成分的无监督累计方差解释率与展示内点击语义信号累计占比。（b）固定验证集 \texttt{dev\_val} 上五种语义相似度聚合口径的展示内配对差及 95\% 读者聚类 CI。}
+\end{figure}
+
+\subsection{给定语义特征的核心作用}
+\itemp{1、100\% 覆盖与冷启动穿透力。}{无需历史点击日志或新闻 ID 共现，即可直接为验证日贡献 52.5\% 点击的新新闻和 24.2\% 的未见读者生成连续语义表示。}
+
+\itemp{2、强零样本排序基准。}{零参数完整历史均值余弦（\texttt{M1c}）在 \texttt{dev\_val} 上取得 $\mathrm{nDCG}@10=0.3786$、$\mathrm{AUC}=0.6390$，超过 9 项纯行为监督模型 \texttt{M2b}（0.3708、0.6207）。}
+
+\itemp{3、捕捉连续细粒度语义。}{弥补离散主/子类别标签过粗的缺陷，与行为热度形成强互补。}
+
+\subsection{给定语义特征的关键局限}
+\itemp{1、“无监督高有效秩”与“有监督点击信号高度集中”的错位（图~\ref{fig:3}a）。}{中心化协方差总方差为 0.9466，有效秩 $\operatorname{PR}=(\sum\lambda_k)^2/\sum\lambda_k^2=\mathbf{123.32/384}$，前 16、32、64、128 个主成分分别仅解释 25.88\%、38.80\%、56.62\% 与 77.79\% 的无监督方差；然而展示内点击信号高度集中在头部主轴——前 5 维即占 56.50\%，前 16 维占 75.87\%，前 32 维占 \btxt{88.25\%}，前 64 维达 90.63\%。后 320 个尾部方向占据 \btxt{43.38\%} 的向量能量，却仅贡献不足 \btxt{9.4\%} 的点击信号。直接计算等权内积 $\bar{\mathbf{h}}_i^\top\mathbf{e}_j$ 对所有方向一视同仁，必然将大量与点击无关的尾部噪声混入打分；而简单无监督 PCA 截断又会舍弃高有效秩空间中的细粒度语义。}
+
+\itemp{2、均值池化稀释多兴趣并掩盖时间层次。}{读者通常同时关注多个主题，算术平均会拉平局部强匹配，图~\ref{fig:3}b 中 \texttt{cos\_max\_full}（展示内配对差 +0.0541）远高于 \texttt{cos\_full\_mean}（+0.0240）即为一证；同时零参数 \texttt{cos\_last5\_mean}（$\mathrm{nDCG}@10=0.3599$）显著弱于 \texttt{cos\_full\_mean}（0.3786），表明长历史包含大量长期偏好信息。}
+
+\itemp{3、缺乏行为上下文与空历史失效。}{语义向量不感知新闻热度、曝光疲劳与已读去重，且在空历史（$L=0$）下退化为常值。}
+
+\itemp{4、高维适配的参数膨胀风险。}{若直接在 384 维空间自由学习双线性矩阵 $\mathbf{W}\in\mathbb{R}^{384\times 384}$（147\,456 参），在 19\,321 次训练展示（尤其是 Problem 3 缩减至 15\% 即 2\,898 次展示）下极易高方差过拟合，必须引入低复杂度结构约束。}
+
+\section{初始排序模型构建与开发结果}
+
+\subsection{特征分组与成对正则化学习}
+在严格前向防泄漏协议下构建三组特征（\texttt{dev\_train} 当日仅用更早日期统计，无记录回退至 $\pi_0=0.04$；\texttt{dev\_val} 用全部 \texttt{dev\_train} 统计）：
+
+\itemp{1、行为组（9 项）：}{含新闻热度（\texttt{pop\_logit}）、对数曝光次数（\texttt{pop\_log\_exp}）、主类别热度（\texttt{cat\_logit}）、子类别热度（\texttt{sub\_logit}）、历史主类别占比（\texttt{hist\_cat\_frac}）、历史子类别占比（\texttt{hist\_sub\_frac}）、末条主类别匹配（\texttt{last\_cat\_match}）、末条子类别匹配（\texttt{last\_sub\_match}）与重复阅读指示（\texttt{repeat\_news}）。}
+
+\itemp{2、语义组（5 项）：}{含前述五种 384 维余弦相似度，即全历史均值（\texttt{cos\_full\_mean}）、末 5 条均值（\texttt{cos\_last5\_mean}）、末 1 条（\texttt{cos\_last1}）、近 5 条最大（\texttt{cos\_max5}）与全历史最大（\texttt{cos\_max\_full}）。}
+
+\itemp{3、静态文本组（3 项）：}{含对数标题词数（\texttt{log\_title\_words}）、对数摘要词数（\texttt{log\_abs\_words}）与是否含摘要（\texttt{has\_abstract}）。}
+
+排序模型采用无截距 $L_2$ 正则化成对 Logistic 目标。对 \texttt{dev\_train} 中每个点击候选随机不放回抽取至多 5 个同展示未点击候选，共得 134\,488 对特征差分 $\mathbf{d}_k=\mathbf{x}_{i,j^{+}}-\mathbf{x}_{i,j^{-}}$，按训练集标准差缩放为 $\tilde{\mathbf{d}}_k$ 后对称构造 $(\tilde{\mathbf{d}}_k,1)$ 与 $(-\tilde{\mathbf{d}}_k,0)$，求解
+\begin{equation}
+\min_{\mathbf{w}}\ \sum_{k=1}^{N_{\text{pair}}}\log\!\left\{1+\exp(-\mathbf{w}^\top \tilde{\mathbf{d}}_k)\right\}+\frac{1}{2C}\|\mathbf{w}\|_2^2,\qquad s(i,j)=\hat{\mathbf{w}}^\top \tilde{\mathbf{x}}_{i,j}.
+\label{eq:pairwise}
+\end{equation}
+各监督模型在 $C\in\{0.001,0.01,0.1,1.0\}$ 上独立按验证集 $\mathrm{nDCG}@10$ 择优，推理评价保留全部候选。
+
+\subsection{开发集结果、消融证据与机制分解}
+表~\ref{tab:models} 与图~\ref{fig:4}a 展示了 9 个递进模型的验证集表现。各监督模型在 $C$ 网格内的 $\mathrm{nDCG}@10$ 极差均小于 $0.0005$（\texttt{M3b} 仅 $0.00012$），排除了偶然超参数选择的影响。
+
+\begin{tbl}{固定验证集 \texttt{dev\_val}（2019-11-13，N = 6\,327）上各初始排序模型的表现}{tab:models}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+编号 & 特征构成说明 & 参数数 & 最优 $C$ & AUC & MRR & nDCG@5 & nDCG@10 \\
+\midrule
+\texttt{M0} & 前向平滑流行度（\texttt{pop\_logit}） & 0 & — & 0.5680 & 0.2904 & 0.2675 & 0.3233 \\
+\texttt{M1a} & 零参数：末 5 条 384 维均值余弦 & 0 & — & 0.6106 & 0.3236 & 0.3024 & 0.3599 \\
+\texttt{M1b} & 零参数：全历史 384 维最大余弦 & 0 & — & 0.6376 & 0.3397 & 0.3170 & 0.3758 \\
+\texttt{M1c} & 零参数：全历史 384 维均值余弦 & 0 & — & 0.6390 & 0.3391 & 0.3207 & 0.3786 \\
+\midrule
+\texttt{M2a} & 纯语义 5 项相似度（成对 $L_2$） & 5 & 0.001 & 0.6457 & 0.3486 & 0.3279 & 0.3866 \\
+\texttt{M2b} & 纯行为 9 项特征（成对 $L_2$） & 9 & 0.01 & 0.6207 & 0.3374 & 0.3167 & 0.3708 \\
+\texttt{M3a} & 行为（9）+ 单一均值余弦（1） & 10 & 0.1 & 0.6582 & 0.3611 & 0.3411 & 0.3996 \\
+\btxt{\texttt{M3b}} & \btxt{初始主模型：行为（9）+ 语义（5）} & \textbf{14} & \textbf{0.1} & \textbf{0.6677} & \textbf{0.3727} & \textbf{0.3526} & \textbf{0.4097} \\
+\texttt{M3c} & 扩展对照：行为 + 语义 + 静态（3） & 17 & 0.001 & 0.6617 & 0.3705 & 0.3483 & 0.4073 \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad 指标均为 6\,327 次验证展示的宏平均，得分相同时采用精确期望破并列。}
+\end{tbl}
+
+结合表~\ref{tab:models}、表~\ref{tab:hist} 与图~\ref{fig:4}b，主要发现归纳如下：
+
+\itemp{1、行为与 384 维语义高度互补。}{\texttt{M3b}（14 项）在四项指标上全部居首（$\mathrm{AUC}=0.6677$、$\mathrm{nDCG}@10=0.4097$），相对纯行为 \texttt{M2b} 净增 \btxt{+0.0390}（95\% 聚类 CI $[+0.0331,+0.0447]$），相对零参数余弦 \texttt{M1c} 净增 \btxt{+0.0312}（$[+0.0262,+0.0364]$）。}
+
+\itemp{2、多粒度语义聚合显著胜出。}{由单一均值余弦 \texttt{M3a}（0.3996）扩展至 5 项语义相似度 \texttt{M3b}（0.4097），$\mathrm{nDCG}@10$ 提高 \btxt{+0.0102}（$[+0.0068,+0.0137]$）。\texttt{M3b} 标准化系数前四位依次为 \texttt{cos\_full\_mean}（+0.4324）、\texttt{cos\_max\_full}（+0.3661）、\texttt{pop\_logit}（+0.3480）与 \texttt{hist\_sub\_frac}（+0.2193）；\texttt{repeat\_news}（$-0.1510$）与 \texttt{pop\_log\_exp}（$-0.1143$）呈显著负权重，分别刻画已读排斥与老新闻曝光疲劳。}
+
+\itemp{3、静态长度特征未带来正向时间外增量。}{加入标题/摘要长度的 \texttt{M3c} 相对 \texttt{M3b} 反而小幅下降 $-0.0024$（95\% CI $[-0.0052,+0.0003]$），$\mathrm{AUC}$ 亦由 0.6677 降至 0.6617。因预训练向量已编码标题与摘要文本，且长度分布易受单日编辑结构漂移影响，本文冻结更简洁、表现更优的 \btxt{\texttt{M3b}（14 项，$C=0.1$）} 作为初始排序基线。}
+
+\itemp{4、机制分解（图~\ref{fig:4}b、表~\ref{tab:hist}）。}{第一，在含冷启动点击展示（$N=3\,866$）上，\texttt{M3b - M2b} 为 +0.0287（$[+0.0215,+0.0361]$）；在仅点击热启动老新闻的展示（$N=2\,461$）上，\texttt{M2b} 受曝光疲劳负权重拖累跌至 0.3246，\texttt{M3b} 凭借语义匹配将其抬升至 0.3797，净增高达 \btxt{+0.0551}（$[+0.0462,+0.0641]$，冷热组差 $-0.0263$，CI $[-0.0381,-0.0147]$），说明语义特征在“热度/新鲜度失效”时同样发挥关键救场作用。第二，\texttt{unseen} 读者增益（+0.0450，$[+0.0331,+0.0571]$）在点估计上高于 \texttt{seen} 读者（+0.0371，$[+0.0303,+0.0437]$），但组间差 +0.0079 的 95\% CI $[-0.0061,+0.0214]$ 包含零，单日验证尚不足以断言读者组间异质性显著。第三，按历史长度分层（表~\ref{tab:hist}），空历史（$L=0$）无语义增益，而 $L\ge 1$ 各层均显著为正，并在 6—20 条与 $>20$ 条长历史层达到峰值（+0.0407、+0.0418）。}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/fig4_p1_initial_models.pdf}
+\caption{固定验证集上的初始排序表现与 384 维语义增益机制分解}\label{fig:4}
+\fignote{注\quad （a）8 个递进模型在 \texttt{dev\_val} 上的宏平均 $\mathrm{nDCG}@10$，括号内为 $\mathrm{AUC}$，珊瑚色标注选定的初始主模型 \texttt{M3b}。（b）\texttt{M3b - M2b} 在不同子群上的 $\Delta\mathrm{nDCG}@10$ 点估计与 95\% 读者聚类 CI。}
+\end{figure}
+
+\begin{tbl}{固定验证集按历史长度分层的排序表现（$\mathrm{nDCG}@10$）}{tab:hist}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+历史长度分组 & 展示数 & \texttt{M2b}（纯行为） & \texttt{M1c}（零参余弦） & \texttt{M3b}（初始主模型） & \texttt{M3b - M2b}（95\% 聚类 CI） \\
+\midrule
+$L=0$（空历史） & 159 & 0.2660 & 0.2521 & 0.2613 & $-0.0047\ [-0.0127,\,+0.0026]$ \\
+$1\le L\le 5$ & 955 & 0.3985 & 0.4123 & 0.4319 & $+0.0334\ [+0.0168,\,+0.0489]$ \\
+$6\le L\le 20$ & 2\,146 & 0.3830 & 0.3958 & 0.4236 & $+0.0407\ [+0.0307,\,+0.0504]$ \\
+$L>20$ & 3\,067 & 0.3590 & 0.3625 & 0.4008 & $+0.0418\ [+0.0334,\,+0.0497]$ \\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+\section{值得进一步研究的模型选择问题}
+
+初始主模型 \texttt{M3b} 虽将验证集 $\mathrm{nDCG}@10$ 推至 0.4097，但仅将 384 维预训练向量压缩为 5 个冻结等权的标量余弦相似度，未能利用图~\ref{fig:3}a 揭示的核心高维结构——即点击相关语义信号高度集中在头部主子空间，而尾部 320 维承载了 43.38\% 的无关噪声方差。
+
+结合课程第十四讲“从预训练到结构化微调”思想（$\theta=\theta_0+\Delta\theta$），本文提出贯穿 Problem 2 与 Problem 3 的核心模型选择问题：\btxt{在 \texttt{M3b} 的基础行为特征与冻结预训练内积 $\mathbf{h}_u^\top\mathbf{e}_j$ 之上，应如何对高维语义匹配映射 $\mathbf{W}=\mathbf{I}+\Delta\mathbf{W}$ 及全局内容先验 $\mathbf{v}^\top\mathbf{e}_j$ 施加可量化的结构约束，并合理利用阅读历史？} 具体可沿以下复杂度谱展开对照：（1）\btxt{L0（冻结基线 \texttt{M3b}）}：$\Delta\mathbf{W}=\mathbf{0}$；（2）\btxt{L1（内容先验微调）}：仅学 384 维全局内容点击偏置 $\mathbf{v}^\top\mathbf{e}_j$，区分“热门主题偏置”与“个性化交互”；（3）\btxt{L2（对角小幅微调）}：$\Delta\mathbf{W}=\operatorname{diag}(\boldsymbol{\delta})$ 加 $L_2$ 惩罚，按维重加权以抑制尾部噪声；（4）\btxt{L3（残差低秩适配）}：$\Delta\mathbf{W}=\mathbf{U}\mathbf{V}^\top$，显式约束 $\operatorname{rank}(\Delta\mathbf{W})\le r$（$r\in\{4,8,16,32,64\}$）与 Frobenius 范数惩罚（并与无监督 PCA 截断对照）。Problem 2 将考察该复杂度谱在完整历史与末 5 条历史、已见与未见读者及开发内较晚日（11 月 14 日）上的稳定性；Problem 3 则将训练展示依次缩减至 35\%（6\,762 条）与 15\%（2\,898 条），检验高维小样本下原有的结构选择是否因方差膨胀而失效，以及降秩、增强正则或早停能否有效改善泛化表现。
+
+\vspace{2pt}
+\begingroup
+\fontsize{9.5bp}{13bp}\selectfont
+\noindent{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont\color{DeepTeal}参考文献}\par\nopagebreak\vspace{2pt}
+\noindent [1]\enspace WU F, QIAO Y, CHEN J H, et al. MIND: A Large-scale Dataset for News Recommendation[C]//Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. 2020: 3597--3606.
+\endgroup
+
+\end{document}

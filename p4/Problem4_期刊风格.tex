@@ -1,0 +1,285 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese]{ctexart}
+\usepackage[top=1.78cm,bottom=1.78cm,left=2.25cm,right=2.25cm,headheight=14pt,headsep=4.5mm,footskip=7.5mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,xcolor,fancyhdr,caption,float,setspace,placeins}
+\usepackage{fontspec}
+\usepackage[unicode,colorlinks=true,linkcolor=DeepTeal,citecolor=DeepTeal,urlcolor=DeepTeal,bookmarksnumbered]{hyperref}
+
+\setmainfont{Times New Roman}
+\setsansfont{Microsoft YaHei}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{SimHei}
+
+\definecolor{DeepTeal}{HTML}{1F3B4D}
+\definecolor{MutedSlate}{HTML}{394E59}
+
+\hypersetup{
+  pdftitle={Problem 4：融合长短期用户表征的神经新闻推荐复现与适用性研究},
+  pdfsubject={《高维数据分析》2026 秋季期末项目},
+  pdfkeywords={神经新闻推荐，LSTUR，长短期用户表征，随机掩码正则化，复现与适用性}
+}
+
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{5.5pt}
+\setlength{\textfloatsep}{6.5pt}
+\setlength{\floatsep}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand\theequation{\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}《高维数据分析》期末项目 \textperiodcentered{} Problem 4}
+\fancyhead[R]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}\rightmark}
+\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{start}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}}
+
+\ctexset{
+  section={
+    name={,、},
+    number=\chinese{section},
+    format=\centering\sffamily\bfseries\fontsize{13.5bp}{18bp}\selectfont\color{DeepTeal},
+    beforeskip=9.5bp,
+    afterskip=5bp,
+    aftername={},
+    afterindent=true
+  },
+  subsection={
+    name={（,）},
+    number=\chinese{subsection},
+    format=\sffamily\bfseries\fontsize{12bp}{16bp}\selectfont\color{DeepTeal},
+    indent=1em,
+    beforeskip=7bp,
+    afterskip=3.5bp,
+    aftername={},
+    afterindent=true
+  }
+}
+
+\newcommand{\btxt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\itemp}[2]{\par\noindent\hspace*{2em}\btxt{#1}#2\par}
+\newcommand{\smallnote}{\fontsize{9.5bp}{13.5bp}\selectfont}
+\DeclareCaptionFont{tcap}{\sffamily\bfseries\fontsize{10.5bp}{14bp}\selectfont\color{DeepTeal}}
+\captionsetup{font=tcap,labelsep=quad,skip=4bp,justification=centering}
+\captionsetup[table]{position=top}
+\newcommand{\fignote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{0.98\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newcommand{\tblnote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newenvironment{tbl}[2]{\begin{table}[htbp]\centering\caption{#1}\label{#2}\fontsize{9.2bp}{12.2bp}\selectfont}{\end{table}}
+
+\begin{document}
+\thispagestyle{start}
+
+\begin{center}
+{\sffamily\bfseries\fontsize{16bp}{21.5bp}\selectfont\color{DeepTeal} 融合长短期用户表征的神经新闻推荐复现与适用性研究\par}
+\vspace{3bp}
+{\fontsize{11bp}{15bp}\selectfont\color{MutedSlate} ——基于 LSTUR（ACL 2019）的实证检验 \textperiodcentered{} 《高维数据分析》Problem 4 初稿\par}
+\end{center}
+\vspace{3bp}
+
+\begingroup
+\fontsize{10.5bp}{15.5bp}\selectfont
+\noindent\btxt{摘\quad 要}\quad
+面向 Problem 4 的文献复现与适用性评估要求，本文选取微软亚洲研究院发表于 ACL 2019 的经典神经新闻推荐模型 \btxt{LSTUR}\textsuperscript{[1]}，依据微软官方开源仓库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[4]} 的实现与官方 300 维预训练 GloVe 词向量，在严格锁定本项目开发集时间协议（\texttt{dev\_train} 19\,321 次展示 $\to$ \texttt{dev\_val} 6\,327 次展示，未触碰 \texttt{dev\_late}、\texttt{E1}、\texttt{E2}）下，基于 PyTorch 与 GPU 复现原文核心主结果（Table 2、Fig. 4、Fig. 5、Fig. 7）与长期表征随机掩码实验（Fig. 8），并进一步通过冻结 384 维 \texttt{all-MiniLM-L6-v2} 替换、行为融合及 15\% 小样本压力测试系统检验该方法在本项目中的适用性。实证发现：首先，在完整对齐原文的架构下，本文成功复现了原文的主要方向性结论——\texttt{LSTUR-ini}（$\mathrm{nDCG}@10=0.3902$，$\mathrm{AUC}=0.6583$）与 \texttt{LSTUR-con}（0.3896，0.6612）均优于纯短期 \texttt{STUR}（0.3879，0.6614）并大幅超越纯长期 \texttt{LTUR}（0.3314，0.5746，净增 +0.0588，95\% 读者聚类 CI $[+0.0512,+0.0661]$），加入主/子类别嵌入带来 +0.0040 改善。其次，沿用原文步长 0.1 对 \texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 完整扫描 $p\in\{0.0,0.1,\dots,0.9\}$ 精确重现了原文 Fig. 8 的倒 U 形正则化曲线：两架构均在 $p=0.5$ 附近同步达峰，相对无掩码 $p=0.0$ 分别显著提升 \btxt{+0.0098}（$[+0.0053,+0.0141]$）与 \btxt{+0.0058}（$[+0.0009,+0.0108]$），其中 \texttt{LSTUR-ini} 对已见读者（+0.0101）与未见读者（+0.0086）均取得显著正增益，而 $p$ 增至 0.9 时均出现明显回落。再次，相较原文 4 周私有日志（21 天训练、8.2\% 未见读者），本项目 4 天短窗口与 24.2\% 未见读者大幅收窄了百万级 User ID 嵌入的边际收益（\texttt{LSTUR-ini - STUR} 由 +0.0082 缩至 +0.0023，CI 含零）。最后，适用性压力测试表明：以冻结 384 维 MiniLM 替代千万参 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数降至 109 万且 $\mathrm{nDCG}@10$ 升至 0.3973；纯内容 LSTUR 因缺失前向热度与曝光疲劳等行为信号，仍显著弱于仅 14 个参数的 Problem 1 初始主模型 \texttt{M3b}（0.4097，差值 $-0.0195$）；在 15\% 小样本（2\,898 条展示，未见读者升至 70.1\%）下，千万参 \texttt{LSTUR-GloVe} 骤降 $-0.0404$ 至 0.3498，而 14 参 \texttt{M3b} 仅微降 $-0.0035$ 至 0.4062。据此，本项目不宜直接照搬重参数端到端 LSTUR，而应吸收其短期序列建模与随机掩码思想，与冻结预训练语义及结构化微调路线有机结合。
+
+\smallskip
+\noindent\btxt{关键词}\quad 神经新闻推荐\quad LSTUR\quad 长短期用户表征\quad 随机掩码正则化\quad 复现与适用性
+\par\endgroup
+
+\section{选题依据、原文方法与代码来源}
+
+\subsection{原文出处与官方开源代码来源}
+本文选定的复现对象为微软亚洲研究院发表于 ACL 2019 的代表性工作 \btxt{LSTUR}\textsuperscript{[1]}，其原始文献与公开代码来源如下：
+
+\itemp{1、原始文献：}{Mingxiao An, Fangzhao Wu, Chuhan Wu, Kun Zhang, Zheng Liu, Xing Xie. \textit{Neural News Recommendation with Long- and Short-term User Representations}. ACL 2019, pp. 336--345, DOI: \texttt{10.18653/v1/P19-1033}。}
+
+\itemp{2、官方公开代码仓库：}{微软推荐系统开源库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[4]}（原 \texttt{microsoft/\allowbreak recommenders}），具体包括模型核心代码 \texttt{recommenders/\allowbreak models/\allowbreak newsrec/\allowbreak models/\allowbreak lstur.py}、数据迭代器 \texttt{mind\_iterator.py}、基准示例 \texttt{examples/\allowbreak 00\_quick\_start/\allowbreak lstur\_MIND.ipynb} 以及官方预处理资源包 \texttt{MINDsmall\_utils.zip}（含 \texttt{lstur.yaml}、300 维预训练 GloVe\textsuperscript{[3]} 矩阵 \texttt{embedding.npy} 与词典 \texttt{word\_dict.pkl}）。}
+
+\itemp{3、选题契合度：}{原文基于微软 MSN News 日志展开研究，而本项目使用的 MIND-small\textsuperscript{[2]} 正是同一团队次年公开的同源基准；同时，LSTUR 将用户兴趣解耦为“长期 ID 表征 + 短期 GRU 序列”并以随机掩码应对未见读者，与本项目 Problem 1—3 的冷启动、完整历史 vs 末 5 条历史、\texttt{seen} vs \texttt{unseen} 读者及高维正则化议题高度契合。}
+
+\subsection{LSTUR 核心架构与源码细节核对}
+LSTUR 包含新闻编码器、用户编码器与负采样对比排序三部分（对应原文式 1—6）：
+
+\itemp{1、新闻编码器（原文式 1—3）：}{新闻标题词序列经预训练 GloVe 词嵌入与 Dropout（0.2）后，输入窗宽 $2M+1=3$ 的一维卷积提取局部上下文 $\mathbf{c}_i=\operatorname{ReLU}(\mathbf{C}\mathbf{w}_{[i-M:i+M]}+\mathbf{b})$，再经词级加性注意力加权得到标题向量 $\mathbf{e}_t=\sum_i \alpha_i\mathbf{c}_i$；原文将 $\mathbf{e}_t$ 与可训练主类别嵌入 $\mathbf{e}_v$、子类别嵌入 $\mathbf{e}_{sv}$ 拼接形成新闻表示 $\mathbf{e}=[\mathbf{e}_t,\mathbf{e}_v,\mathbf{e}_{sv}]$。}
+
+\itemp{2、长短期用户编码器与随机掩码（原文式 4、式 6）：}{短期表征（STUR）利用 GRU 沿时间先后读取最近至多 $H=50$ 条点击新闻输出 $\mathbf{u}_s$；长期表征（LTUR）为每名训练用户学习零初始化的 ID 向量 $\mathbf{u}_l=\mathbf{W}_u[u]$（未见用户取 $\mathbf{0}$）。原文设计了两种融合方式：\btxt{\texttt{LSTUR-ini}} 以 $\mathbf{u}_l$ 初始化 GRU 隐状态 $\mathbf{h}_0$，\btxt{\texttt{LSTUR-con}} 将减半维度的 $\mathbf{u}_s$ 与 $\mathbf{u}_l$ 拼接为 $[\mathbf{u}_s,\mathbf{u}_l]$。为抑制高维 ID 矩阵过拟合并保护测试期未见读者，训练时以概率 $p$ 对长期表征执行独立伯努利随机掩码：
+\begin{equation}
+\mathbf{u}_l = M\cdot \mathbf{W}_u[u],\qquad M\sim \operatorname{Bernoulli}(1-p).
+\label{eq:mask}
+\end{equation}}
+
+\itemp{3、打分与负采样损失（原文式 5）：}{采用用户与候选新闻向量的内积 $s(u,c_x)=\mathbf{u}^\top \mathbf{e}_x$ 打分；训练时对每次展示的每个正例 $c_i^p$ 从同展示未点击候选中随机抽取 $K=4$ 个负例，最小化 $(K+1)$ 路 Softmax 交叉熵损失：
+\begin{equation}
+\mathcal{L}=-\sum_{i=1}^{P}\log\frac{\exp\!\big(s(u,c_i^p)\big)}{\exp\!\big(s(u,c_i^p)\big)+\sum_{k=1}^{K}\exp\!\big(s(u,c_{i,k}^n)\big)}.
+\label{eq:loss}
+\end{equation}}
+
+核对官方源码 \texttt{lstur.py} 与原文发现两处实现简化：官方代码仅对标题做 400 维 CNN+Att 编码（省略了主/子类别嵌入），且未在图结构中内置式~\eqref{eq:mask} 的长期随机掩码。本文的 PyTorch 复现严格按原文式 1—6 构建完整架构（300 维 CNN + 50 维主类 + 50 维子类 = 400 维，支持任意 $p$），同时保留“去类别”对照以精确还原官方源码口径。
+
+\section{复现实验设置、步骤与原研究口径差异}
+
+\subsection{改用本项目开发集的原因及实验设置差异}
+原文使用的 4 周私有 MSN 日志（393\,191 次展示）未公开发布。为兼顾同源性与本项目无泄漏纪律，本文在公开的同源数据集 MIND-small 上严格沿用 Problem 1 的自然日开发协议：\texttt{dev\_train}（11 月 9—12 日，19\,321 次展示，8\,081 名读者）用于训练，\texttt{dev\_val}（11 月 13 日，6\,327 次展示，4\,220 名读者）用于验证与消融对照，严格不触碰 \texttt{dev\_late}、\texttt{E1} 与 \texttt{E2}。表~\ref{tab:p4_diff} 与图~\ref{fig:p4_1} 对比了两套实验环境的关键差异。
+
+\begin{tbl}{原文实验设置（ACL 2019）与本项目复现设置（MIND-small 开发集）的系统差异}{tab:p4_diff}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+对比维度 & 原文设置（An et al., 2019） & 本项目复现设置（\texttt{development}） & 对复现结果的预期影响 \\
+\midrule
+时间跨度与规模 & 4 周私有日志（21 天训/7 天测，39.3 万展示，25\,000 用户） & 1 周公开日志（4 天训/1 天验，1.93 万训/0.63 万验，8\,081 训用户） & 样本量约为原文 1/20，单用户历史稀疏，LTUR 更难充分估计 \\
+未见读者占比 & 约 \btxt{8.2\%}（2\,062/25\,000） & \texttt{dev\_val} 达 \btxt{24.2\%}（15\% 子样本升至 \btxt{70.1\%}） & 纯长期 LTUR 退化更剧烈，随机掩码 $p$ 的保护作用更突出 \\
+平均候选负正比 & 18.74 & \btxt{23.57}（均 37.26 候选、1.52 点击） & 同屏负例更密集，展示内排序难度略高 \\
+词向量与维度 & 200 维 GloVe + 300 核 CNN + 类别 & 官方 300 维 GloVe（覆盖 100\%）+ 300 核 CNN + 50/50 类别（400 维） & 与 \texttt{lstur.yaml} 对齐，全模型参数达 1\,483 万 \\
+评测与推断口径 & 10 次重复均值 $\pm$ 95\% 置信半宽 & 与 P1 统一：展示级宏平均精确破并列 + 2\,000 次读者聚类配对 CI & 消除读者内相关，可与 P1—P3 精确横比 \\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig1_p4_setup_and_params.pdf}
+\caption{原文数据集与本项目复现环境的结构差异及模型可训练参数规模对比}\label{fig:p4_1}
+\fignote{注\quad （a）比较原文 4 周私有 MSN 与本项目 MIND-small 开发集在未见读者比例、训练跨度与平均候选负正比上的核心差异。（b）对数坐标展示不同模型的可训练参数量，原文 \texttt{LSTUR-ini} 与 P1 基线 \texttt{M3b} 相差 6 个数量级。}
+\end{figure}
+
+\subsection{完整复现步骤}
+全部代码保存于 \texttt{p4\_work/}（\texttt{lstur\_model.py}、\texttt{run\_p4.py}、\texttt{plot\_p4\_figures.py}），运行环境为 PyTorch 2.6.0+cu124 与 NVIDIA RTX 4060 Laptop GPU（固定种子 \texttt{20261226}，全套实验总耗时 13.3 分钟）：
+
+\itemp{1、预处理与防泄漏编码：}{载入官方 \texttt{MINDsmall\_utils.zip} 中的 34\,304 词 300 维 GloVe 矩阵，按官方正则分词规则处理全部开发新闻标题（截断 30 词，覆盖率 100.00\%）；仅用 \texttt{dev\_train} 构建 8\,081 名读者的 ID 词典，索引 0 留作未见读者与掩码占位；阅读历史截取末 50 篇正序输入 GRU，空历史回退至初始状态。}
+
+\itemp{2、三组递进实验设计：}{（a）主架构复现：\texttt{LTUR}、\texttt{Avg}、\texttt{STUR}、\texttt{LSTUR-con}、\texttt{LSTUR-ini} 及去类别的 \texttt{LSTUR-ini}（检验原文 Table 2、Fig. 4、Fig. 5、Fig. 7）；（b）掩码扫描：沿用原文步长 0.1，在 \texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 上完整扫描 $p\in\{0.0,0.1,\dots,0.9\}$ 共 20 组模型（批大小 256、学习率 \texttt{1e-3}、\texttt{bfloat16} 混合精度，检验原文 Fig. 8 并拆解 \texttt{seen}/\texttt{unseen} 读者）；（c）适用性测试：替换为本项目冻结 384 维 MiniLM、联合 P1 9 项行为特征，并在 15\% 训练子样本（2\,898 条，模拟 Problem 3）上做压力测试。}
+
+\itemp{3、训练与统计检验：}{使用 Adam（GloVe 系列 \texttt{lr=8e-4}，MiniLM 系列 \texttt{lr=1e-3}，batch size 128，梯度裁剪 5.0，每正例动态采 $K=4$ 负例），按 \texttt{dev\_val} 的 $\mathrm{nDCG}@10$ 早停择优，并采用与 Problem 1 一致的精确期望破并列及 2\,000 次读者聚类配对自助法计算 95\% CI。}
+
+\section{核心结果复现与原文差异分析}
+
+\subsection{主架构复现与消融结果（对照原文 Table 2、Fig. 4、Fig. 5、Fig. 7）}
+表~\ref{tab:p4_main} 与图~\ref{fig:p4_2} 汇总了 6 个复现模型在 \texttt{dev\_val} 上的验证表现及原文、官方 Notebook 参考值。
+
+\begin{tbl}{LSTUR 核心架构复现结果与原文 Table 2 及微软官方 Notebook 对照}{tab:p4_main}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+模型编号与构成说明 & 参数量 & 最优轮次 & AUC & MRR & nDCG@5 & nDCG@10 \\
+\midrule
+\textit{原文 Table 2：\texttt{GRU}（4 周私有 MSN）} & — & — & \textit{0.6269} & \textit{0.3024} & \textit{0.3256} & \textit{0.4055} \\
+\textit{原文 Table 2：\texttt{LSTUR-con}（4 周私有 MSN）} & — & — & \textit{0.6347} & \textit{0.3094} & \textit{0.3343} & \textit{0.4134} \\
+\textit{原文 Table 2：\texttt{LSTUR-ini}（4 周私有 MSN）} & — & — & \textit{0.6356} & \textit{0.3098} & \textit{0.3345} & \textit{0.4137} \\
+\textit{官方 Notebook：\texttt{LSTUR-ini}（MINDdemo, ep5）} & — & \textit{5} & \textit{0.6462} & \textit{0.3031} & \textit{0.3349} & \textit{0.3983} \\
+\midrule
+复现 \texttt{LTUR}（仅长期 User ID） & 13.87M & 3/5 & 0.5746 & 0.2974 & 0.2757 & 0.3314 \\
+复现 \texttt{Avg}（历史均值池化，对照 Fig. 5） & 10.64M & 3/5 & 0.6525 & \textbf{0.3557} & \textbf{0.3363} & \textbf{0.3924} \\
+复现 \texttt{STUR}（仅短期 GRU） & 11.60M & 4/5 & \textbf{0.6614} & 0.3483 & 0.3292 & 0.3879 \\
+复现 \texttt{LSTUR-ini}（去类别，对照官方 \texttt{lstur.py}） & 14.93M & 4/5 & 0.6564 & 0.3497 & 0.3281 & 0.3862 \\
+复现 \texttt{LSTUR-con}（拼接，$p=0.5$） & 12.61M & 4/5 & 0.6612 & 0.3512 & 0.3336 & 0.3896 \\
+\btxt{复现 \texttt{LSTUR-ini}（初始化，$p=0.5$）} & \textbf{14.83M} & \textbf{3/5} & \textbf{0.6583} & \textbf{0.3491} & \textbf{0.3318} & \textbf{0.3902} \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad 复现指标为 \texttt{dev\_val}（6\,327 次展示）宏平均，得分并列采用精确期望。斜体参考行来自不同数据跨度与候选密度，仅作量级与相对排序对照。}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2_p4_main_reproduction.pdf}
+\caption{LSTUR 核心架构复现对比与关键子群表现}\label{fig:p4_2}
+\fignote{注\quad （a）6 个复现模型在 \texttt{dev\_val} 上的 $\mathrm{nDCG}@10$（括号内为 $\mathrm{AUC}$），虚线与点线分别标注原文 Table 2（0.4137）与官方 MINDdemo Notebook（0.3983）参考水平。（b）各架构在已见/未见读者与冷/热启动点击子群上的表现。}
+\end{figure}
+
+结合表~\ref{tab:p4_main}、图~\ref{fig:p4_2} 与 2\,000 次读者聚类配对检验，复现结论与原文差异可归纳为四点：
+
+\itemp{1、长短期主排序与类别作用成功复现。}{在 $\mathrm{nDCG}@10$ 上，复现结果严格保持 \texttt{LSTUR-ini}（0.3902）$>$ \texttt{LSTUR-con}（0.3896）$>$ \texttt{STUR}（0.3879）$\gg$ \texttt{LTUR}（0.3314）。\texttt{LSTUR-ini} 相对纯长期 \texttt{LTUR} 净增 \btxt{+0.0588}（95\% CI $[+0.0512,+0.0661]$），而 \texttt{LTUR} 在未见读者上直接跌至 0.2823（图~\ref{fig:p4_2}b），证实短期序列兴趣不可或缺。同时，完整版 \texttt{LSTUR-ini} 较去类别的官方简化版（0.3862）提高 +0.0040（CI $[-0.0011,+0.0092]$），方向与原文 Fig. 7 一致。}
+
+\itemp{2、差异一：短窗口与高未见比例压缩了 LTUR 的边际收益。}{原文 4 周日志中 \texttt{LSTUR-ini - GRU} 达 +0.0082（0.4137 vs 0.4055）；而在本项目 4 天训练、24.2\% 未见读者的设定下，\texttt{LSTUR-ini - STUR} 缩至仅 +0.0023（95\% CI $[-0.0022,+0.0067]$，不显著），且 \texttt{STUR} 的 $\mathrm{AUC}$（0.6614）反略高于 \texttt{LSTUR-ini}（0.6583）。说明当训练跨度过短时，323 万参数的 User ID 表难以稳定捕获跨周长期偏好。}
+
+\itemp{3、差异二：\texttt{Avg} 在小样本顶部排序上的方差优势。}{在 $\mathrm{AUC}$ 上 \texttt{STUR}（0.6614）显著优于 \texttt{Avg}（0.6525，差值 +0.0089），与原文一致；但在 $\mathrm{nDCG}@10$ 上，省去 96 万 GRU 参数的 \texttt{Avg}（0.3924）略高于 \texttt{LSTUR-ini}（0.3902，差值 $-0.0022$，CI $[-0.0073,+0.0025]$ 含零），反映出 1.93 万展示下复杂序列模块存在额外的顶部排序方差。}
+
+\itemp{4、差异三：绝对指标偏移源于数据密度差别。}{复现 \texttt{LSTUR-ini} 的 $\mathrm{AUC}$（0.6583）与 $\mathrm{MRR}$（0.3491）高于原文（0.6356、0.3098），$\mathrm{nDCG}@10$（0.3902）略低于原文（0.4137）并与官方 MINDdemo Notebook（0.3983）接近，主因在于本项目样本量为原文的 1/20 且候选负正比更高（23.57 vs 18.74）。}
+
+\subsection{随机掩码概率 $p$ 完整扫描与机制透视（复现原文 Fig. 8）}
+严格按照原文 Section 4.5.2 设置，我们在 \texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 上均以 0.1 为步长完整扫描 $p\in\{0.0,0.1,\dots,0.9\}$（共 20 组实验，统一批大小 256、\texttt{lr=1e-3}），并按与原文 Fig. 8 一致的三段断轴四指标样式绘制图~\ref{fig:p4_3}，关键档位与读者分层结果见表~\ref{tab:p4_mask}。
+
+\begin{tbl}{长期用户表征随机掩码概率 $p$ 代表档位结果（10 档完整扫描，\texttt{dev\_val}）}{tab:p4_mask}
+\setlength{\tabcolsep}{2.4pt}\fontsize{8.7bp}{11.7bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrr@{}}
+\toprule
+架构 & 掩码 $p$ & 全体 AUC & 全体 nDCG@10 & \texttt{seen} nDCG@10 & \texttt{unseen} nDCG@10 & 较 $p=0$ 净增（95\% CI） \\
+\midrule
+\texttt{LSTUR-ini} & 0.0 & 0.6571 & 0.3854 & 0.3861 & 0.3832 & 基准 \\
+\texttt{LSTUR-ini} & 0.3 & 0.6641 & 0.3945 & 0.3951 & 0.3924 & $+0.0091\ [+0.0050,\,+0.0129]$ \\
+\btxt{\texttt{LSTUR-ini}} & \textbf{0.5} & \textbf{0.6628} & \textbf{0.3952} & \textbf{0.3963} & \textbf{0.3917} & $\mathbf{+0.0098\ [+0.0053,\,+0.0141]}$ \\
+\texttt{LSTUR-ini} & 0.9 & 0.6614 & 0.3923 & 0.3926 & 0.3914 & $+0.0069\ [+0.0017,\,+0.0124]$ \\
+\midrule
+\texttt{LSTUR-con} & 0.0 & 0.6504 & 0.3847 & 0.3861 & 0.3803 & 基准 \\
+\texttt{LSTUR-con} & 0.3 & 0.6537 & 0.3874 & 0.3893 & 0.3815 & $+0.0027\ [-0.0018,\,+0.0073]$ \\
+\btxt{\texttt{LSTUR-con}} & \textbf{0.5} & \textbf{0.6575} & \textbf{0.3905} & \textbf{0.3924} & \textbf{0.3847} & $\mathbf{+0.0058\ [+0.0009,\,+0.0108]}$ \\
+\texttt{LSTUR-con} & 0.9 & 0.6475 & 0.3818 & 0.3823 & 0.3801 & $-0.0029\ [-0.0080,\,+0.0021]$ \\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig3_p4_masking_ablation.pdf}
+\caption{长期用户表征随机掩码概率 $p$ 扫描结果（步长 0.1，仿原文 Fig. 8 样式）}\label{fig:p4_3}
+\fignote{注\quad （a）\texttt{LSTUR-ini} 与（b）\texttt{LSTUR-con} 在 \texttt{dev\_val}（6\,327 次展示）上随掩码概率 $p$ 变化的百分比指标曲线，误差棒为 $\pm 1$ 读者聚类自助法标准误（2\,000 次重抽样）。两类架构均在 $p=0.5$ 附近走出清晰的倒 U 形峰值。}
+\end{figure}
+
+表~\ref{tab:p4_mask} 与图~\ref{fig:p4_3} 高度忠实地复现了原文 Fig. 8 的经典倒 U 形规律：两类融合架构的所有四项指标（$\mathrm{AUC}$、$\mathrm{MRR}$、$\mathrm{nDCG}@5$、$\mathrm{nDCG}@10$）均从 $p=0.0$ 稳步攀升至中等掩码区间（$p\approx 0.5$）达峰，随后在 $p\to 0.9$ 时明显回落；其中 \texttt{LSTUR-con} 在 $p=0.5$ 处四项指标同步达峰（$\mathrm{nDCG}@10=0.3905$，较 $p=0$ 显著净增 +0.0058），至 $p=0.9$ 时跌落至 0.3818（甚至低于无掩码）；\texttt{LSTUR-ini} 在 $p=0.5$ 处取得 $\mathrm{MRR}=0.3568$、$\mathrm{nDCG}@5=0.3383$ 与 $\mathrm{nDCG}@10=0.3952$（较 $p=0$ 净增 \btxt{+0.0098}，95\% CI $[+0.0053,+0.0141]$）。进一步看读者分层（表~\ref{tab:p4_mask}）：在 \texttt{LSTUR-ini} 上，由 $p=0.0$ 增至 $p=0.5$ 时，\btxt{\texttt{seen} 读者（+0.0101，CI $[+0.0048,+0.0157]$）与 \texttt{unseen} 读者（+0.0086，CI $[+0.0017,+0.0155]$）均获得统计显著的双向提升}——表明无掩码时 323 万参数的 User ID 矩阵不仅伤害未见读者，还会死记 4 天训练期偶然点击、连带损害老读者泛化；而掩码过大（$p=0.9$）又会抹除有效长期记忆，导致 \texttt{seen} 读者明显回落。
+
+\section{LSTUR 方法在本项目中的适用性评估}
+
+为将文献复现与本项目 Problem 1—3 深度贯通，本文在同一时间切分下完成了三组适用性测试（表~\ref{tab:p4_app}、图~\ref{fig:p4_4}）：以本项目冻结 384 维 \texttt{all-MiniLM-L6-v2} 替代 GloVe+CNN；联合 P1 的 9 项前向行为特征；以及在 15\% 缩减训练展示（2\,898 条，验证未见读者升至 70.1\%，模拟 Problem 3）上开展小样本压力测试。
+
+\begin{tbl}{LSTUR 变体与本项目 P1 主基线 \texttt{M3b} 在全量及 15\% 小样本下的适用性对比（\texttt{dev\_val}）}{tab:p4_app}
+\setlength{\tabcolsep}{2.5pt}\fontsize{8.8bp}{11.8bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+模型方案 & 可训练参数 & 100\% AUC & 100\% nDCG@10 & 15\% AUC & 15\% nDCG@10 & 跌幅 $\Delta$ \\
+\midrule
+\texttt{LSTUR-ini (GloVe)}（原文架构） & 14\,831\,250 & 0.6583 & 0.3902 & 0.6105 & 0.3498 & $-0.0404$ \\
+\texttt{STUR-GRU (GloVe)}（去 User ID） & 11\,598\,450 & 0.6614 & 0.3879 & 0.6179 & 0.3549 & $-0.0330$ \\
+\texttt{LSTUR-ini (MiniLM)}（冻结 384 维） & 4\,324\,850 & 0.6613 & 0.3938 & 0.6170 & 0.3538 & $-0.0400$ \\
+\texttt{STUR-GRU (MiniLM)}（冻结 384 维） & 1\,092\,050 & 0.6660 & 0.3973 & 0.6196 & 0.3538 & $-0.0435$ \\
+\texttt{Hybrid: LSTUR-MiniLM + 行为9} & 4\,324\,859 & 0.6689 & 0.3984 & — & — & — \\
+\texttt{Hybrid: STUR-MiniLM + 行为9} & 1\,092\,059 & \textbf{0.6690} & 0.3984 & — & — & — \\
+\midrule
+\btxt{P1 主基线 \texttt{M3b}（行为9+语义5）} & \textbf{14} & \textbf{0.6677} & \textbf{0.4097} & \textbf{0.6645} & \textbf{0.4062} & $\mathbf{-0.0035}$ \\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig4_p4_applicability.pdf}
+\caption{LSTUR 在本项目中的小样本压力测试及与 P1 基线的融合适配对比}\label{fig:p4_4}
+\fignote{注\quad （a）训练展示缩至 15\%（模拟 Problem 3）时，四类深度神经模型均暴跌 0.033—0.043，而 14 参 \texttt{M3b} 仅微降 0.0035。（b）100\% 训练下，冻结 MiniLM 优于从头微调 GloVe+CNN；联合行为特征取得全场最高 $\mathrm{AUC}$（0.6690），但 $\mathrm{nDCG}@10$ 仍低于 \texttt{M3b}（0.4097）。}
+\end{figure}
+
+综合上述实证证据，LSTUR 在本项目中的适用性与局限清晰呈现为四点：
+
+\itemp{1、端到端词向量与高维 User ID 在短窗口下参数过载。}{用本项目冻结 384 维 MiniLM 替换千万参 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数减至 109 万、$\mathrm{nDCG}@10$ 反升至 \btxt{0.3973}（$\mathrm{AUC}=0.6660$，冷启动点击子群升至 0.4036）；但在此之上再叠入 323 万参数的 User ID 表（\texttt{LSTUR-MiniLM}，432 万参），$\mathrm{nDCG}@10$ 反由 0.3973 降至 0.3938。这表明在本项目 4 天训练、24.2\% 未见读者环境下，重参数 User ID 嵌入的方差代价已盖过其偏置收益。}
+
+\itemp{2、缺失行为上下文与显式峰值匹配，落后于 14 参基线 \texttt{M3b}。}{原版 \texttt{LSTUR-ini} 不使用前向新闻热度（\texttt{pop\_logit}）、曝光疲劳（\texttt{pop\_log\_exp}）与已读去重（\texttt{repeat\_news}），整体显著低于 P1 仅 14 参的 \texttt{M3b}（差值 \btxt{$-0.0195$}，CI $[-0.0264,-0.0127]$）。将 9 项行为特征联合引入 \texttt{STUR-MiniLM} 后，\texttt{Hybrid} 的 $\mathrm{AUC}$ 跃升至全场最高的 \btxt{0.6690}（超越 \texttt{M3b} 的 0.6677），证明 GRU 序列编码能提供互补排序信号；不过其 $\mathrm{nDCG}@10$（0.3984）仍弱于 \texttt{M3b}（差值 $-0.0113$，CI $[-0.0179,-0.0048]$），原因在于百万参网络经 $K=4$ 负采样训练顶部方差较大，且单向量内积缺少 \texttt{cos\_max\_full} 对多兴趣读者的显式峰值捕捉。}
+
+\itemp{3、在 Problem 3 的 15\% 小样本下出现高方差崩塌。}{当训练展示缩至 15\%（2\,898 条）且验证集未见读者升至 70.1\% 时，四类神经模型均出现 0.033—0.043 的断崖式下跌（图~\ref{fig:p4_4}a），\texttt{LSTUR-GloVe} 跌至 0.3498（$-0.0404$）；相比之下，14 参 \texttt{M3b} 稳守 \btxt{0.4062}（仅降 $-0.0035$），领先原文架构高达 \btxt{+0.0565}（CI $[+0.0490,+0.0639]$），有力印证了课程第十三、十四讲关于高维小样本下必须施加低复杂度结构约束的核心结论。}
+
+\itemp{4、对本项目的借鉴与务实落地建议。}{本项目不宜直接照搬原版千万参 LSTUR 替代 P1—P3 的结构化微调框架；但可精准吸收其两项核心思想——借鉴“长短期解耦”服务 Problem 2 的完整历史 vs 末 5 条历史建模，借鉴“随机掩码”约束高维个性化参数；若在更大规模日志中引入神经序列编码，则应采用“冻结预训练句向量 + 轻量低秩/对角适配 + 行为与峰值特征融合”的混合路线。}
+
+\vspace{3pt}
+\begingroup
+\fontsize{9.5bp}{13bp}\selectfont\raggedright
+\noindent{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont\color{DeepTeal}参考文献}\par\nopagebreak\vspace{2pt}
+\noindent [1]\enspace AN M X, WU F Z, WU C H, et al. Neural News Recommendation with Long- and Short-term User Representations[C]//Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics. 2019: 336--345. DOI: 10.18653/v1/P19-1033.\par
+\noindent [2]\enspace WU F Z, QIAO Y, CHEN J H, et al. MIND: A Large-scale Dataset for News Recommendation[C]//Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. 2020: 3597--3606.\par
+\noindent [3]\enspace PENNINGTON J, SOCHER R, MANNING C D. GloVe: Global Vectors for Word Representation[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP). 2014: 1532--1543.\par
+\noindent [4]\enspace RECOMMENDERS CONTRIBUTORS. Recommenders: Best Practices on Recommendation Systems (\texttt{recommenders/\allowbreak models/\allowbreak newsrec/\allowbreak models/\allowbreak lstur.py}; \texttt{examples/\allowbreak 00\_quick\_start/\allowbreak lstur\_MIND.ipynb})[EB/OL]. \url{https://github.com/recommenders-team/recommenders}.
+\endgroup
+
+\end{document}

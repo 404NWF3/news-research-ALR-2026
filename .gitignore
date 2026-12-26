@@ -1,1 +1,12 @@
 /.DS_Store
+__pycache__/
+*.pyc
+.venv/
+p4/mind_utils/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
