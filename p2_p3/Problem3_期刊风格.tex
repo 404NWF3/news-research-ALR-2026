@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese]{ctexart}
+\usepackage[top=1.78cm,bottom=1.78cm,left=2.25cm,right=2.25cm,headheight=14pt,headsep=4.5mm,footskip=7.5mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,xcolor,fancyhdr,caption,float,setspace,placeins}
+\usepackage{fontspec}
+\usepackage[unicode,colorlinks=true,linkcolor=DeepTeal,citecolor=DeepTeal,urlcolor=DeepTeal,bookmarksnumbered]{hyperref}
+
+\setmainfont{Times New Roman}
+\setsansfont{Microsoft YaHei}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{SimHei}
+
+\definecolor{DeepTeal}{HTML}{1F3B4D}
+\definecolor{MutedSlate}{HTML}{394E59}
+
+\hypersetup{
+  pdftitle={Problem 3：训练规模缩减下的高维选模稳健性与小样本自适应调整},
+  pdfsubject={《高维数据分析》2026 秋季期末项目},
+  pdfkeywords={样本缩减，高维小样本，选模反转，泛化差距，结构降阶与正则自适应}
+}
+
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{5.5pt}
+\setlength{\textfloatsep}{6.5pt}
+\setlength{\floatsep}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand\theequation{\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}《高维数据分析》期末项目 \textperiodcentered{} Problem 3}
+\fancyhead[R]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{MutedSlate}\rightmark}
+\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{start}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}}
+
+\ctexset{
+  section={
+    name={,、},
+    number=\chinese{section},
+    format=\centering\sffamily\bfseries\fontsize{13.5bp}{18bp}\selectfont\color{DeepTeal},
+    beforeskip=9.5bp,
+    afterskip=5bp,
+    aftername={},
+    afterindent=true
+  },
+  subsection={
+    name={（,）},
+    number=\chinese{subsection},
+    format=\sffamily\bfseries\fontsize{12bp}{16bp}\selectfont\color{DeepTeal},
+    indent=1em,
+    beforeskip=7bp,
+    afterskip=3.5bp,
+    aftername={},
+    afterindent=true
+  }
+}
+
+\newcommand{\btxt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\itemp}[2]{\par\noindent\hspace*{2em}\btxt{#1}#2\par}
+\newcommand{\smallnote}{\fontsize{9.5bp}{13.5bp}\selectfont}
+\DeclareCaptionFont{tcap}{\sffamily\bfseries\fontsize{10.5bp}{14bp}\selectfont\color{DeepTeal}}
+\captionsetup{font=tcap,labelsep=quad,skip=4bp,justification=centering}
+\captionsetup[table]{position=top}
+\newcommand{\fignote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{0.98\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newcommand{\tblnote}[1]{\par\vspace{3bp}\noindent\begin{minipage}{\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
+\newenvironment{tbl}[2]{\begin{table}[htbp]\centering\caption{#1}\label{#2}\fontsize{9.0bp}{12.0bp}\selectfont}{\end{table}}
+
+\begin{document}
+\thispagestyle{start}
+
+\begin{center}
+{\sffamily\bfseries\fontsize{16bp}{21.5bp}\selectfont\color{DeepTeal} 训练规模缩减下的高维选模稳健性与小样本自适应调整\par}
+\vspace{3bp}
+{\fontsize{11bp}{15bp}\selectfont\color{MutedSlate} ——基于 15\%、35\% 与 100\% 展示抽样的实证检验 \textperiodcentered{} Problem 3 专题报告\par}
+\end{center}
+\vspace{3bp}
+
+\begingroup
+\fontsize{10.5bp}{15.5bp}\selectfont
+\noindent\btxt{摘\quad 要}\quad
+面向 Problem 3 的小样本泛化与选模合理性检验要求，本文固定 Problem 2 的验证集 \texttt{dev\_val}（11 月 13 日，6\,327 次展示）及封存较晚日 \texttt{dev\_late}（11 月 14 日，仅作事后复核），以单次新闻展示为单位对 \texttt{dev\_train}（19\,321 次展示）随机不放回保留 \btxt{15\%（2\,898 条）}、\btxt{35\%（6\,762 条）} 与 \btxt{100\%（19\,321 条）} 训练记录（15\% 与 35\% 均开展 3 组独立随机子集重复以刻画抽样方差），并在每个子集内部严格无泄漏地重算均值、协方差特征基与前向行为统计。重拟合 Problem 2 完整复杂度谱（8 个模型，参数跨越 14 至 49\,554）发现：首先，样本缩减至 15\% 时，验证集未见读者占比由 24.2\% 飙升至 \btxt{71.0\%}，冷启动点击占比由 52.5\% 升至 \btxt{64.5\%}，高复杂度有监督适配发生剧烈的\btxt{选模反转}——在 100\% 时领先 \texttt{L0\_raw} 的高秩 \texttt{L3\_res(r=16/64)}，在 35\% 即跌破基线（0.4059 / 0.4075 vs 0.4081），在 15\% 更暴跌至 \btxt{0.3991 / 0.3985}（训验泛化差距飙升至 +0.094，显著劣于 \texttt{L0\_raw} $-0.0062$，95\% 读者聚类 CI $[-0.0110,-0.0013]$）。其次，Problem 2 最终选定的几何校准与紧凑子空间方案（\texttt{PCA128\_L2} 270 参、\texttt{PCA128\_L1} 142 参、\texttt{PCA\_128} 14 参）在小样本下展现出惊人韧性：即便仅保留 15\% 数据，\texttt{PCA128\_L2} 与 \texttt{PCA128\_L1} 仍稳守 $\mathrm{nDCG}@10=\mathbf{0.4138 / 0.4139}$、$\mathrm{AUC}=\mathbf{0.6767}$（相对 \texttt{L0\_raw} 显著净增 +0.0096，CI $[+0.0060,+0.0133]$；反超 100\% 数据训练的原始基线 0.4103）。最后，针对小样本开展三类自适应调整（降秩与强正则、贝叶斯热度平滑重校准、结构退阶）的前后对比表明：对高秩 \texttt{L3\_r64}，降秩至 $r=4$ 加 5 倍正则立竿见影止损 \btxt{+0.0050}（CI $[+0.0005,+0.0090]$），切换至 \texttt{PCA128} 家族更跃升 \btxt{+0.0158}；而对本就施加了严格几何降维与强正则的 \texttt{PCA128\_L2}，在 15\% 下进一步加强正则或退阶至 14 参 \texttt{PCA\_128} 虽均值持平（0.4133—0.4134），但将训验差距由 +0.0274 压降至 \btxt{+0.0169}、跨种子抽样标准差缩减逾半（$\pm 0.0012\to \pm 0.0005$），实现了更优的方差控制。
+
+\smallskip
+\noindent\btxt{关键词}\quad 训练规模缩减\quad 选模反转\quad 泛化差距\quad 降秩与强正则\quad 偏差—方差权衡
+\par\endgroup
+
+\section{实验协议与缩减样本的数据结构变化}
+
+\subsection{防泄漏展示级抽样与双重不确定性刻画}
+固定 Problem 2 的验证集 \texttt{dev\_val}（11 月 13 日，6\,327 次展示）不变，对 \texttt{dev\_train}（19\,321 次展示）以\btxt{一次新闻展示（impression）}为单位随机不放回抽样保留 15\%（2\,898 条）、35\%（6\,762 条）与 100\%（19\,321 条）。为避免单次小样本抽样的偶然性误导结论，15\% 与 35\% 均采用 3 个独立随机种子重复抽样，同时汇报跨子集均值 $\pm$ 标准差（刻画\btxt{训练抽样方差}）与主种子 2\,000 次读者聚类自助法 95\% CI（刻画\btxt{验证读者不确定性}）。
+
+为杜绝任何来自被删样本的隐性信息泄漏，每个保留子集内部均\btxt{完全独立地重新计算}：语料均值向量 $\hat{\boldsymbol{\mu}}$、协方差特征基 $\mathbf{V}$、前向新闻/类别热度与曝光计数快照以及特征标准化参数。所有结果由脚本 \texttt{p2\_p3\_work/run\_p3.py} 在 RTX 4060 GPU 上端到端生成（保存于 \texttt{results/p3\_results.json}）。
+
+\subsection{样本缩减引发的分布漂移与稀疏化诊断}
+表~\ref{tab:p3_stats} 展示了训练展示缩减对验证集重叠结构与语义谱估计的直接冲击：当训练记录从 100\% 缩至 35\% 再至 15\% 时，训练覆盖的独立读者由 8\,081 锐减至 2\,319，导致验证集\btxt{未见读者占比由 24.2\% 飙升至 50.6\% 乃至 71.0\%}；训练期曝光过的候选新闻由 12\,582 篇缩至 7\,312 篇，验证集\btxt{冷启动点击占比由 52.5\% 升至 64.5\%}；与此同时，单篇热启动新闻的平均曝光计数骤降约 6.7 倍，令前向热度 \texttt{pop\_logit} 估计噪声显著放大。反观预训练语料协方差的有效秩在 15\% 样本下仍稳定在 122.4（与全量 123.3 几乎一致），说明\btxt{无监督主子空间的估计在小样本下依然高度稳定}，为后文 \texttt{PCA128} 家族的超强小样本韧性奠定了统计基础。
+
+\begin{tbl}{不同训练保留比例下的样本规模、验证集冷启动/未见读者激增与谱稳定性}{tab:p3_stats}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+训练比例 & 训练展示数 & 训练读者数 & 训练候选新闻 & 验证未见读者 & 验证冷启动点击 & 训练语义有效秩 \\
+\midrule
+100\%（全量） & 19\,321 & 8\,081 & 12\,582 & 24.2\% & 52.5\% & 123.32 \\
+35\%（中样本） & 6\,762 & 4\,404 & 9\,480 & 50.6\% & 62.6\% & 123.10 \\
+15\%（小样本） & 2\,898 & 2\,319 & 7\,312 & \textbf{71.0\%} & \textbf{64.5\%} & \textbf{122.40} \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad 15\% 与 35\% 汇报主种子统计量，其余两组独立随机子集的未见与冷启动占比偏差均在 $\pm 0.5$ 个百分点以内。}
+\end{tbl}
+
+\section{训练数据减少时 Problem 2 模型选择的合理性检验}
+
+直接沿用 Problem 2 在 100\% 数据上锁定的超参数，将 8 个代表模型（覆盖原始底座、零参数几何校准、紧凑子空间微调与原始空间高秩残差微调）在 15\%、35\% 与 100\% 上完整重拟合，结果见表~\ref{tab:p3_scale} 与图~\ref{fig:p3_1}。
+
+\begin{tbl}{15\%、35\% 与 100\% 训练规模下各模型在固定验证集 \texttt{dev\_val} 上的表现（3 种子均值 $\pm$ SD）}{tab:p3_scale}
+\setlength{\tabcolsep}{2.0pt}\fontsize{8.2bp}{11.2bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+模型方案 & 参数 & 15\% nDCG@10 & 35\% nDCG@10 & 100\% nDCG@10 & 15\% 相对 100\% & 15\% 泛化 gap & 15\% \texttt{late} \\
+\midrule
+\texttt{L0\_raw}（原始底座） & 14 & $0.4054\pm 0.0007$ & $0.4081\pm 0.0011$ & 0.4103 & $-0.0049$ & +0.0156 & 0.3896 \\
+\texttt{Center\_384}（去均值） & 14 & $0.4123\pm 0.0006$ & $0.4139\pm 0.0010$ & 0.4164 & $-0.0041$ & +0.0178 & 0.3948 \\
+\texttt{PCA\_128}（有效秩截断） & 14 & $0.4133\pm 0.0008$ & $0.4140\pm 0.0018$ & 0.4163 & $\mathbf{-0.0030}$ & \textbf{+0.0161} & 0.3949 \\
+\texttt{PCA128\_L1}（128 维先验） & 142 & $\mathbf{0.4139\pm 0.0012}$ & $0.4150\pm 0.0012$ & 0.4177 & $-0.0038$ & +0.0269 & 0.3952 \\
+\btxt{\texttt{PCA128\_L2}（P2 最终）} & \textbf{270} & $0.4138\pm 0.0012$ & $\mathbf{0.4151\pm 0.0013}$ & \textbf{0.4178} & $-0.0040$ & +0.0274 & \textbf{0.3953} \\
+\midrule
+\texttt{L2\_raw}（原始 384 对角） & 782 & $0.4070\pm 0.0007$ & $0.4096\pm 0.0001$ & 0.4131 & $-0.0061$ & +0.0583 & 0.3874 \\
+\texttt{L3\_res(r=16)} & 12\,690 & $0.3991\pm 0.0020$ & $0.4059\pm 0.0005$ & 0.4137 & $-0.0146$ & +0.0937 & 0.3788 \\
+\texttt{L3\_res(r=64)} & 49\,554 & $0.3985\pm 0.0015$ & $0.4075\pm 0.0025$ & 0.4156 & $-0.0171$ & +0.0882 & 0.3838 \\
+\bottomrule
+\end{tabular*}
+\tblnote{注\quad 15\% \texttt{late} 为主种子模型在不触碰调参前提下于 \texttt{dev\_late}（11/14）上的事后复核 $\mathrm{nDCG}@10$。}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig1_p3_scaling_curves.pdf}
+\caption{训练规模缩减（15\% / 35\% / 100\%）下的学习曲线反转与泛化差距膨胀}\label{fig:p3_1}
+\fignote{注\quad （a）7 个代表模型在固定验证集 \texttt{dev\_val} 上随训练展示比例变化的 $\mathrm{nDCG}@10$ 学习曲线（误差棒为 3 种子标准差）。（b）各复杂度模型在不同训练规模下的训练—验证泛化差距（Train $-$ Val $\mathrm{nDCG}@10$）。}
+\end{figure}
+
+表~\ref{tab:p3_scale} 与图~\ref{fig:p3_1} 给出了关于“训练数据减少时，Problem 2 的模型选择是否仍然合理”的辩证、精确回答：
+
+\itemp{1、若 Problem 2 仅凭单日验证选了高秩微调（\texttt{L3\_res}），则选模在 35\% 与 15\% 下彻底失效：}{如图~\ref{fig:p3_1}a 所示，在 100\% 数据下高于 \texttt{L0\_raw}（0.4103）的 \texttt{L3\_res(r=16/64)}（0.4137 / 0.4156），一旦数据缩至 35\% 就发生\btxt{排名交叉}，双双跌破 14 参原始基线 \texttt{L0\_raw}（0.4059 / 0.4075 vs 0.4081）；缩至 15\% 时更暴跌 $-0.0146$ 与 $-0.0171$ 至 \btxt{0.3991 / 0.3985}（主种子相对 \texttt{L0\_raw} 显著为负：$-0.0062$，95\% CI $[-0.0110,-0.0013]$；相对 \texttt{PCA128\_L2} 暴跌 $-0.0158$，CI $[-0.0203,-0.0114]$）。图~\ref{fig:p3_1}b 揭示了其内在机理：万级参数在 2\,898 条展示上死记训练噪声，训验差距飙升至 \btxt{+0.088—+0.094}，\texttt{dev\_late} 复核同步跌至 0.3788—0.3838。}
+
+\itemp{2、Problem 2 最终选定的低维结构化方案（\texttt{PCA128\_L2} / \texttt{PCA128\_L1}）在 35\% 与 15\% 下依然高度合理：}{由于核心增量来自零参数去均值各向同性化与稳定有效秩截断（15\% 有效秩仍为 122.4），再加上仅 142—270 个强正则参数，\texttt{PCA128} 家族的学习曲线极其平缓（图~\ref{fig:p3_1}a）。在 35\% 下，\texttt{PCA128\_L2}（0.4151，相对 \texttt{L0\_raw} +0.0057，CI $[+0.0022,+0.0094]$）稳居第一；在 15\% 极端小样本下，\texttt{PCA128\_L2}（0.4138）与 \texttt{PCA128\_L1}（0.4139）仅比全量微降 0.0038—0.0040，相对 \texttt{L0\_raw} 的净增反而由 100\% 时的 +0.0076 \btxt{逆势扩大至 +0.0096}（CI $[+0.0060,+0.0133]$，$\mathrm{AUC}$ +0.0151）——说明当训练样本稀缺、行为热度退化时，无偏几何校准的语义匹配价值不降反升！}
+
+\itemp{3、精细权衡上的细微左移：}{虽然 \texttt{PCA128\_L2}（270 参）在 15\% 下仍与第一名并驾齐驱，但细看表~\ref{tab:p3_scale} 可见，15\% 下更简洁的 \texttt{PCA128\_L1}（142 参，0.4139）与零监督微调的 \texttt{PCA\_128}（14 参，0.4133，跌幅仅 $-0.0030$，跨种子标准差 $\pm 0.0008$）已几乎抹平了与 \texttt{PCA128\_L2} 之间 0.0015 的全量差距，提示在 15\% 极小样本下仍存在通过增强正则或适度降阶进一步压缩方差的空间。}
+
+\section{小样本自适应调整方法与调整前后对比}
+
+针对训练记录缩减引发的“高维方差膨胀”与“曝光计数稀疏”两大症结，本文在 15\% 与 35\% 样本下系统设计并检验三类可量化调整：
+（1）\btxt{结构降阶 / 降秩}：对高秩 \texttt{L3\_r64} 降秩至 $r=4$，或由 \texttt{PCA128\_L2} 退阶至 14 参 \texttt{PCA\_128} / \texttt{Center\_384}；
+（2）\btxt{自适应增强正则与早停}：按小样本缩放规律将 $L_2$/Frobenius 惩罚放大（15\% 放大 5 倍，35\% 放大 2.5 倍），提高 Dropout（0.15/0.20 $\to$ 0.35/0.25）并收紧早停耐心（$4\to 3$）；
+（3）\btxt{贝叶斯热度平滑重校准}：因单篇新闻曝光数锐减，将 \texttt{pop\_logit} 伪计数 $m$ 由 20 分别调升至 60（15\%）与 40（35\%），抑制低曝光噪声。
+
+表~\ref{tab:p3_adj} 与图~\ref{fig:p3_2} 汇报了 15\% 与 35\% 下各类方案调整前后的定量对比及配对 95\% CI。
+
+\begin{tbl}{15\% 与 35\% 样本下小样本自适应调整前后对比（3 种子均值 $\pm$ SD 与主种子配对检验）}{tab:p3_adj}
+\setlength{\tabcolsep}{2.0pt}\fontsize{8.1bp}{11.1bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+比例 & 方案与调整措施 & 参数 & \texttt{val} AUC & \texttt{val} nDCG@10 & 泛化 gap & \texttt{late} & 主种子较调整前（95\% CI） \\
+\midrule
+15\% & 调整前：\texttt{L3\_res(r=64)} & 49\,554 & $0.6584\pm 0.0043$ & $0.3985\pm 0.0015$ & +0.0882 & 0.3838 & 基准（高秩对照） \\
+15\% & 调整 1：\texttt{L3\_r4}+5$\times$正则+平滑 & 3\,474 & $0.6639\pm 0.0052$ & $0.4033\pm 0.0014$ & +0.0515 & 0.3869 & $\mathbf{+0.0050\ [+0.0005,\,+0.0090]}$ \\
+\cmidrule(lr){2-8}
+15\% & 调整前：\texttt{PCA128\_L2}（P2 原参） & 270 & $0.6767\pm 0.0035$ & $\mathbf{0.4138\pm 0.0012}$ & +0.0274 & \textbf{0.3953} & 基准（较 \texttt{L3} +0.0158） \\
+15\% & 调整 2：\texttt{PCA128\_L2}+5$\times$正则 & 270 & $0.6756\pm 0.0028$ & $0.4132\pm 0.0009$ & +0.0189 & 0.3946 & $-0.0012\ [-0.0027,\,+0.0004]$ \\
+15\% & 调整 3：\texttt{PCA128\_L2}+平滑($m=60$) & 270 & $\mathbf{0.6770\pm 0.0029}$ & $0.4137\pm 0.0010$ & +0.0297 & 0.3942 & $-0.0007\ [-0.0021,\,+0.0006]$ \\
+15\% & 调整 4：\texttt{PCA128\_L2} 联合调整 & 270 & $0.6759\pm 0.0021$ & $0.4133\pm 0.0008$ & +0.0207 & 0.3951 & $-0.0012\ [-0.0030,\,+0.0005]$ \\
+15\% & 调整 5：退阶 \texttt{PCA\_128}+平滑 & \textbf{14} & $0.6750\pm 0.0030$ & $0.4134\pm \mathbf{0.0005}$ & \textbf{+0.0169} & 0.3943 & $-0.0013\ [-0.0034,\,+0.0008]$ \\
+\midrule
+35\% & 调整前：\texttt{L3\_res(r=64)} & 49\,554 & $0.6690\pm 0.0034$ & $0.4075\pm 0.0025$ & +0.0749 & 0.3854 & 基准（高秩对照） \\
+35\% & 调整 1：\texttt{L3\_r4}+2.5$\times$正则+平滑 & 3\,474 & $0.6636\pm 0.0018$ & $0.4045\pm 0.0008$ & +0.0547 & 0.3876 & $-0.0032\ [-0.0065,\,-0.0000]$ \\
+\cmidrule(lr){2-8}
+35\% & 调整前：\texttt{PCA128\_L2}（P2 原参） & 270 & $\mathbf{0.6784\pm 0.0020}$ & $\mathbf{0.4149\pm 0.0012}$ & +0.0301 & 0.3951 & 基准（较 \texttt{L3} +0.0054） \\
+35\% & 调整 2：\texttt{PCA128\_L2}+2.5$\times$正则 & 270 & $0.6765\pm 0.0020$ & $0.4148\pm 0.0010$ & \textbf{+0.0242} & 0.3954 & $+0.0003\ [-0.0021,\,+0.0028]$ \\
+35\% & 调整 3：\texttt{PCA128\_L2}+平滑($m=40$) & 270 & $0.6781\pm 0.0011$ & $\mathbf{0.4149\pm 0.0014}$ & +0.0309 & \textbf{0.3963} & $+0.0001\ [-0.0021,\,+0.0021]$ \\
+35\% & 调整 4：\texttt{PCA128\_L2} 联合调整 & 270 & $0.6764\pm 0.0019$ & $0.4149\pm 0.0015$ & +0.0243 & 0.3958 & $+0.0001\ [-0.0023,\,+0.0025]$ \\
+35\% & 调整 5：退阶 \texttt{PCA\_128}+平滑 & \textbf{14} & $0.6757\pm 0.0021$ & $0.4139\pm 0.0014$ & +0.0198 & 0.3955 & $+0.0002\ [-0.0025,\,+0.0029]$ \\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig2_p3_adjustments_before_after.pdf}
+\caption{15\% 与 35\% 训练样本下各类小样本自适应调整的前后对比}\label{fig:p3_2}
+\fignote{注\quad 柱长表示 3 个独立随机子集上的固定验证集 $\mathrm{nDCG}@10$ 均值，误差棒为跨子集标准差，右侧括号标注对应的训练—验证泛化差距。}
+\end{figure}
+
+从表~\ref{tab:p3_adj} 与图~\ref{fig:p3_2} 可提炼出三条清晰的高维统计实践结论：
+
+\itemp{1、对高自由度过拟合模型（\texttt{L3\_r64}），小样本结构降秩与强正则止损效果显著，但治本之道在于结构重选：}{在 15\% 下，将 \texttt{L3\_r64} 降秩至 $r=4$ 并施加 5 倍正则（调整 1），即刻将泛化差距由 +0.0882 压至 +0.0515，\texttt{dev\_val} 显著回升 \btxt{+0.0050}（CI $[+0.0005,+0.0090]$），\texttt{dev\_late} 亦抬升 +0.0031。但在 35\% 下，激进降秩至 $r=4$ 反而引入过多偏置（$-0.0032$），且即便调整后仍大幅落后 \texttt{PCA128\_L2}（$-0.0109$ / $-0.0087$）——表明当原模型架构本身选错（未先做几何校准）时，仅靠小样本调参只能止损，唯有\btxt{切换至正确低维几何结构}才能根本性跃升（+0.0146 至 +0.0158）。}
+
+\itemp{2、对 Problem 2 已充分约束的最终方案（\texttt{PCA128\_L2}），调整的收益主要体现为“稳均值、降方差、压差距”：}{由于 \texttt{PCA128\_L2} 在 Problem 2 中已采用强正则（$\lambda_v=0.1$）与紧凑 128 维有效秩子空间，其在 15\% 与 35\% 下本就未崩塌（调整前均值已达 0.4138 与 0.4149）。在此基础上施加 5 倍正则/联合调整（调整 2、4）或退阶至 14 参 \texttt{PCA\_128}（调整 5），虽未进一步拉高点估计（与调整前差值 $-0.0012$ 至 $+0.0003$，CI 均含零），却显著改善了估计稳定性：15\% 下泛化差距由 +0.0274 压降至 \btxt{+0.0169—+0.0207}，跨子集抽样标准差由 $\pm 0.0012$ 缩至 \btxt{$\pm 0.0005$—$\pm 0.0008$}（$\mathrm{AUC}$ 标准差亦由 $\pm 0.0035$ 缩至 $\pm 0.0021$）；35\% 下增大热度平滑伪计数（$m=40$，调整 3）还将 \texttt{dev\_late} 复核推升至全场最高的 \btxt{0.3963}。}
+
+\itemp{3、综合建议：}{在实际部署中，当训练展示充足（$\ge 35\%$，约 6\,700 条以上）时，保持 \btxt{\texttt{PCA128\_L2}（270 参）} 并在中等规模下适度上调热度平滑伪计数即可实现精度与跨日稳健性双优；当数据极度稀缺（15\% 及以下，不足 3\,000 条）时，可优先退阶至极简 14 参 \btxt{\texttt{PCA\_128}+平滑} 或施加 5 倍正则的 \texttt{PCA128\_L2}，在几乎不损失任何 $\mathrm{nDCG}@10$ 的前提下把小样本抽样方差与过拟合风险降至最低。}
+
+\end{document}
