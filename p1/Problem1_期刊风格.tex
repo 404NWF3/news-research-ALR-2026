@@ -219,18 +219,20 @@
 
 \itemp{3、缺乏行为上下文与空历史失效。}{语义向量不感知新闻热度、曝光疲劳与已读去重，且在空历史（$L=0$）下退化为常值。}
 
-\itemp{4、高维适配的参数膨胀风险。}{若直接在 384 维空间自由学习双线性矩阵 $\mathbf{W}\in\mathbb{R}^{384\times 384}$（147\,456 参），在 19\,321 次训练展示（尤其是 Problem 3 缩减至 15\% 即 2\,898 次展示）下极易高方差过拟合，必须引入低复杂度结构约束。}
+\itemp{4、标题与摘要拼接编码混杂表层诱因与实质内容。}{给定的 384 维向量将标题与摘要直接拼接后整体编码，未区分读者点击前直接接触的标题信息与点击后的正文摘要内容。现实中部分新闻存在“标题党”倾向，标题的悬念或情绪表达往往与实质内容语义偏离（Banerjee \& Urminsky, 2025）；拼接编码既可能稀释标题本身的点击触发信号，又掩盖了标题与内容的语义错位，后续可考虑将标题与内容分别编码以分离两类表征。}
+
+\itemp{5、高维适配的参数膨胀风险。}{若直接在 384 维空间自由学习双线性矩阵 $\mathbf{W}\in\mathbb{R}^{384\times 384}$（147\,456 参），在 19\,321 次训练展示（尤其是 Problem 3 缩减至 15\% 即 2\,898 次展示）下极易高方差过拟合，必须引入低复杂度结构约束。}
 
 \section{初始排序模型构建与开发结果}
 
 \subsection{特征分组与成对正则化学习}
-在严格前向防泄漏协议下构建三组特征（\texttt{dev\_train} 当日仅用更早日期统计，无记录回退至 $\pi_0=0.04$；\texttt{dev\_val} 用全部 \texttt{dev\_train} 统计）：
+在严格前向防泄漏协议下，本文结合数字内容消费领域的管理科学理论，围绕三类核心效应构建三组特征（\texttt{dev\_train} 当日仅用更早日期统计，无记录回退至 $\pi_0=0.04$；\texttt{dev\_val} 用全部 \texttt{dev\_train} 统计）：
 
-\itemp{1、行为组（9 项）：}{含新闻热度（\texttt{pop\_logit}）、对数曝光次数（\texttt{pop\_log\_exp}）、主类别热度（\texttt{cat\_logit}）、子类别热度（\texttt{sub\_logit}）、历史主类别占比（\texttt{hist\_cat\_frac}）、历史子类别占比（\texttt{hist\_sub\_frac}）、末条主类别匹配（\texttt{last\_cat\_match}）、末条子类别匹配（\texttt{last\_sub\_match}）与重复阅读指示（\texttt{repeat\_news}）。}
+\itemp{1、行为组（9 项）：}{在信息流环境中，读者的点击决策同时受群体选择信号引发的观察学习（Tucker \& Zhang, 2011）、重复曝光诱发的注意力衰减（wear-out，Braun \& Moe, 2013）以及内容消费饱足效应（satiation，Song 等, 2019）共同驱动。据此构造新闻热度（\texttt{pop\_logit}）、对数曝光次数（\texttt{pop\_log\_exp}）、主类别热度（\texttt{cat\_logit}）、子类别热度（\texttt{sub\_logit}）、历史主类别占比（\texttt{hist\_cat\_frac}）、历史子类别占比（\texttt{hist\_sub\_frac}）、末条主类别匹配（\texttt{last\_cat\_match}）、末条子类别匹配（\texttt{last\_sub\_match}）与重复阅读指示（\texttt{repeat\_news}）。}
 
-\itemp{2、语义组（5 项）：}{含前述五种 384 维余弦相似度，即全历史均值（\texttt{cos\_full\_mean}）、末 5 条均值（\texttt{cos\_last5\_mean}）、末 1 条（\texttt{cos\_last1}）、近 5 条最大（\texttt{cos\_max5}）与全历史最大（\texttt{cos\_max\_full}）。}
+\itemp{2、语义组（5 项）：}{在线新闻消费中，算法对个体异质兴趣与内容语义的精细匹配构成了个性化推荐的核心增量，与群体热度及编辑筛选形成互补（Peukert 等, 2024；Song 等, 2019）。据此纳入前述五种 384 维余弦相似度，即全历史均值（\texttt{cos\_full\_mean}）、末 5 条均值（\texttt{cos\_last5\_mean}）、末 1 条（\texttt{cos\_last1}）、近 5 条最大（\texttt{cos\_max5}）与全历史最大（\texttt{cos\_max\_full}）。}
 
-\itemp{3、静态文本组（3 项）：}{含对数标题词数（\texttt{log\_title\_words}）、对数摘要词数（\texttt{log\_abs\_words}）与是否含摘要（\texttt{has\_abstract}）。}
+\itemp{3、静态文本组（3 项）：}{标题与摘要的长度、信息完整度等表层呈现框架亦可能独立作用于用户的点击意愿（Banerjee \& Urminsky, 2025）。据此构造对数标题词数（\texttt{log\_title\_words}）、对数摘要词数（\texttt{log\_abs\_words}）与是否含摘要（\texttt{has\_abstract}）。}
 
 排序模型采用无截距 $L_2$ 正则化成对 Logistic 目标。对 \texttt{dev\_train} 中每个点击候选随机不放回抽取至多 5 个同展示未点击候选，共得 134\,488 对特征差分 $\mathbf{d}_k=\mathbf{x}_{i,j^{+}}-\mathbf{x}_{i,j^{-}}$，按训练集标准差缩放为 $\tilde{\mathbf{d}}_k$ 后对称构造 $(\tilde{\mathbf{d}}_k,1)$ 与 $(-\tilde{\mathbf{d}}_k,0)$，求解
 \begin{equation}
@@ -266,9 +268,9 @@
 
 \itemp{1、行为与 384 维语义高度互补。}{\texttt{M3b}（14 项）在四项指标上全部居首（$\mathrm{AUC}=0.6677$、$\mathrm{nDCG}@10=0.4097$），相对纯行为 \texttt{M2b} 净增 \btxt{+0.0390}（95\% 聚类 CI $[+0.0331,+0.0447]$），相对零参数余弦 \texttt{M1c} 净增 \btxt{+0.0312}（$[+0.0262,+0.0364]$）。}
 
-\itemp{2、多粒度语义聚合显著胜出。}{由单一均值余弦 \texttt{M3a}（0.3996）扩展至 5 项语义相似度 \texttt{M3b}（0.4097），$\mathrm{nDCG}@10$ 提高 \btxt{+0.0102}（$[+0.0068,+0.0137]$）。\texttt{M3b} 标准化系数前四位依次为 \texttt{cos\_full\_mean}（+0.4324）、\texttt{cos\_max\_full}（+0.3661）、\texttt{pop\_logit}（+0.3480）与 \texttt{hist\_sub\_frac}（+0.2193）；\texttt{repeat\_news}（$-0.1510$）与 \texttt{pop\_log\_exp}（$-0.1143$）呈显著负权重，分别刻画已读排斥与老新闻曝光疲劳。}
+\itemp{2、多粒度语义聚合显著胜出。}{由单一均值余弦 \texttt{M3a}（0.3996）扩展至 5 项语义相似度 \texttt{M3b}（0.4097），$\mathrm{nDCG}@10$ 提高 \btxt{+0.0102}（$[+0.0068,+0.0137]$）。\texttt{M3b} 标准化系数前四位依次为 \texttt{cos\_full\_mean}（+0.4324）、\texttt{cos\_max\_full}（+0.3661）、\texttt{pop\_logit}（+0.3480）与 \texttt{hist\_sub\_frac}（+0.2193），清晰印证了个体偏好匹配与群体流行度两类效应的主导地位；\texttt{repeat\_news}（$-0.1510$）与 \texttt{pop\_log\_exp}（$-0.1143$）呈显著负权重，则与已读饱足排斥及重复曝光衰减（wear-out）一致。}
 
-\itemp{3、静态长度特征未带来正向时间外增量。}{加入标题/摘要长度的 \texttt{M3c} 相对 \texttt{M3b} 反而小幅下降 $-0.0024$（95\% CI $[-0.0052,+0.0003]$），$\mathrm{AUC}$ 亦由 0.6677 降至 0.6617。因预训练向量已编码标题与摘要文本，且长度分布易受单日编辑结构漂移影响，本文冻结更简洁、表现更优的 \btxt{\texttt{M3b}（14 项，$C=0.1$）} 作为初始排序基线。}
+\itemp{3、静态长度特征未带来正向时间外增量。}{加入标题/摘要长度的 \texttt{M3c} 相对 \texttt{M3b} 反而小幅下降 $-0.0024$（95\% CI $[-0.0052,+0.0003]$），$\mathrm{AUC}$ 亦由 0.6677 降至 0.6617。因预训练向量已编码标题与摘要文本，且粗粒度长度指标难以刻画精细标题语言线索（Banerjee \& Urminsky, 2025），其分布又易受单日编辑结构漂移影响，本文冻结更简洁、表现更优的 \btxt{\texttt{M3b}（14 项，$C=0.1$）} 作为初始排序基线。}
 
 \itemp{4、机制分解（图~\ref{fig:4}b、表~\ref{tab:hist}）。}{第一，在含冷启动点击展示（$N=3\,866$）上，\texttt{M3b - M2b} 为 +0.0287（$[+0.0215,+0.0361]$）；在仅点击热启动老新闻的展示（$N=2\,461$）上，\texttt{M2b} 受曝光疲劳负权重拖累跌至 0.3246，\texttt{M3b} 凭借语义匹配将其抬升至 0.3797，净增高达 \btxt{+0.0551}（$[+0.0462,+0.0641]$，冷热组差 $-0.0263$，CI $[-0.0381,-0.0147]$），说明语义特征在“热度/新鲜度失效”时同样发挥关键救场作用。第二，\texttt{unseen} 读者增益（+0.0450，$[+0.0331,+0.0571]$）在点估计上高于 \texttt{seen} 读者（+0.0371，$[+0.0303,+0.0437]$），但组间差 +0.0079 的 95\% CI $[-0.0061,+0.0214]$ 包含零，单日验证尚不足以断言读者组间异质性显著。第三，按历史长度分层（表~\ref{tab:hist}），空历史（$L=0$）无语义增益，而 $L\ge 1$ 各层均显著为正，并在 6—20 条与 $>20$ 条长历史层达到峰值（+0.0407、+0.0418）。}
 
@@ -296,13 +298,18 @@ $L>20$ & 3\,067 & 0.3590 & 0.3625 & 0.4008 & $+0.0418\ [+0.0334,\,+0.0497]$ \\
 
 初始主模型 \texttt{M3b} 虽将验证集 $\mathrm{nDCG}@10$ 推至 0.4097，但仅将 384 维预训练向量压缩为 5 个冻结等权的标量余弦相似度，未能利用图~\ref{fig:3}a 揭示的核心高维结构——即点击相关语义信号高度集中在头部主子空间，而尾部 320 维承载了 43.38\% 的无关噪声方差。
 
-结合课程第十四讲“从预训练到结构化微调”思想（$\theta=\theta_0+\Delta\theta$），本文提出贯穿 Problem 2 与 Problem 3 的核心模型选择问题：\btxt{在 \texttt{M3b} 的基础行为特征与冻结预训练内积 $\mathbf{h}_u^\top\mathbf{e}_j$ 之上，应如何对高维语义匹配映射 $\mathbf{W}=\mathbf{I}+\Delta\mathbf{W}$ 及全局内容先验 $\mathbf{v}^\top\mathbf{e}_j$ 施加可量化的结构约束，并合理利用阅读历史？} 具体可沿以下复杂度谱展开对照：（1）\btxt{L0（冻结基线 \texttt{M3b}）}：$\Delta\mathbf{W}=\mathbf{0}$；（2）\btxt{L1（内容先验微调）}：仅学 384 维全局内容点击偏置 $\mathbf{v}^\top\mathbf{e}_j$，区分“热门主题偏置”与“个性化交互”；（3）\btxt{L2（对角小幅微调）}：$\Delta\mathbf{W}=\operatorname{diag}(\boldsymbol{\delta})$ 加 $L_2$ 惩罚，按维重加权以抑制尾部噪声；（4）\btxt{L3（残差低秩适配）}：$\Delta\mathbf{W}=\mathbf{U}\mathbf{V}^\top$，显式约束 $\operatorname{rank}(\Delta\mathbf{W})\le r$（$r\in\{4,8,16,32,64\}$）与 Frobenius 范数惩罚（并与无监督 PCA 截断对照）。Problem 2 将考察该复杂度谱在完整历史与末 5 条历史、已见与未见读者及开发内较晚日（11 月 14 日）上的稳定性；Problem 3 则将训练展示依次缩减至 35\%（6\,762 条）与 15\%（2\,898 条），检验高维小样本下原有的结构选择是否因方差膨胀而失效，以及降秩、增强正则或早停能否有效改善泛化表现。
+结合“从预训练到结构化微调”思想（$\theta=\theta_0+\Delta\theta$），本文提出贯穿 Problem 2 与 Problem 3 的核心模型选择问题：\btxt{在 \texttt{M3b} 的基础行为特征与冻结预训练内积 $\mathbf{h}_u^\top\mathbf{e}_j$ 之上，应如何对高维语义匹配映射 $\mathbf{W}=\mathbf{I}+\Delta\mathbf{W}$ 及全局内容先验 $\mathbf{v}^\top\mathbf{e}_j$ 施加可量化的结构约束，并合理利用阅读历史？} 具体可沿以下复杂度谱展开对照：（1）\btxt{L0（冻结基线 \texttt{M3b}）}：$\Delta\mathbf{W}=\mathbf{0}$；（2）\btxt{L1（内容先验微调）}：仅学 384 维全局内容点击偏置 $\mathbf{v}^\top\mathbf{e}_j$，区分“热门主题偏置”与“个性化交互”；（3）\btxt{L2（对角小幅微调）}：$\Delta\mathbf{W}=\operatorname{diag}(\boldsymbol{\delta})$ 加 $L_2$ 惩罚，按维重加权以抑制尾部噪声；（4）\btxt{L3（残差低秩适配）}：$\Delta\mathbf{W}=\mathbf{U}\mathbf{V}^\top$，显式约束 $\operatorname{rank}(\Delta\mathbf{W})\le r$（$r\in\{4,8,16,32,64\}$）与 Frobenius 范数惩罚（并与无监督 PCA 截断对照）。Problem 2 将考察该复杂度谱在完整历史与末 5 条历史、已见与未见读者及开发内较晚日（11 月 14 日）上的稳定性；Problem 3 则将训练展示依次缩减至 35\%（6\,762 条）与 15\%（2\,898 条），检验高维小样本下原有的结构选择是否因方差膨胀而失效，以及降秩、增强正则或早停能否有效改善泛化表现。
 
 \vspace{2pt}
 \begingroup
-\fontsize{9.5bp}{13bp}\selectfont
-\noindent{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont\color{DeepTeal}参考文献}\par\nopagebreak\vspace{2pt}
-\noindent [1]\enspace WU F, QIAO Y, CHEN J H, et al. MIND: A Large-scale Dataset for News Recommendation[C]//Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. 2020: 3597--3606.
+\fontsize{9.5bp}{13.5bp}\selectfont\raggedright
+\noindent{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont\color{DeepTeal}参考文献}\par\nopagebreak\vspace{3pt}
+\noindent [1]\enspace WU F, QIAO Y, CHEN J H, et al. MIND: A Large-scale Dataset for News Recommendation[C]//Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. 2020: 3597--3606.\par\vspace{1.5pt}
+\noindent [2]\enspace TUCKER C, ZHANG J. How Does Popularity Information Affect Choices? A Field Experiment[J]. Management Science, 2011, 57(5): 828--842.\par\vspace{1.5pt}
+\noindent [3]\enspace BRAUN M, MOE W W. Online Display Advertising: Modeling the Effects of Multiple Creatives and Individual Impression Histories[J]. Marketing Science, 2013, 32(5): 753--767.\par\vspace{1.5pt}
+\noindent [4]\enspace SONG Y, SAHOO N, OFEK E. When and How to Diversify---A Multicategory Utility Model for Personalized Content Recommendation[J]. Management Science, 2019, 65(8): 3737--3757.\par\vspace{1.5pt}
+\noindent [5]\enspace PEUKERT C, SEN A, CLAUSSEN J. The Editor and the Algorithm: Recommendation Technology in Online News[J]. Management Science, 2024, 70(9): 5816--5831.\par\vspace{1.5pt}
+\noindent [6]\enspace BANERJEE A, URMINSKY O. The Language That Drives Engagement: A Systematic Large-scale Analysis of Headline Experiments[J]. Marketing Science, 2025, 44(3): 566--592.\par
 \endgroup
 
 \end{document}

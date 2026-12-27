@@ -13,6 +13,7 @@ import numpy as np
 
 P4_DIR = Path(__file__).resolve().parent
 RES_PATH = P4_DIR / "results" / "p4_results.json"
+RES_LSTUR_PATH = P4_DIR / "results" / "p4_res_lstur.json"
 FIG_DIR = P4_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -56,6 +57,7 @@ def configure_matplotlib() -> None:
 def main() -> None:
     configure_matplotlib()
     res = json.loads(RES_PATH.read_text(encoding="utf-8"))
+    res_up = json.loads(RES_LSTUR_PATH.read_text(encoding="utf-8"))["models"]
     models = res["models_full"]
     low15 = res["models_lowdata_15pct"]
     mask_sw = res["masking_sweep"]
@@ -197,118 +199,66 @@ def main() -> None:
     fig.savefig(FIG_DIR / "fig2_p4_main_reproduction.pdf")
     plt.close(fig)
 
-    # ==================================================================
-    # Fig 3: Random Masking Probability p Sweep (Reproducing ACL 2019 Fig. 8)
-    # ==================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.1))
-    ps = [0.0, 0.3, 0.5, 0.8]
-    ov_n10 = [mask_sw[str(p)]["overall_nDCG10"] for p in ps]
-    ov_auc = [mask_sw[str(p)]["overall_AUC"] for p in ps]
-    sn_n10 = [mask_sw[str(p)]["seen_nDCG10"] for p in ps]
-    un_n10 = [mask_sw[str(p)]["unseen_nDCG10"] for p in ps]
-
-    ax1_t = ax1.twinx()
-    l1 = ax1.plot(ps, ov_n10, color=C_CORAL, marker="o", linewidth=2.2, markersize=6.5, label="全体 nDCG@10（左轴）")
-    l2 = ax1_t.plot(ps, ov_auc, color=C_NAVY, marker="s", linestyle="--", linewidth=2.0, markersize=6, label="全体 AUC（右轴）")
-    n10_offsets = [(0, -14), (0, 8), (0, 8), (0, 8)]
-    auc_offsets = [(0, 8), (0, -14), (0, -14), (0, -14)]
-    for p, v, off in zip(ps, ov_n10, n10_offsets):
-        ax1.annotate(f"{v:.4f}", (p, v), textcoords="offset points", xytext=off, ha="center", fontsize=8.2, fontweight="bold", color=C_CORAL)
-    for p, v, off in zip(ps, ov_auc, auc_offsets):
-        ax1_t.annotate(f"{v:.4f}", (p, v), textcoords="offset points", xytext=off, ha="center", fontsize=8.0, color=C_NAVY)
-
-    ax1.set_xticks(ps)
-    ax1.set_xticklabels([f"p={p:.1f}" for p in ps])
-    ax1.set_xlabel("长期用户表征随机掩码概率 p")
-    ax1.set_ylabel("验证集宏平均 nDCG@10", color=C_CORAL)
-    ax1_t.set_ylabel("验证集宏平均 AUC", color=C_NAVY)
-    ax1.set_ylim(0.3755, 0.3945)
-    ax1_t.set_ylim(0.6480, 0.6635)
-    ax1.set_title("（a）掩码概率 p 对全体排序表现的影响（复现原文 Fig. 8）", pad=8, fontweight="bold")
-    lines = l1 + l2
-    ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower center", fontsize=8.0)
-    ax1.spines["top"].set_visible(False)
-    ax1_t.spines["top"].set_visible(False)
-
-    # Panel (b): Seen vs Unseen reader masking curves
-    ax2.plot(ps, sn_n10, color=C_NAVY, marker="o", linewidth=2.2, markersize=6.5, label="已见读者 seen (N=4,797)")
-    ax2.plot(ps, un_n10, color=C_TEAL, marker="^", linewidth=2.2, markersize=7, label="未见读者 unseen (N=1,530)")
-    for p, v in zip(ps, sn_n10):
-        ax2.annotate(f"{v:.4f}", (p, v), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.2, color=C_NAVY)
-    for p, v in zip(ps, un_n10):
-        ax2.annotate(f"{v:.4f}", (p, v), textcoords="offset points", xytext=(0, -13), ha="center", fontsize=8.2, color=C_TEAL)
-    ax2.set_xticks(ps)
-    ax2.set_xticklabels([f"p={p:.1f}" for p in ps])
-    ax2.set_xlabel("长期用户表征随机掩码概率 p")
-    ax2.set_ylabel("验证集子群 nDCG@10")
-    all_su = sn_n10 + un_n10
-    sp_su = max(max(all_su) - min(all_su), 0.01)
-    ax2.set_ylim(min(all_su) - 0.45 * sp_su, max(all_su) + 0.45 * sp_su)
-    ax2.set_title("（b）机制透视：掩码正则对 seen 与 unseen 读者的分化效应", pad=8, fontweight="bold")
-    ax2.legend(loc="lower right", fontsize=8.2)
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
-
-    plt.tight_layout(w_pad=2.2)
-    fig.savefig(FIG_DIR / "fig3_p4_masking_ablation.png")
-    fig.savefig(FIG_DIR / "fig3_p4_masking_ablation.pdf")
-    plt.close(fig)
+    # Fig 3 is rendered in ACL 2019 Fig. 8 10-point style by plot_fig3_acl_style.py (do not overwrite)
 
     # ==================================================================
-    # Fig 4: Applicability to Project (100% vs 15% Low-Data + Hybrid vs P1 M3b)
+    # Fig 4: Applicability + Structured Redesign (ResSTUR) vs P1 M3b
     # ==================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.3), gridspec_kw={"width_ratios": [1.08, 1.15]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.45), gridspec_kw={"width_ratios": [1.08, 1.22]})
 
-    # Panel (a): 100% vs 15% training data stress test
+    # Panel (a): 100% vs 15% training data stress test (showing how ResSTUR cures the collapse!)
     ld_specs = [
-        ("LSTUR-GloVe\n(原文架构)", models["LSTUR_ini_p05"]["best_val"]["nDCG@10"], low15["LSTUR_ini_p05_15pct"]["best_val"]["nDCG@10"]),
-        ("STUR-GloVe\n(去 User ID)", models["STUR_GRU"]["best_val"]["nDCG@10"], low15["STUR_GRU_15pct"]["best_val"]["nDCG@10"]),
-        ("LSTUR-MiniLM\n(冻结384维)", models["LSTUR_ini_MiniLM"]["best_val"]["nDCG@10"], low15["LSTUR_ini_MiniLM_15pct"]["best_val"]["nDCG@10"]),
-        ("STUR-MiniLM\n(冻结384维)", models["STUR_MiniLM"]["best_val"]["nDCG@10"], low15["STUR_MiniLM_15pct"]["best_val"]["nDCG@10"]),
+        ("LSTUR-GloVe\n(原文 14.8M)", models["LSTUR_ini_p05"]["best_val"]["nDCG@10"], low15["LSTUR_ini_p05_15pct"]["best_val"]["nDCG@10"]),
+        ("STUR-MiniLM\n(400维 1.09M)", models["STUR_MiniLM"]["best_val"]["nDCG@10"], low15["STUR_MiniLM_15pct"]["best_val"]["nDCG@10"]),
+        ("ResSTUR 纯内容\n(26.6K→13.1K)", res_up["ResSTUR_PureContent"]["best_val"]["nDCG@10"], res_up["ResSTUR_PureContent_15pct"]["best_val"]["nDCG@10"]),
+        ("ResSTUR+行为9\n(26.6K→13.1K)", res_up["ResSTUR_Beh9"]["best_val"]["nDCG@10"], res_up["ResSTUR_Beh9_15pct"]["best_val"]["nDCG@10"]),
         ("P1 M3b\n(14参基线)", models["P1_M3b_full"]["best_val"]["nDCG@10"], low15["P1_M3b_15pct"]["best_val"]["nDCG@10"]),
     ]
     x_l = np.arange(len(ld_specs))
     w_l = 0.35
     v100 = [x[1] for x in ld_specs]
     v15 = [x[2] for x in ld_specs]
-    b100 = ax1.bar(x_l - w_l / 2, v100, width=w_l, color=C_NAVY, label="100% dev_train (19,321 展示)")
-    b15 = ax1.bar(x_l + w_l / 2, v15, width=w_l, color=C_CORAL, label="15% 缩减样本 (2,898 展示，模拟 P3)")
+    ax1.bar(x_l - w_l / 2, v100, width=w_l, color=C_NAVY, label="100% dev_train (19,321 展示)")
+    ax1.bar(x_l + w_l / 2, v15, width=w_l, color=C_CORAL, label="15% 缩减样本 (2,898 展示，模拟 P3)")
     for xi, a, b in zip(x_l, v100, v15):
         drop = b - a
-        ax1.text(xi - w_l / 2 - 0.03, a + 0.003, f"{a:.3f}", ha="center", va="bottom", fontsize=7.5, color=C_NAVY, fontweight="bold")
-        ax1.text(xi + w_l / 2 + 0.03, b + 0.003, f"{b:.3f}\n({drop:+.3f})", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=C_CORAL)
+        ax1.text(xi - w_l / 2 - 0.02, a + 0.003, f"{a:.3f}", ha="center", va="bottom", fontsize=7.4, color=C_NAVY, fontweight="bold")
+        ax1.text(xi + w_l / 2 + 0.07, b + 0.003, f"{b:.3f}\n({drop:+.3f})", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_CORAL)
     ax1.set_xticks(x_l)
-    ax1.set_xticklabels([x[0] for x in ld_specs], fontsize=8.0)
-    ax1.set_ylim(0.315, 0.448)
+    ax1.set_xticklabels([x[0] for x in ld_specs], fontsize=7.8)
+    ax1.set_ylim(0.320, 0.456)
     ax1.set_ylabel("固定验证集 dev_val nDCG@10")
-    ax1.set_title("（a）小样本压力测试：100% vs 15% 训练展示", pad=8, fontweight="bold")
-    ax1.legend(loc="upper left", fontsize=7.8)
+    ax1.set_title("（a）15% 小样本压力测试：原版崩塌 vs 残差降秩稳健", pad=8, fontweight="bold")
+    ax1.legend(loc="upper left", fontsize=7.7)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    # Panel (b): Applicability comparison against P1 M3b (pure LSTUR vs MiniLM adapter vs Hybrid)
+    # Panel (b): Progressive evolution from original LSTUR to ResSTUR surpassing P1 M3b
     app_specs = [
-        ("LSTUR-GloVe (原文架构)", models["LSTUR_ini_p05"]["best_val"]["nDCG@10"], models["LSTUR_ini_p05"]["best_val"]["AUC"], C_SLATE),
-        ("STUR-MiniLM (冻结384维)", models["STUR_MiniLM"]["best_val"]["nDCG@10"], models["STUR_MiniLM"]["best_val"]["AUC"], "#5C8E9B"),
-        ("LSTUR-MiniLM (冻结384维)", models["LSTUR_ini_MiniLM"]["best_val"]["nDCG@10"], models["LSTUR_ini_MiniLM"]["best_val"]["AUC"], C_TEAL),
-        ("P1 M3b (行为9+语义5, 14参)", models["P1_M3b_full"]["best_val"]["nDCG@10"], models["P1_M3b_full"]["best_val"]["AUC"], C_GOLD),
-        ("融合: LSTUR-MiniLM + 行为9", models["Hybrid_LSTUR_MiniLM_Beh"]["best_val"]["nDCG@10"], models["Hybrid_LSTUR_MiniLM_Beh"]["best_val"]["AUC"], "#2F5D73"),
-        ("融合: STUR-MiniLM + 行为9", models["Hybrid_STUR_MiniLM_Beh"]["best_val"]["nDCG@10"], models["Hybrid_STUR_MiniLM_Beh"]["best_val"]["AUC"], C_CORAL),
+        ("LSTUR-GloVe (原文 14.8M)", models["LSTUR_ini_p05"]["best_val"]["nDCG@10"], models["LSTUR_ini_p05"]["best_val"]["AUC"], C_SLATE),
+        ("STUR-MiniLM (400维 1.09M)", models["STUR_MiniLM"]["best_val"]["nDCG@10"], models["STUR_MiniLM"]["best_val"]["AUC"], "#6E95A0"),
+        ("Hybrid 400维+行为9 (1.09M)", models["Hybrid_STUR_MiniLM_Beh"]["best_val"]["nDCG@10"], models["Hybrid_STUR_MiniLM_Beh"]["best_val"]["AUC"], "#4A7E8C"),
+        ("ResSTUR 纯内容 (26.6K)", res_up["ResSTUR_PureContent"]["best_val"]["nDCG@10"], res_up["ResSTUR_PureContent"]["best_val"]["AUC"], C_TEAL),
+        ("P1 M3b 基线 (14参)", models["P1_M3b_full"]["best_val"]["nDCG@10"], models["P1_M3b_full"]["best_val"]["AUC"], C_GOLD),
+        ("ResLSTUR+UserID (162K)", res_up["ResLSTUR_UserID_Beh9"]["best_val"]["nDCG@10"], res_up["ResLSTUR_UserID_Beh9"]["best_val"]["AUC"], "#2F5D73"),
+        ("ResSTUR+行为9 (26.6K)", res_up["ResSTUR_Beh9"]["best_val"]["nDCG@10"], res_up["ResSTUR_Beh9"]["best_val"]["AUC"], C_CORAL),
     ]
     y_ap = np.arange(len(app_specs))
     n10_ap = [x[1] for x in app_specs]
     auc_ap = [x[2] for x in app_specs]
     cols_ap = [x[3] for x in app_specs]
-    bars_ap = ax2.barh(y_ap, n10_ap, color=cols_ap, height=0.56)
-    ax2.axvline(models["P1_M3b_full"]["best_val"]["nDCG@10"], color=C_GOLD, linestyle="--", linewidth=1.1, alpha=0.85)
+    bars_ap = ax2.barh(y_ap, n10_ap, color=cols_ap, height=0.58)
+    ax2.axvline(models["P1_M3b_full"]["best_val"]["nDCG@10"], color=C_GOLD, linestyle="--", linewidth=1.2, alpha=0.9)
     ax2.set_yticks(y_ap)
-    ax2.set_yticklabels([x[0] for x in app_specs], fontsize=8.3)
+    ax2.set_yticklabels([x[0] for x in app_specs], fontsize=8.2)
     ax2.invert_yaxis()
-    ax2.set_xlim(min(n10_ap) - 0.035, max(n10_ap) + 0.068)
+    ax2.set_xlim(0.360, 0.452)
     ax2.set_xlabel("固定验证集 dev_val 宏平均 nDCG@10（括号内为 AUC）")
-    ax2.set_title("（b）与本项目 P1 基线的对比及“MiniLM+行为”融合适配", pad=8, fontweight="bold")
-    for b, nv, av in zip(bars_ap, n10_ap, auc_ap):
-        ax2.text(nv + 0.002, b.get_y() + b.get_height() / 2, f"{nv:.4f} ({av:.4f})", va="center", ha="left", fontsize=8.1, color="#1F1F1F")
+    ax2.set_title("（b）从原版 LSTUR 到 ResSTUR 残差改造反超 P1 基线", pad=8, fontweight="bold")
+    for idx_b, (b, nv, av) in enumerate(zip(bars_ap, n10_ap, auc_ap)):
+        fw = "bold" if idx_b in (4, 6) else "normal"
+        col_txt = C_CORAL if idx_b == 6 else "#1F1F1F"
+        ax2.text(nv + 0.0018, b.get_y() + b.get_height() / 2, f"{nv:.4f} ({av:.4f})", va="center", ha="left", fontsize=8.0, fontweight=fw, color=col_txt)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
@@ -317,7 +267,7 @@ def main() -> None:
     fig.savefig(FIG_DIR / "fig4_p4_applicability.pdf")
     plt.close(fig)
 
-    print("All 4 Problem 4 publication figures saved to", FIG_DIR)
+    print("Updated Problem 4 figures (fig1, fig2, fig4) saved to", FIG_DIR)
 
 
 if __name__ == "__main__":

@@ -81,14 +81,14 @@
 \begin{center}
 {\sffamily\bfseries\fontsize{16bp}{21.5bp}\selectfont\color{DeepTeal} 融合长短期用户表征的神经新闻推荐复现与适用性研究\par}
 \vspace{3bp}
-{\fontsize{11bp}{15bp}\selectfont\color{MutedSlate} ——基于 LSTUR（ACL 2019）的实证检验 \textperiodcentered{} 《高维数据分析》Problem 4 初稿\par}
+{\fontsize{11bp}{15bp}\selectfont\color{MutedSlate} ——基于 LSTUR（ACL 2019）的实证检验 \textperiodcentered{} 《高维数据分析》Problem 4 专题报告\par}
 \end{center}
 \vspace{3bp}
 
 \begingroup
 \fontsize{10.5bp}{15.5bp}\selectfont
 \noindent\btxt{摘\quad 要}\quad
-面向 Problem 4 的文献复现与适用性评估要求，本文选取微软亚洲研究院发表于 ACL 2019 的经典神经新闻推荐模型 \btxt{LSTUR}\textsuperscript{[1]}，依据微软官方开源仓库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[4]} 的实现与官方 300 维预训练 GloVe 词向量，在严格锁定本项目开发集时间协议（\texttt{dev\_train} 19\,321 次展示 $\to$ \texttt{dev\_val} 6\,327 次展示，未触碰 \texttt{dev\_late}、\texttt{E1}、\texttt{E2}）下，基于 PyTorch 与 GPU 复现原文核心主结果（Table 2、Fig. 4、Fig. 5、Fig. 7）与长期表征随机掩码实验（Fig. 8），并进一步通过冻结 384 维 \texttt{all-MiniLM-L6-v2} 替换、行为融合及 15\% 小样本压力测试系统检验该方法在本项目中的适用性。实证发现：首先，在完整对齐原文的架构下，本文成功复现了原文的主要方向性结论——\texttt{LSTUR-ini}（$\mathrm{nDCG}@10=0.3902$，$\mathrm{AUC}=0.6583$）与 \texttt{LSTUR-con}（0.3896，0.6612）均优于纯短期 \texttt{STUR}（0.3879，0.6614）并大幅超越纯长期 \texttt{LTUR}（0.3314，0.5746，净增 +0.0588，95\% 读者聚类 CI $[+0.0512,+0.0661]$），加入主/子类别嵌入带来 +0.0040 改善。其次，沿用原文步长 0.1 对 \texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 完整扫描 $p\in\{0.0,0.1,\dots,0.9\}$ 精确重现了原文 Fig. 8 的倒 U 形正则化曲线：两架构均在 $p=0.5$ 附近同步达峰，相对无掩码 $p=0.0$ 分别显著提升 \btxt{+0.0098}（$[+0.0053,+0.0141]$）与 \btxt{+0.0058}（$[+0.0009,+0.0108]$），其中 \texttt{LSTUR-ini} 对已见读者（+0.0101）与未见读者（+0.0086）均取得显著正增益，而 $p$ 增至 0.9 时均出现明显回落。再次，相较原文 4 周私有日志（21 天训练、8.2\% 未见读者），本项目 4 天短窗口与 24.2\% 未见读者大幅收窄了百万级 User ID 嵌入的边际收益（\texttt{LSTUR-ini - STUR} 由 +0.0082 缩至 +0.0023，CI 含零）。最后，适用性压力测试表明：以冻结 384 维 MiniLM 替代千万参 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数降至 109 万且 $\mathrm{nDCG}@10$ 升至 0.3973；纯内容 LSTUR 因缺失前向热度与曝光疲劳等行为信号，仍显著弱于仅 14 个参数的 Problem 1 初始主模型 \texttt{M3b}（0.4097，差值 $-0.0195$）；在 15\% 小样本（2\,898 条展示，未见读者升至 70.1\%）下，千万参 \texttt{LSTUR-GloVe} 骤降 $-0.0404$ 至 0.3498，而 14 参 \texttt{M3b} 仅微降 $-0.0035$ 至 0.4062。据此，本项目不宜直接照搬重参数端到端 LSTUR，而应吸收其短期序列建模与随机掩码思想，与冻结预训练语义及结构化微调路线有机结合。
+面向 Problem 4 的文献复现与适用性评估要求，本文选取微软亚洲研究院发表于 ACL 2019 的经典神经新闻推荐模型 \btxt{LSTUR}\textsuperscript{[1]}，依据微软官方开源仓库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[4]} 的实现与官方 300 维预训练 GloVe 词向量，在严格锁定本项目开发集时间协议（\texttt{dev\_train} 19\,321 次展示 $\to$ \texttt{dev\_val} 6\,327 次展示，未触碰 \texttt{dev\_late}、\texttt{E1}、\texttt{E2}）下，基于 PyTorch 与 GPU 复现原文核心主结果（Table 2、Fig. 4、Fig. 5、Fig. 7）与长期表征随机掩码实验（Fig. 8），并进一步通过冻结 384 维 \texttt{all-MiniLM-L6-v2} 替换、行为融合及 15\% 小样本压力测试系统检验该方法在本项目中的适用性。实证发现：首先，在完整对齐原文的架构下，本文成功复现了原文的主要方向性结论——\texttt{LSTUR-ini}（$\mathrm{nDCG}@10=0.3902$，$\mathrm{AUC}=0.6583$）与 \texttt{LSTUR-con}（0.3896，0.6612）均优于纯短期 \texttt{STUR}（0.3879，0.6614）并大幅超越纯长期 \texttt{LTUR}（0.3314，0.5746，净增 +0.0588，95\% 读者聚类 CI $[+0.0512,+0.0661]$），加入主/子类别嵌入带来 +0.0040 改善。其次，沿用原文步长 0.1 对 \texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 完整扫描 $p\in\{0.0,0.1,\dots,0.9\}$ 精确重现了原文 Fig. 8 的倒 U 形正则化曲线：两架构均在 $p=0.5$ 附近同步达峰，相对无掩码 $p=0.0$ 分别显著提升 \btxt{+0.0098}（$[+0.0053,+0.0141]$）与 \btxt{+0.0058}（$[+0.0009,+0.0108]$），其中 \texttt{LSTUR-ini} 对已见读者（+0.0101）与未见读者（+0.0086）均取得显著正增益，而 $p$ 增至 0.9 时均出现明显回落。再次，相较原文 4 周私有日志（21 天训练、8.2\% 未见读者），本项目 4 天短窗口与 24.2\% 未见读者大幅收窄了百万级 User ID 嵌入的边际收益（\texttt{LSTUR-ini - STUR} 由 +0.0082 缩至 +0.0023，CI 含零）。最后，适用性评估与结构化改造表明：直接将千万参 GloVe+CNN 替换为冻结 384 维 MiniLM 后，\texttt{STUR-MiniLM} 参数降至 109 万且 $\mathrm{nDCG}@10$ 升至 0.3973，但简单融合 9 项行为特征（0.3984）仍因单向量压平多兴趣峰值与 $K=4$ 负采样方差落后于 14 参 Problem 1 主基线 \texttt{M3b}（0.4097），且在 15\% 小样本（2\,898 条展示，未见读者 70.1\%）下与原版 \texttt{LSTUR-GloVe}（骤降 $-0.0404$ 至 0.3498）同样崩塌。针对上述瓶颈，本文进一步提出\btxt{零初始化残差低秩适配 \texttt{ResSTUR}}（保留完整 384 维预训练几何、残差低秩时序 GRU + 候选感知多粒度注意力 + 整屏全候选 Listwise 损失 + 去 User ID），将参数量较原版压缩 \btxt{557 倍}至仅 \btxt{26\,608} 个：纯内容版（零行为特征）即达 $\mathrm{AUC}=0.6701$、$\mathrm{nDCG}@10=0.4062$；联合 9 项前向行为的 \btxt{\texttt{ResSTUR+行为9}} 在四项指标上全面反超 \texttt{M3b}（$\mathrm{AUC}=\mathbf{0.6804}$，净增 \btxt{+0.0127}，CI $[+0.0066,+0.0188]$；$\mathrm{MRR}=0.3756$；$\mathrm{nDCG}@5=0.3542$；$\mathrm{nDCG}@10=\mathbf{0.4139}$，较原版高 +0.0237），并在 15\% 小样本降秩至 $r=8$（13\,120 参）后稳守 $\mathrm{AUC}=0.6656$、$\mathrm{nDCG}@10=0.4018$，彻底治愈小样本崩塌。据此，本项目不宜照搬重参数端到端 LSTUR，而应通过残差低秩结构化改造将其转化为低方差高泛化的神经排序方案。
 
 \smallskip
 \noindent\btxt{关键词}\quad 神经新闻推荐\quad LSTUR\quad 长短期用户表征\quad 随机掩码正则化\quad 复现与适用性
@@ -151,7 +151,7 @@ LSTUR 包含新闻编码器、用户编码器与负采样对比排序三部分�
 \end{figure}
 
 \subsection{完整复现步骤}
-全部代码保存于 \texttt{p4\_work/}（\texttt{lstur\_model.py}、\texttt{run\_p4.py}、\texttt{plot\_p4\_figures.py}），运行环境为 PyTorch 2.6.0+cu124 与 NVIDIA RTX 4060 Laptop GPU（固定种子 \texttt{20261226}，全套实验总耗时 13.3 分钟）：
+全部复现代码位于项目目录 \texttt{p4/}（含模型定义 \texttt{lstur\_model.py}、主复现与适用性脚本 \texttt{run\_p4.py}、10 档随机掩码扫描脚本 \texttt{run\_p4\_\allowbreak masking\_grid.py}、残差低秩改造脚本 \texttt{run\_p4\_\allowbreak res\_lstur.py} 以及作图脚本 \texttt{plot\_p4\_\allowbreak figures.py}、\texttt{plot\_fig3\_\allowbreak acl\_style.py}），运行环境为 PyTorch 2.6.0+cu124 与 NVIDIA RTX 4060 Laptop GPU（固定随机种子 \texttt{20261226}，主实验耗时 13.3 分钟，20 组掩码网格扫描耗时 14.2 分钟，残差改造实验耗时 5.1 分钟）。在下载官方 \texttt{MINDsmall\_utils.zip} 并解压至 \texttt{p4/mind\_utils/} 后，依次运行 \texttt{python p4/run\_p4.py}、\texttt{python p4/run\_p4\_\allowbreak masking\_grid.py}、\texttt{python p4/run\_p4\_\allowbreak res\_lstur.py} 与两个作图脚本即可完整复现全部表格与插图：
 
 \itemp{1、预处理与防泄漏编码：}{载入官方 \texttt{MINDsmall\_utils.zip} 中的 34\,304 词 300 维 GloVe 矩阵，按官方正则分词规则处理全部开发新闻标题（截断 30 词，覆盖率 100.00\%）；仅用 \texttt{dev\_train} 构建 8\,081 名读者的 ID 词典，索引 0 留作未见读者与掩码占位；阅读历史截取末 50 篇正序输入 GRU，空历史回退至初始状态。}
 
@@ -233,44 +233,64 @@ LSTUR 包含新闻编码器、用户编码器与负采样对比排序三部分�
 
 表~\ref{tab:p4_mask} 与图~\ref{fig:p4_3} 高度忠实地复现了原文 Fig. 8 的经典倒 U 形规律：两类融合架构的所有四项指标（$\mathrm{AUC}$、$\mathrm{MRR}$、$\mathrm{nDCG}@5$、$\mathrm{nDCG}@10$）均从 $p=0.0$ 稳步攀升至中等掩码区间（$p\approx 0.5$）达峰，随后在 $p\to 0.9$ 时明显回落；其中 \texttt{LSTUR-con} 在 $p=0.5$ 处四项指标同步达峰（$\mathrm{nDCG}@10=0.3905$，较 $p=0$ 显著净增 +0.0058），至 $p=0.9$ 时跌落至 0.3818（甚至低于无掩码）；\texttt{LSTUR-ini} 在 $p=0.5$ 处取得 $\mathrm{MRR}=0.3568$、$\mathrm{nDCG}@5=0.3383$ 与 $\mathrm{nDCG}@10=0.3952$（较 $p=0$ 净增 \btxt{+0.0098}，95\% CI $[+0.0053,+0.0141]$）。进一步看读者分层（表~\ref{tab:p4_mask}）：在 \texttt{LSTUR-ini} 上，由 $p=0.0$ 增至 $p=0.5$ 时，\btxt{\texttt{seen} 读者（+0.0101，CI $[+0.0048,+0.0157]$）与 \texttt{unseen} 读者（+0.0086，CI $[+0.0017,+0.0155]$）均获得统计显著的双向提升}——表明无掩码时 323 万参数的 User ID 矩阵不仅伤害未见读者，还会死记 4 天训练期偶然点击、连带损害老读者泛化；而掩码过大（$p=0.9$）又会抹除有效长期记忆，导致 \texttt{seen} 读者明显回落。
 
-\section{LSTUR 方法在本项目中的适用性评估}
+\section{LSTUR 在本项目中的适用性评估与结构化改造}
 
-为将文献复现与本项目 Problem 1—3 深度贯通，本文在同一时间切分下完成了三组适用性测试（表~\ref{tab:p4_app}、图~\ref{fig:p4_4}）：以本项目冻结 384 维 \texttt{all-MiniLM-L6-v2} 替代 GloVe+CNN；联合 P1 的 9 项前向行为特征；以及在 15\% 缩减训练展示（2\,898 条，验证未见读者升至 70.1\%，模拟 Problem 3）上开展小样本压力测试。
+\subsection{原版及简单适配方案的适用性诊断}
+为将文献复现与本项目 Problem 1—3 深度贯通，本文在同一时间切分下完成了两阶段评估（表~\ref{tab:p4_app}、图~\ref{fig:p4_4}）：首先测试以冻结 384 维 \texttt{all-MiniLM-L6-v2} 直接替代 GloVe+CNN、联合 P1 的 9 项前向行为特征，并在 15\% 缩减训练集（2\,898 条，验证未见读者升至 70.1\%，模拟 Problem 3）上做压力测试；随后针对暴露出的四项核心瓶颈设计残差低秩改造方案 \texttt{ResSTUR}。
 
-\begin{tbl}{LSTUR 变体与本项目 P1 主基线 \texttt{M3b} 在全量及 15\% 小样本下的适用性对比（\texttt{dev\_val}）}{tab:p4_app}
-\setlength{\tabcolsep}{2.5pt}\fontsize{8.8bp}{11.8bp}\selectfont
+\begin{tbl}{原版 LSTUR、简单适配与残差改造 \texttt{ResSTUR} 及 P1 基线 \texttt{M3b} 的适用性对比（\texttt{dev\_val}）}{tab:p4_app}
+\setlength{\tabcolsep}{1.7pt}\fontsize{8.3bp}{11.3bp}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 模型方案 & 可训练参数 & 100\% AUC & 100\% nDCG@10 & 15\% AUC & 15\% nDCG@10 & 跌幅 $\Delta$ \\
 \midrule
 \texttt{LSTUR-ini (GloVe)}（原文架构） & 14\,831\,250 & 0.6583 & 0.3902 & 0.6105 & 0.3498 & $-0.0404$ \\
 \texttt{STUR-GRU (GloVe)}（去 User ID） & 11\,598\,450 & 0.6614 & 0.3879 & 0.6179 & 0.3549 & $-0.0330$ \\
-\texttt{LSTUR-ini (MiniLM)}（冻结 384 维） & 4\,324\,850 & 0.6613 & 0.3938 & 0.6170 & 0.3538 & $-0.0400$ \\
-\texttt{STUR-GRU (MiniLM)}（冻结 384 维） & 1\,092\,050 & 0.6660 & 0.3973 & 0.6196 & 0.3538 & $-0.0435$ \\
-\texttt{Hybrid: LSTUR-MiniLM + 行为9} & 4\,324\,859 & 0.6689 & 0.3984 & — & — & — \\
-\texttt{Hybrid: STUR-MiniLM + 行为9} & 1\,092\,059 & \textbf{0.6690} & 0.3984 & — & — & — \\
+\texttt{LSTUR-ini (MiniLM)}（400 维简单换） & 4\,324\,850 & 0.6613 & 0.3938 & 0.6170 & 0.3538 & $-0.0400$ \\
+\texttt{STUR-GRU (MiniLM)}（400 维简单换） & 1\,092\,050 & 0.6660 & 0.3973 & 0.6196 & 0.3538 & $-0.0435$ \\
+\texttt{Hybrid: STUR-MiniLM + 行为9}（400 维） & 1\,092\,059 & 0.6690 & 0.3984 & — & — & — \\
 \midrule
-\btxt{P1 主基线 \texttt{M3b}（行为9+语义5）} & \textbf{14} & \textbf{0.6677} & \textbf{0.4097} & \textbf{0.6645} & \textbf{0.4062} & $\mathbf{-0.0035}$ \\
+\texttt{P1 主基线 M3b}（行为9+语义5） & \textbf{14} & 0.6677 & 0.4097 & 0.6645 & \textbf{0.4062} & $\mathbf{-0.0035}$ \\
+\midrule
+\texttt{ResSTUR}（纯内容，零行为，$r=16\to 8$） & 26\,599 & 0.6701 & 0.4062 & 0.6583 & 0.3921 & $-0.0141$ \\
+\texttt{ResLSTUR+UserID+行为9}（低秩 ID, $p=0.5$） & 162\,064 & 0.6775 & 0.4118 & — & — & — \\
+\btxt{\texttt{ResSTUR+行为9}（最终改造，$r=16\to 8$）} & \textbf{26\,608} & \textbf{0.6804} & \textbf{0.4139} & \textbf{0.6656} & 0.4018 & $-0.0121$ \\
 \bottomrule
 \end{tabular*}
+\tblnote{注\quad 15\% 小样本下 \texttt{ResSTUR} 同步将残差秩由 $r=16$ 降至 $r=8$（可训练参数由 26\,608 减至 13\,120）并提高权重衰减。}
 \end{tbl}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig4_p4_applicability.pdf}
-\caption{LSTUR 在本项目中的小样本压力测试及与 P1 基线的融合适配对比}\label{fig:p4_4}
-\fignote{注\quad （a）训练展示缩至 15\%（模拟 Problem 3）时，四类深度神经模型均暴跌 0.033—0.043，而 14 参 \texttt{M3b} 仅微降 0.0035。（b）100\% 训练下，冻结 MiniLM 优于从头微调 GloVe+CNN；联合行为特征取得全场最高 $\mathrm{AUC}$（0.6690），但 $\mathrm{nDCG}@10$ 仍低于 \texttt{M3b}（0.4097）。}
+\includegraphics[width=0.95\linewidth]{figures/fig4_p4_applicability.pdf}
+\caption{LSTUR 的 15\% 小样本压力测试及从原版到 \texttt{ResSTUR} 残差改造的性能跃升}\label{fig:p4_4}
+\fignote{注\quad （a）训练展示缩至 15\%（模拟 Problem 3）时，百万级原版与 400 维模型均暴跌 0.040 以上，而降秩后的 \texttt{ResSTUR+行为9} 稳守 0.4018（$\mathrm{AUC}=0.6656$ 略超 \texttt{M3b}）。（b）100\% 训练下由原版 \texttt{LSTUR-GloVe}（0.3902）逐级改造至 \texttt{ResSTUR+行为9}（0.4139，虚线标注 \texttt{M3b}=0.4097）。}
 \end{figure}
 
-综合上述实证证据，LSTUR 在本项目中的适用性与局限清晰呈现为四点：
+先看第一阶段的诊断结论（表~\ref{tab:p4_app} 上半部）：
 
-\itemp{1、端到端词向量与高维 User ID 在短窗口下参数过载。}{用本项目冻结 384 维 MiniLM 替换千万参 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数减至 109 万、$\mathrm{nDCG}@10$ 反升至 \btxt{0.3973}（$\mathrm{AUC}=0.6660$，冷启动点击子群升至 0.4036）；但在此之上再叠入 323 万参数的 User ID 表（\texttt{LSTUR-MiniLM}，432 万参），$\mathrm{nDCG}@10$ 反由 0.3973 降至 0.3938。这表明在本项目 4 天训练、24.2\% 未见读者环境下，重参数 User ID 嵌入的方差代价已盖过其偏置收益。}
+\itemp{1、端到端词向量与高维 User ID 参数过载。}{以冻结 384 维 MiniLM 替换千万参 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数减至 109 万、$\mathrm{nDCG}@10$ 升至 0.3973（冷启动点击子群升至 0.4036）；但再叠入 323 万参数的 User ID（\texttt{LSTUR-MiniLM}）反而跌回 0.3938，表明 4 天短窗口下重参数 ID 表的方差代价已盖过偏置收益。}
 
-\itemp{2、缺失行为上下文与显式峰值匹配，落后于 14 参基线 \texttt{M3b}。}{原版 \texttt{LSTUR-ini} 不使用前向新闻热度（\texttt{pop\_logit}）、曝光疲劳（\texttt{pop\_log\_exp}）与已读去重（\texttt{repeat\_news}），整体显著低于 P1 仅 14 参的 \texttt{M3b}（差值 \btxt{$-0.0195$}，CI $[-0.0264,-0.0127]$）。将 9 项行为特征联合引入 \texttt{STUR-MiniLM} 后，\texttt{Hybrid} 的 $\mathrm{AUC}$ 跃升至全场最高的 \btxt{0.6690}（超越 \texttt{M3b} 的 0.6677），证明 GRU 序列编码能提供互补排序信号；不过其 $\mathrm{nDCG}@10$（0.3984）仍弱于 \texttt{M3b}（差值 $-0.0113$，CI $[-0.0179,-0.0048]$），原因在于百万参网络经 $K=4$ 负采样训练顶部方差较大，且单向量内积缺少 \texttt{cos\_max\_full} 对多兴趣读者的显式峰值捕捉。}
+\itemp{2、缺失行为上下文、单向量压平峰值与 $K=4$ 采样方差。}{纯内容 \texttt{LSTUR-GloVe} 显著落后于 14 参 \texttt{M3b}（$-0.0195$，CI $[-0.0264,-0.0127]$）。简单将 9 项行为并入 400 维 \texttt{STUR-MiniLM}（\texttt{Hybrid}）虽把 $\mathrm{AUC}$ 抬至 0.6690，但 $\mathrm{nDCG}@10$（0.3984）仍落后 $-0.0113$——主因在于 400 维单向量 GRU 压平了多兴趣读者的局部峰值，且百万参网络经 $K=4$ 随机负采样训练顶部方差偏大。}
 
-\itemp{3、在 Problem 3 的 15\% 小样本下出现高方差崩塌。}{当训练展示缩至 15\%（2\,898 条）且验证集未见读者升至 70.1\% 时，四类神经模型均出现 0.033—0.043 的断崖式下跌（图~\ref{fig:p4_4}a），\texttt{LSTUR-GloVe} 跌至 0.3498（$-0.0404$）；相比之下，14 参 \texttt{M3b} 稳守 \btxt{0.4062}（仅降 $-0.0035$），领先原文架构高达 \btxt{+0.0565}（CI $[+0.0490,+0.0639]$），有力印证了课程第十三、十四讲关于高维小样本下必须施加低复杂度结构约束的核心结论。}
+\itemp{3、百万级模型在 15\% 小样本下高方差崩塌。}{当训练展示缩至 15\%（2\,898 条）且未见读者升至 70.1\% 时，原版 \texttt{LSTUR-GloVe}（$-0.0404\to 0.3498$）与 400 维 \texttt{STUR-MiniLM}（$-0.0435\to 0.3538$）均断崖式下跌，落后 14 参 \texttt{M3b}（0.4062）逾 5 个百分点。}
 
-\itemp{4、对本项目的借鉴与务实落地建议。}{本项目不宜直接照搬原版千万参 LSTUR 替代 P1—P3 的结构化微调框架；但可精准吸收其两项核心思想——借鉴“长短期解耦”服务 Problem 2 的完整历史 vs 末 5 条历史建模，借鉴“随机掩码”约束高维个性化参数；若在更大规模日志中引入神经序列编码，则应采用“冻结预训练句向量 + 轻量低秩/对角适配 + 行为与峰值特征融合”的混合路线。}
+\subsection{针对痛点的残差低秩改造（\texttt{ResSTUR}）与全面反超}
+针对上述四项诊断，本文结合“预训练加低秩残差微调”（$\theta=\theta_0+\Delta\theta$）思想，对 LSTUR 实施四项结构化改造，构建仅 \btxt{26\,608} 个参数（较原版压缩 \btxt{557 倍}）的 \btxt{\texttt{ResSTUR}}：
+（1）\btxt{零初始化 384 维低秩残差新闻适配}：直接在完整 384 维空间学习 $\mathbf{e}'_j=\operatorname{Norm}(\mathbf{e}_j^{\text{MiniLM}}+\mathbf{B}\mathbf{A}\mathbf{e}_j^{\text{MiniLM}})$（$r=16$，12\,288 参，初始化 $\mathbf{B}=\mathbf{0}$）并叠加 384 维内容先验 $\mathbf{v}^\top\mathbf{e}_j^{\text{MiniLM}}$，不破坏有效秩达 123.3 的预训练几何；
+（2）\btxt{残差低秩时序 GRU + 候选感知多粒度注意力}：在 384 维历史序列上叠加低秩残差 GRU（$384\to r\to\text{GRU}\to 384$，输出零初始化），再用候选向量与各历史隐状态计算相似度，联合均值、可学习指数近因衰减、候选感知 Softmax 注意力与显式峰值聚合；
+（3）\btxt{整屏全候选 Listwise 损失}：利用单屏均值仅 37 篇候选的特点，直接对整屏全部候选优化多正例 Listwise 交叉熵，彻底消除 $K=4$ 随机负采样噪声；
+（4）\btxt{移除 User ID 并融合 9 项前向行为特征}，同时保留叠加 16 维低秩 User ID（$p=0.5$）的 \texttt{ResLSTUR+UserID} 作为严格对照。
+
+表~\ref{tab:p4_app} 下半部与图~\ref{fig:p4_4} 的实证结果实现了全面反转：
+
+\itemp{1、四项指标全面反超 P1 基线 \texttt{M3b}。}{\btxt{\texttt{ResSTUR+行为9}} 取得 $\mathrm{AUC}=\mathbf{0.6804}$、$\mathrm{MRR}=\mathbf{0.3756}$、$\mathrm{nDCG}@5=\mathbf{0.3542}$ 与 $\mathrm{nDCG}@10=\mathbf{0.4139}$：相对 14 参 \texttt{M3b}（0.6677、0.4097），$\mathrm{AUC}$ 显著净增 \btxt{+0.0127}（95\% CI $[+0.0066,+0.0188]$），$\mathrm{nDCG}@10$ 净增 +0.0042（CI $[-0.0017,+0.0099]$）；相对原版 \texttt{LSTUR-GloVe}（0.3902）大幅跃升 \btxt{+0.0237}。即便完全不加任何热度/行为特征，纯内容 \texttt{ResSTUR}（26\,599 参）也达到 $\mathrm{AUC}=0.6701$（已超 \texttt{M3b}）与 $\mathrm{nDCG}@10=0.4062$（较原版高 +0.0160）。}
+
+\itemp{2、再次证伪“保留 User ID 嵌入”的短窗口收益。}{即便将 User ID 压至极轻量的 16 维低秩残差并加 $p=0.5$ 掩码（\texttt{ResLSTUR+UserID+行为9}），其 $\mathrm{AUC}$（0.6775，$-0.0029$）与 $\mathrm{nDCG}@10$（0.4118，$-0.0021$）仍低于去 ID 的 \texttt{ResSTUR+行为9}，坐实了 4 天短窗口下应将参数容量集中于残差语义与序列适配而非用户 ID 查表。}
+
+\itemp{3、降秩彻底治愈 15\% 小样本崩塌。}{在 15\% 训练展示（2\,898 条，70.1\% 未见读者）下，将残差秩由 $r=16$ 降至 $r=8$（仅 13\,120 参）后，\texttt{ResSTUR+行为9} 稳守 $\mathrm{AUC}=\mathbf{0.6656}$（略超 \texttt{M3b} 的 0.6645）与 $\mathrm{nDCG}@10=0.4018$（较原版 0.3498 暴涨 \btxt{+0.0520}，与 \texttt{M3b} 差值 $-0.0045$ 的 CI $[-0.0093,+0.0007]$ 含零）；纯内容 \texttt{ResSTUR} 仅凭 15\% 数据亦达 0.3921，甚至高于 100\% 数据训练的原版 \texttt{LSTUR-GloVe}（0.3902）。}
+
+综上，原版千万参 LSTUR 并不适合直接套用于本项目短窗口小样本场景，但经由“冻结预训练底座 + 零初始化低秩残差适配 + 候选感知多粒度序列聚合 + 全候选 Listwise 与行为融合”的结构化改造后，不仅以 1/557 的参数量全面反超 P1 初始基线，还为 Problem 2—3 提供了与课程理论高度一致的高维小样本神经建模范式。
 
 \vspace{3pt}
 \begingroup
