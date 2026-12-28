@@ -1,0 +1,45 @@
+{
+  "scope": "CROWN seed 0 only, ATT seed 0 complete and preserved",
+  "status": "complete",
+  "session": "q4p1-0ffb71-vm3-t4",
+  "latest_verified_state": {
+    "name": "e06_s14044.pt",
+    "sha256": "35004363bfb21c12a9ffdeae7e4d9e926ead7cf6e4116af236f1190b4c08b093",
+    "bytes": 232312903,
+    "precision": "fp16",
+    "scaler": {
+      "scale": 32768.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 0
+    },
+    "skipped_updates": 36,
+    "variant": "CROWN",
+    "seed": 0,
+    "epoch": 6,
+    "step": 14044,
+    "elapsed": 25487.701266650998
+  },
+  "started_utc": "2026-12-27T11:49:00.432899+00:00",
+  "original_orca_worker": "missing, exact-Dispatch heartbeat cannot be sent from resumed conversation",
+  "local_result": "../plan1_summary.json",
+  "checkpoint_journal": "../recovery/plan1_snapshots.jsonl",
+  "updated_utc": "2026-12-27T16:41:23.091860+00:00",
+  "restored_epoch": 4,
+  "restored_step": 6000,
+  "verified_semantic_hashes": 15,
+  "complete_validations": 6,
+  "current_best_epoch": 6,
+  "worktree_event": "Git branch changed during epoch 5. Three earlier snapshot receipts were recovered from the saved journal and verified against the live trainer log. The acknowledged results were copied to the original project from an independent working directory.",
+  "best_validation_auc": 0.7391838399151026,
+  "verified_models": [
+    "ATT",
+    "CROWN"
+  ],
+  "test_impressions_each": 73152,
+  "test_candidates_each": 2740998,
+  "independent_max_abs_error": 0,
+  "active_task_sessions": 0,
+  "release_record": "logs/vm3/final_sessions.log"
+}

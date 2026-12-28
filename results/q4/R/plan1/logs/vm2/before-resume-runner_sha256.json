@@ -1,0 +1,19 @@
+{
+  "r_colab.py": "d50637e0a377b243e0980089527d04e61db43c53f673973c36dfa6901bdb14e0",
+  "r_eval_cache.py": "265600d51acfff0b4deb343c249a23355255f81a8be8fa6f6e105e3451e4bd7c",
+  "r_fingerprint.py": "0292a4bb57efa90b69bd8f9e244d07b83a7ea7268c39dd3bd484a35f115722c6",
+  "r_fit.py": "5b6eb7bcc8ce93a8157443f2f9890adee593e8e7e8c700cb8991ddc4c6d3f451",
+  "r_glove.py": "6cfeb392244995ca05a2277a9a84fbb3d3904c3896441ba6df340aed8608937a",
+  "r_metrics.py": "c4c5180fe3514df7048d3730016105bc8a00b73bf2de270ab33d555da5bee37e",
+  "r_persist.py": "49a0909c2cfdf818c59dfe6a3b2b71ca3adcc861c87414d99fa6429c3d250f1b",
+  "r_prepare.py": "444a35b215173e9b3c293f709a42d1ca5914f0b4b110f9224deb6f710db71687",
+  "r_proceed.py": "bcdc0c51ba1e5405ce230e37c07fe5fcaf4d76966bdc4fe46b43c9ab40c1edbe",
+  "r_queue.py": "1bfd3ae7af82280605ede64924b5d68dc178fd4bd2f3a52a7c0a99ac44c93c88",
+  "r_rebuild.py": "a3a5b70a32bcbe9296dc4c2a1955111d33b3888f7908fe844a7ea18c502a8c0f",
+  "r_resources.py": "30ff7eaf6a2ace3210cf1db42b5619cfe6a9fa9e7b5b4e512468d09e83655ed0",
+  "r_restore.py": "2a16b204b559a151badf7ede7987088828273bfc1913554a7bea6c4b0196db83",
+  "r_runner.py": "49d3b8e776d2fd97dfc7ddbb98f5a818bb5a211ae37b4c5479becb31fc984681",
+  "r_synthetic.py": "ff0f21f979a7564d7c47f44e55d51d161de0cd1a8fb60a1a6e8764613efc7921",
+  "r_verify.py": "4dd8db41b3719f23bb5143245f7530391394ffe07206bd07e4ab157e3cd0ded4",
+  "paper.json": "48e98973e5d06294945abbbaae29f9d7c184eca5b675554ef4bbec3555a541bd"
+}

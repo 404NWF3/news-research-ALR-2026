@@ -1,0 +1,25 @@
+{
+  "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+  "split_sha256": "8e147096d1401a84f238579d025f6612a16815e6da23db1e6f889384c9e50ba1",
+  "reference_sha256": "7272ddbb0730a0e1265a5e262e868ecbf8f3f595c9c7e38b7e59f6ce1ef62074",
+  "rebuilt_sha256": "5d9bfcb408bd2ff144e249e394fa1e96db34fa74e14683282985c3ae0662be35",
+  "semantics": {
+    "category-mind.json": "9b4fe3948cd219c8a27b612389a170a99d19a6a21d89aabc062f3e191660340b",
+    "context_embedding-mind.pkl": "5dad0456337ebd3d578e5a3174396bd86ee79cb096e13ce0541d03cab04a3c58",
+    "dev/ref/truth-mind.txt": "36a2e43bf16a183779a1d5d1b9054ec45957c8c1e1da0279d0924e9e7d1609f0",
+    "entity-mind.json": "57004a083e1c0906d12d8293d18d8f724fccb892a4ec23de2ae55532de825a3d",
+    "entity_embedding-mind.pkl": "5dad0456337ebd3d578e5a3174396bd86ee79cb096e13ce0541d03cab04a3c58",
+    "news_ID-mind.json": "07296da3890be6f12fef566e8f8f06663d2bfd9188b04b7be50701870feaadee",
+    "paper.json": "48e98973e5d06294945abbbaae29f9d7c184eca5b675554ef4bbec3555a541bd",
+    "subCategory-mind.json": "b3f362e273b076da4500048f5d5f276de38876c67d818d268226132eab5294f5",
+    "test/ref/truth-mind.txt": "0cc2aab32fe2bc34f936710800cec1e3d8d6081bb4e144fd58812d2617e216df",
+    "user_ID-mind.json": "4bd4c410397ebb12af8cc65090a0e615fa56b05c79c3534d517c01499af5ead3",
+    "user_history_graph-50-self-normalize-symmetric-mind_dev.pkl.gz": "d6d83d7bc1683184140e9ab2a0a2257cc7baa78a6a3291273a0dbc4c8e2e5a5e",
+    "user_history_graph-50-self-normalize-symmetric-mind_test.pkl.gz": "cce4f1eee7198a0054317faaf37128243a91bcbe4d95697a3680f32a9d811137",
+    "user_history_graph-50-self-normalize-symmetric-mind_train.pkl.gz": "bfc3278f532c8ddd84cbb3b4dee4b67d04b8196397fd7e981848573d30c8b265",
+    "vocabulary-3-MIND-32-128-mind.json": "7a914bed0a01214bbfee37f3cd2825b4bb544a6de2f4a96d7bd6f81eca64da0b",
+    "word_embedding-3-300-MIND-32-128-mind.pkl": "3bf4ac4a05a45928e96fca58c5d6d2da01b68a7383f45ffc9f58f23aace438e5"
+  },
+  "differences": [],
+  "extra_split_calls": 0
+}

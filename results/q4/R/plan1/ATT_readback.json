@@ -1,0 +1,58 @@
+{
+  "variant": "ATT",
+  "seed": 0,
+  "impressions": 73152,
+  "candidates": 2740998,
+  "tied_impressions": 54,
+  "all_ranks_verified": true,
+  "all_candidate_keys_verified": true,
+  "raw_scores_verified": true,
+  "sha256": {
+    "test.json": "fe7b696cb7319aae5ee67b8373f98ad5c7cac25ef5749df524636e297d4c7415",
+    "verification.json": "3dfebf73edcb89adc8b8da1638dba8b6955e000ec3206baf2aebbce7651b5660",
+    "author_ranks.txt.gz": "a65af8aa38cdb4266a3fb0304d9396141c6d731ac4095d42bba5c9190dc485b7",
+    "predictions.csv.gz": "c1933d2db62bfdb833510fa57d56c8d9364bbcf7188898a55bd34ed67b43159c",
+    "per_impression.csv.gz": "7e26b607bc667bd94a669828191b17b02679dfa5ec84d86ca847546adbf5c62e",
+    "author_ranks_uncompressed": "a2bef85beddcd46eeed94df02453292ce81928c4b74a24b14bf6cb65cd6986b1",
+    "reconstructed_raw_scores_npy": "b4fd0d39e352d91dba1c0b8fc2f1acceebbb590cafcd19b239ed4fd5ec9c7569"
+  },
+  "author_metrics": {
+    "auc": 0.6673098098271185,
+    "mrr": 0.3156003157423721,
+    "ndcg5": 0.35194327234376976,
+    "ndcg10": 0.41416835665272617
+  },
+  "recomputed_metrics": {
+    "auc": 0.6673098098271185,
+    "mrr": 0.3156003157423721,
+    "ndcg5": 0.35194327234376976,
+    "ndcg10": 0.41416835665272617
+  },
+  "abs_errors": {
+    "auc": 0.0,
+    "mrr": 0.0,
+    "ndcg5": 0.0,
+    "ndcg10": 0.0
+  },
+  "max_abs_error": 0.0,
+  "exact_match": true,
+  "legacy_fsum_metrics": {
+    "auc": 0.6673098098271185,
+    "mrr": 0.3156003157423721,
+    "ndcg5": 0.35194327234376976,
+    "ndcg10": 0.41416835665272617
+  },
+  "legacy_abs_errors": {
+    "auc": 0.0,
+    "mrr": 0.0,
+    "ndcg5": 0.0,
+    "ndcg10": 0.0
+  },
+  "legacy_per_impression_max_abs_errors": {
+    "auc": 2.220446049250313e-16,
+    "mrr": 1.1102230246251565e-16,
+    "ndcg5": 0.0,
+    "ndcg10": 2.220446049250313e-16
+  },
+  "legacy_tolerance": 1e-10
+}

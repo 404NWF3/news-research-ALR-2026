@@ -1,0 +1,24 @@
+Plan 1 paired seed 0. Single-GPU Colab. Prior pause retained in pause.json and plan1/initial/.
+PASS exact ATT epoch 1 resume at 14044 batches, 14036 optimizer steps, first action validation.
+PASS unchanged seed 0 split 149116 / 7849 / 73152 and all 15 decoded cache digests.
+PASS FP16 AMP, independent dropout, Adam, batch 16, lr 5e-5, max 6, patience 2, validation AUC (latest tie).
+PASS 73152 test impressions and 2740998 candidates per model. Independent readback max absolute error 0.0.
+PASS ordered keys, labels, FP32 raw scores and stable ranks. Legacy fsum residuals listed separately in plan1/readback.json.
+PASS first and tail training, validation and test hooks.
+History overwrites candidate category loss. Trainer adds the history term once.
+CROWN edge index [2, B*50] with source 0..B-1, target 0..49 in 66-node tensors.
+The 50-slot softmax is unmasked. Length comparisons alone cannot isolate a causal padding effect.
+ATT best 6/6 on Tesla T4, 26887.47s, 37 skips, eval max logit discrepancy 0.
+{"auc": 0.6673098098271185, "mrr": 0.3156003157423721, "ndcg5": 0.35194327234376976, "ndcg10": 0.41416835665272617}
+CROWN best 6/6 on Tesla T4, 30383.97s, 36 skips, eval max logit discrepancy 2.145767212e-06.
+{"auc": 0.6719696737231855, "mrr": 0.32472838111831903, "ndcg5": 0.358331772762177, "ndcg10": 0.42041481179771684}
+Paired nDCG@10 {"delta": 0.006246455144990629, "paper_delta": 0.0176, "gap_vs_paper": -0.011353544855009372, "ci_lower": 0.004865805765910261, "ci_upper": 0.007633176518880929}
+PASS 10000 paired reader-cluster bootstrap replicates at seed 20261226, 6 original history lengths.
+Synced checkpoints {"ATT": {"expected": 50, "verified": 50, "missing": []}, "CROWN": {"expected": 60, "verified": 60, "missing": []}}
+Observed Colab session intervals total 57444s, estimated 29.5335 CU for this continuation.
+For VMs 1 and 2, intervals end at the last successful progress sync. Shutdown happened during monitoring gaps. Account balance changes may include other assignments. Only the observed intervals times each VM rate are attributed here. Exact billed units are unavailable.
+First ATT validation attempt was discarded before any fresh training. Cached scoring then bound before compiling recovery.
+First VM was reclaimed during Hybrid. The next Colab VM restored the last verified state at epoch 3 batch 12000.
+The second session was lost. Restored Hybrid at epoch 4 batch 6000 on an independent Colab VM.
+PASS all task-owned sessions inactive.
+One paired training seed with an abbreviated stopping budget. Bootstrap uncertainty is conditional on this pair.

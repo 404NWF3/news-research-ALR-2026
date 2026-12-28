@@ -1,0 +1,223 @@
+{
+  "cumulative_skips": 37,
+  "total_batches": 84264,
+  "adam_steps": 84227,
+  "state": {
+    "scale": 32768.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 0
+  },
+  "skip_log": [
+    {
+      "epoch": 1,
+      "cumulative": 8,
+      "through_batch": 14044,
+      "source": "sealed checkpoint"
+    },
+    {
+      "epoch": 2,
+      "batch": 6001,
+      "cumulative": 9,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 2,
+      "batch": 8002,
+      "cumulative": 10,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 2,
+      "batch": 10003,
+      "cumulative": 11,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 2,
+      "batch": 12004,
+      "cumulative": 12,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 2,
+      "batch": 12586,
+      "cumulative": 13,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 2,
+      "batch": 14044,
+      "cumulative": 14,
+      "previous_scale": 32768.0,
+      "scale": 16384.0
+    },
+    {
+      "epoch": 3,
+      "batch": 6001,
+      "cumulative": 15,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 3,
+      "batch": 8002,
+      "cumulative": 16,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 3,
+      "batch": 10003,
+      "cumulative": 17,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 3,
+      "batch": 12004,
+      "cumulative": 18,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 3,
+      "batch": 14005,
+      "cumulative": 19,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 3,
+      "batch": 14044,
+      "cumulative": 20,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 4,
+      "batch": 4001,
+      "cumulative": 21,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 4,
+      "batch": 6002,
+      "cumulative": 22,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 4,
+      "batch": 6593,
+      "cumulative": 23,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 4,
+      "batch": 10594,
+      "cumulative": 24,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 4,
+      "batch": 12597,
+      "cumulative": 25,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 4,
+      "batch": 14044,
+      "cumulative": 26,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 5,
+      "batch": 4005,
+      "cumulative": 27,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 5,
+      "batch": 6006,
+      "cumulative": 28,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 5,
+      "batch": 8027,
+      "cumulative": 29,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 5,
+      "batch": 9170,
+      "cumulative": 30,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 5,
+      "batch": 13172,
+      "cumulative": 31,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 5,
+      "batch": 14044,
+      "cumulative": 32,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 6,
+      "batch": 2326,
+      "cumulative": 33,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 6,
+      "batch": 5242,
+      "cumulative": 34,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 6,
+      "batch": 9244,
+      "cumulative": 35,
+      "previous_scale": 131072.0,
+      "scale": 65536.0
+    },
+    {
+      "epoch": 6,
+      "batch": 10842,
+      "cumulative": 36,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    },
+    {
+      "epoch": 6,
+      "batch": 14044,
+      "cumulative": 37,
+      "previous_scale": 65536.0,
+      "scale": 32768.0
+    }
+  ]
+}

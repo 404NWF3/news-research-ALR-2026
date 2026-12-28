@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/seongeunryu/crown-www25.git",
+  "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+  "wikidata_url": "https://mind201910.blob.core.windows.net/knowledge-graph/wikidata-graph.zip",
+  "torchtext_wheel_sha256": "d265a648722164043bd76e59a8d49a44a96a2f4f74e5e1f84801c047db9f20ce",
+  "wikidata_unavailable": "curl: (22) The requested URL returned error: 409",
+  "glove_url": "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip",
+  "zip_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+  "zip_bytes": 2176768976,
+  "lfs_metadata": "https://huggingface.co/api/models/stanfordnlp/glove?blobs=true",
+  "published_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+  "txt_sha256": "3546fe00b5659a045c7fd9879b7a70f02985205c43f9b90bf9ea1434adc38db2",
+  "txt_bytes": 5646239124,
+  "txt_crc32": "11eb8e17",
+  "zip_crc_passed": true
+}

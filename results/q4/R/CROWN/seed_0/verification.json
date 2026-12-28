@@ -1,0 +1,123 @@
+{
+  "metrics": {
+    "auc": 0.6719696737231855,
+    "mrr": 0.32472838111831903,
+    "ndcg5": 0.358331772762177,
+    "ndcg10": 0.4204148117977168
+  },
+  "author_metrics": {
+    "auc": 0.6719696737231855,
+    "mrr": 0.32472838111831903,
+    "ndcg5": 0.358331772762177,
+    "ndcg10": 0.42041481179771684
+  },
+  "max_abs_error": 5.551115123125783e-17,
+  "abs_errors": {
+    "auc": 0.0,
+    "mrr": 0.0,
+    "ndcg5": 0.0,
+    "ndcg10": 5.551115123125783e-17
+  },
+  "tolerance": 1e-10,
+  "all_ranks_verified": true,
+  "groups": {
+    "0": {
+      "impressions": 2214,
+      "candidates": 82907,
+      "clicks": 3415,
+      "valid_slots": 0,
+      "pad_slots": 110700,
+      "readers": 1407,
+      "metrics": {
+        "auc": 0.5762712347864036,
+        "mrr": 0.2534761268049791,
+        "ndcg5": 0.27491642780652464,
+        "ndcg10": 0.33881053061008254
+      }
+    },
+    "1-5": {
+      "impressions": 10768,
+      "candidates": 339008,
+      "clicks": 13669,
+      "valid_slots": 36532,
+      "pad_slots": 501868,
+      "readers": 8875,
+      "metrics": {
+        "auc": 0.6253170281803273,
+        "mrr": 0.335830448589658,
+        "ndcg5": 0.36225521533969685,
+        "ndcg10": 0.42265254016984743
+      }
+    },
+    "6-20": {
+      "impressions": 25435,
+      "candidates": 903834,
+      "clicks": 34847,
+      "valid_slots": 301833,
+      "pad_slots": 969917,
+      "readers": 19901,
+      "metrics": {
+        "auc": 0.6702434281922695,
+        "mrr": 0.33834942429163206,
+        "ndcg5": 0.36941391601520257,
+        "ndcg10": 0.43036830839287504
+      }
+    },
+    "21-49": {
+      "impressions": 19919,
+      "candidates": 785834,
+      "clicks": 30964,
+      "valid_slots": 647190,
+      "pad_slots": 348760,
+      "readers": 12856,
+      "metrics": {
+        "auc": 0.6937317177994814,
+        "mrr": 0.32718020402037484,
+        "ndcg5": 0.362712986704128,
+        "ndcg10": 0.4251547493305341
+      }
+    },
+    "50": {
+      "impressions": 453,
+      "candidates": 17853,
+      "clicks": 728,
+      "valid_slots": 22650,
+      "pad_slots": 0,
+      "readers": 239,
+      "metrics": {
+        "auc": 0.6849282405642063,
+        "mrr": 0.3174975822685098,
+        "ndcg5": 0.35588773167036547,
+        "ndcg10": 0.4204951210501232
+      }
+    },
+    ">50 truncated": {
+      "impressions": 14363,
+      "candidates": 611562,
+      "clicks": 27760,
+      "valid_slots": 718150,
+      "pad_slots": 0,
+      "readers": 6722,
+      "metrics": {
+        "auc": 0.694164946253692,
+        "mrr": 0.30009507936367547,
+        "ndcg5": 0.3426245653905445,
+        "ndcg10": 0.40711380488641286
+      }
+    }
+  },
+  "impressions": 73152,
+  "scorable": 73152,
+  "candidates": 2740998,
+  "readers": 50000,
+  "tied_impressions": 25,
+  "test_behaviors_sha256": "7259ff69b5b7fcf01a855470012df8cdf88cf113a9c7c9887d9dd8e54bd15b19",
+  "author_ranks_sha256": "f61ac9937f12a869affa701bcbbdb671e5e63eba9d251f67fd828ee7a6548294",
+  "raw_scores_sha256": "5dc094526422b55b6d6bc7bf64dd452d4211a0ddeee914122d8872a78921ce1b",
+  "candidate_index_base": 0,
+  "rank_base": 1,
+  "sha256": {
+    "predictions.csv.gz": "49952fdd1a699775483c110ad6a8f56cbc1bc993d7f1bf9fd7f32abba2e53bd9",
+    "per_impression.csv.gz": "5de0a29d6b95c336dd23d532112325997bbc2bc9cb523016f74cf81a539aabf5"
+  }
+}

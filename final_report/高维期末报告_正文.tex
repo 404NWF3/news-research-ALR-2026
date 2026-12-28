@@ -1,16 +1,27 @@
 % !TeX program = xelatex
 \PassOptionsToPackage{no-math}{fontspec}
-\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese]{ctexart}
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese,fontset=none]{ctexart}
 \usepackage[top=1.75cm,bottom=1.75cm,left=2.15cm,right=2.15cm,headheight=14pt,headsep=4mm,footskip=7mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,xcolor,fancyhdr,caption,float,setspace,placeins}
 \usepackage{fontspec}
 \usepackage[unicode,colorlinks=true,linkcolor=DeepTeal,citecolor=DeepTeal,urlcolor=DeepTeal,bookmarksnumbered]{hyperref}
 
 \setmainfont{Times New Roman}
-\setsansfont{Microsoft YaHei}
-\setmonofont{Consolas}
-\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
-\setCJKsansfont{SimHei}
+% macOS 上使用 Office 随附的宋体和 Consolas，保持正文与代码的原有字宽。
+\newcommand{\wordfonts}{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
+\IfFileExists{\wordfonts Simsun.ttc}{
+  \setmonofont[Path=\wordfonts,BoldFont=Consolab.ttf,ItalicFont=Consolai.ttf,BoldItalicFont=Consolaz.ttf]{Consola.ttf}
+  \setCJKmainfont[Path=\wordfonts,FontIndex=0]{Simsun.ttc}
+  \newCJKfontfamily\headingCJK[BoldFont=Songti SC Bold]{Songti SC}
+}{
+  \setmonofont{Consolas}
+  \setCJKmainfont[ItalicFont=KaiTi]{SimSun}
+  \newCJKfontfamily\headingCJK[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+}
+\setCJKmonofont[BoldFont=FandolFang-Regular.otf]{FandolFang-Regular.otf}
+% 标题中的中英文和模型名统一用黑色衬线字体。
+\newcommand{\titleface}{\normalfont\headingCJK\color{black}\let\ttfamily\rmfamily}
+\newcommand{\headingfont}{\titleface\bfseries}
 
 \definecolor{DeepTeal}{HTML}{1F3B4D}
 \definecolor{MutedSlate}{HTML}{394E59}
@@ -18,7 +29,7 @@
 \hypersetup{
   pdftitle={高维预训练语义空间中的新闻点击排序研究},
   pdfsubject={《高维数据分析》2026 秋季期末项目综合报告},
-  pdfkeywords={新闻点击排序，高维语义谱分析，各向异性校准，小样本稳健性，LSTUR 复现，跨日概念漂移}
+  pdfkeywords={新闻点击排序，高维语义谱分析，各向异性校准，小样本稳健性，LSTUR 复现，跨日排序}
 }
 
 % 严格遵守项目要求：12pt（小四）+ 1.5 倍行距，正文不超过 20 页
@@ -39,8 +50,8 @@
 \fancyhf{}
 \renewcommand{\sectionmark}[1]{\markright{#1}}
 \renewcommand{\subsectionmark}[1]{}
-\fancyhead[L]{\sffamily\fontsize{8.8bp}{11bp}\selectfont\color{MutedSlate}《高维数据分析》2026 秋季期末项目综合报告}
-\fancyhead[R]{\sffamily\fontsize{8.8bp}{11bp}\selectfont\color{MutedSlate}\rightmark}
+\fancyhead[L]{\titleface\fontsize{8.8bp}{11bp}\selectfont《高维数据分析》2026 秋季期末项目综合报告}
+\fancyhead[R]{\titleface\fontsize{8.8bp}{11bp}\selectfont\rightmark}
 \fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \fancypagestyle{start}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{9.5bp}{12bp}\selectfont\thepage}}
@@ -49,7 +60,7 @@
   section={
     name={,、},
     number=\chinese{section},
-    format=\centering\sffamily\bfseries\fontsize{13bp}{17bp}\selectfont\color{DeepTeal},
+    format=\centering\headingfont\fontsize{13bp}{17bp}\selectfont,
     beforeskip=8.5bp,
     afterskip=4.5bp,
     aftername={},
@@ -58,7 +69,7 @@
   subsection={
     name={（,）},
     number=\chinese{subsection},
-    format=\sffamily\bfseries\fontsize{11.6bp}{15.5bp}\selectfont\color{DeepTeal},
+    format=\headingfont\fontsize{11.6bp}{15.5bp}\selectfont,
     indent=1em,
     beforeskip=6bp,
     afterskip=3bp,
@@ -67,11 +78,11 @@
   }
 }
 
-\newcommand{\btxt}[1]{{\sffamily\bfseries #1}}
-\newcommand{\itemp}[2]{\par\noindent\hspace*{2em}\btxt{#1}#2\par}
-\newcommand{\subtopic}[1]{\par\addvspace{4bp}\noindent\hspace*{2em}\btxt{#1}\par\nobreak}
+\newcommand{\btxt}[1]{{\headingCJK\bfseries #1}}
+\newcommand{\itemp}[2]{\par\noindent\hspace*{2em}{\headingfont #1}#2\par}
+\newcommand{\subtopic}[1]{\par\addvspace{4bp}\noindent\hspace*{2em}{\headingfont #1}\par\nobreak}
 \newcommand{\smallnote}{\fontsize{9.0bp}{12.8bp}\selectfont}
-\DeclareCaptionFont{tcap}{\sffamily\bfseries\fontsize{10bp}{13.5bp}\selectfont\color{DeepTeal}}
+\DeclareCaptionFont{tcap}{\headingfont\fontsize{10bp}{13.5bp}\selectfont}
 \captionsetup{font=tcap,labelsep=quad,skip=3.5bp,justification=centering}
 \captionsetup[table]{position=top}
 \newcommand{\fignote}[1]{\par\vspace{2.5bp}\noindent\begin{minipage}{0.98\linewidth}\smallnote\color{MutedSlate}#1\end{minipage}\par}
@@ -82,69 +93,92 @@
 \thispagestyle{start}
 
 \begin{center}
-{\sffamily\bfseries\fontsize{15.8bp}{21bp}\selectfont\color{DeepTeal} 高维预训练语义空间中的新闻点击排序研究\par}
+{\headingfont\fontsize{15.8bp}{21bp}\selectfont 高维预训练语义空间中的新闻点击排序研究\par}
 \vspace{3bp}
-{\fontsize{10.8bp}{14.5bp}\selectfont\color{MutedSlate} ——特征诊断、结构化模型选择、小样本稳健性、神经复现与封存盲测 \textperiodcentered{} 《高维数据分析》期末综合报告\par}
+{\titleface\fontsize{10bp}{14.5bp}\selectfont ——特征诊断、模型选择、小样本检验、神经推荐模型复现与盲测 \textperiodcentered{} 《高维数据分析》期末综合报告\par}
 \end{center}
 \vspace{2bp}
 
 \begingroup
 \fontsize{10bp}{14.8bp}\selectfont
 \noindent\btxt{摘\quad 要}\quad
-在线新闻推荐面临新闻快速迭代与读者高频流动的双重动态约束，如何在短观察窗口内有效利用高维预训练文本向量并控制泛化方差，是点击排序建模的核心难点。本文基于 MIND-small 新闻日志，严格依照附件 \texttt{sample\_\allowbreak split.csv} 在 6 日开发集（2019 年 11 月 9—14 日，31\,697 次展示）内建立前向无泄漏时间协议，依次完成特征诊断与基线构建（Problem 1）、高维语义空间结构化模型选择（Problem 2）、训练规模缩减下的稳健性与自适应调整（Problem 3）以及经典神经推荐模型复现与改造（Problem 4），最后在不触碰任何测试调参的前提下对封存评估集 \texttt{E1} 与 \texttt{E2}（11 月 15 日，29\,277 次展示）实施一次性盲测。
+验证日领先的新闻排序模型能否在盲测日保持优势？将 MIND-small 按 \texttt{sample\_split.csv} 划分，开发集含 31\,697 次展示。我们用 2019 年 11 月 9—12 日的日志训练，13 日选模，14 日检验跨日表现。11 月 15 日的 29\,277 次展示留作盲测。
 
-开发集诊断表明，验证日真实点击中有 52.5\% 来自训练期未出现过的新新闻，24.2\% 的展示来自未见读者，83.1\% 的展示具有超过 5 条阅读历史；给定 384 维预训练语义向量的无监督有效秩高达 123.3/384，而展示内点击语义信号的前 32 维即占 88.25\%，结合 9 项前向行为特征与 5 项多粒度余弦特征构造的 14 参成对模型 \texttt{M3b} 在验证集 \texttt{dev\_val} 上取得 $\mathrm{nDCG}@10=0.4097$ 与 $\mathrm{AUC}=0.6677$。进一步几何检验发现，原始语义向量存在明显的各向异性锥体偏移（$\|\hat{\boldsymbol{\mu}}\|_2=0.2311$）。在统一 Listwise 框架下比较不同复杂度约束后发现，万参高秩残差微调 \texttt{L3\_res} 虽在单日验证集 \texttt{dev\_val} 升至 0.4156，但在未触碰的较晚日 \texttt{dev\_late} 上增益归零甚至劣于基线；相反，零参数去均值并截断至有效秩附近的 \texttt{PCA\_128}（14 参）与 270 参谱对角模型 \texttt{PCA128\_L2} 分别在 \texttt{dev\_val} 达到 0.4163 与 0.4178（相对基线提升 +0.0076），且在 \texttt{dev\_late} 上基本无损保持（0.3964 与 0.3960，1 日刷新达 0.4019），其增益主要来自长历史（$L>20$）上的 +0.0137 提升。当训练展示缩减至 35\% 与 15\% 时，高秩 \texttt{L3\_res} 发生明显选模反转（15\% 降至 0.3985，泛化差距达 +0.088），而 \texttt{PCA128\_L2} 仍维持 0.4138（相对基线扩大至 +0.0096），进一步降阶或增强正则可将泛化差距压至 +0.0169 并使跨种子标准差减半。文献复现部分完整重现了 ACL 2019 经典模型 \texttt{LSTUR} 的主排序关系及 10 档随机掩码倒 U 形规律（$p=0.5$ 达峰，提升 +0.0098），诊断出千万级参数在短窗口小样本下的高方差问题，并构建仅 26\,608 参的零初始化残差网络 \texttt{ResSTUR+行为9}，在 \texttt{dev\_val} 取得 $\mathrm{AUC}=0.6804$ 与 $\mathrm{nDCG}@10=0.4139$，并显著改善了 15\% 小样本表现。
+验证日的点击有 52.5\% 落在训练期未曝光的新闻上。来自未见读者的展示占当日展示的 24.2\%。含冷启动点击的展示和未见读者的展示都可能附有阅读历史。开发集有 83.1\% 的展示提供了超过 5 条记录。
 
-封存评估集 \texttt{E1}（12.5\% 已见读者）与 \texttt{E2}（0.0\% 完全未见读者）的一次性盲测呈现出值得深思的双重结果：一方面，所有锁定模型在完全未见的 \texttt{E2} 上反而高于 \texttt{E1} 约 +0.007，3 日前向口径中 \texttt{PCA128\_L2} 依然显著优于被否决的高秩 \texttt{L3\_res}（+0.0049 / +0.0062），且在占 56.4\% 的冷启动点击展示上稳定领先未中心化基线 \texttt{L0\_raw}（+0.0042 / +0.0041）；另一方面，全口径上 14 参未中心化基线 \texttt{P1\_M3b}（0.4218 / 0.4297）反超全部中心化与高维微调方案（0.4135—0.4234）。精确 7 日跨日分解（$r=-0.989$）显示，11 月 15 日热点新闻的主流中心度差 $\Delta(\mathbf{e}^\top\hat{\boldsymbol{\mu}})$ 较前 6 日均值骤增近 4 倍至 +0.023，硬投影删去 $\hat{\boldsymbol{\mu}}$ 使占 43.6\% 的热启动子群受损 $-0.019$。据此，未来面对非平稳新闻流时，更宜将去均值个性化相似度与标量主流中心度正交解耦、并行输入，而非简单删除语料主方向。
+384 维预训练向量的协方差矩阵有效秩约为 123.3。将同屏点击项与未点击项对阅读历史的平均余弦之差沿 384 个主轴分解后，前 32 个主成分对净差的贡献为 88.25\%。成对排序模型 \texttt{M3b} 以 5 项余弦相似度和 9 项行为特征为输入，共 14 个参数，验证日（\texttt{dev\_val}）的归一化折损累计增益为 $\mathrm{nDCG}@10=0.4097$，受试者工作特征曲线下面积为 $\mathrm{AUC}=0.6677$。
+
+改用整屏 Listwise 损失后，以未中心化的 \texttt{L0\_raw} 为基线，下文得分均按 $\mathrm{nDCG}@10$ 计算。高秩残差模型 \texttt{L3\_res}（$r=64$）的验证得分为 0.4156，在保持训练期热度统计不变的次日检验中与基线差异不显著。去均值后保留 128 维，14 参的 \texttt{PCA\_128} 在验证日和次日分别得到 0.4163、0.3964。加上内容先验和谱对角交互，270 参的 \texttt{PCA128\_L2} 在两日分别得到 0.4178、0.3960。后者在验证日的增益以长历史组（历史条数 $L>20$）最大，较基线高 +0.0137。
+
+训练集缩至 15\% 后，谱对角模型的跨种子平均验证得分为 0.4138，高秩残差模型为 0.3985。将前者简化为 \texttt{PCA\_128} 并加强热度平滑，跨种子标准差由 0.0012 降至 0.0005，训练与验证的得分差也由 +0.0274 降至 +0.0169。
+
+复现 ACL 2019 的长短期用户表征模型 \texttt{LSTUR} 时，我们按 10 档不同概率在训练中屏蔽长期表征。主要架构的得分次序和掩码实验的倒 U 形趋势与原文相符。初始化变体在 $p=0.5$ 时，验证得分较无掩码提高 +0.0098。另用预训练向量构建的残差网络 \texttt{ResSTUR+行为9} 含 26\,608 个参数，在 \texttt{dev\_val} 取得 $\mathrm{AUC}=0.6804$、$\mathrm{nDCG}@10=0.4139$。训练展示仅保留 15\% 时，将该网络的残差秩降至八，模型含 13\,120 个参数，得分为 0.4018，复现的初始化变体为 0.3498。
+
+用全部开发数据重训后，前述成对模型记为 \texttt{P1\_M3b}，在盲测集 \texttt{E1} 和 \texttt{E2} 均居首（0.4218、0.4297）。谱对角模型相对 \texttt{L0\_raw} 的得失与点击对象有关。含冷启动点击的展示占两集合计的 56.3\%，这部分得分分别高 0.0042 和 0.0041。其余 43.7\% 的展示仅含热启动点击，得分分别低 0.0191 和 0.0190。把新闻向量在语料均值方向的投影称为主流中心度。按日比较两种零参数打分方式，同屏点击项与未点击项的平均主流中心度差越大，去均值相对原始向量的得分增量往往越小（7 天，盲测日分两组，共 8 个观测点，相关系数 $r=-0.989$）。
 
 \smallskip
-\noindent\btxt{关键词}\quad 新闻点击排序\quad 高维语义谱分析\quad 各向异性校准\quad 小样本稳健性\quad LSTUR 复现\quad 跨日概念漂移
+\noindent\btxt{关键词}\quad 新闻点击排序\quad 高维语义谱分析\quad 各向异性校准\quad 小样本稳健性\quad LSTUR 复现\quad 跨日排序
 \par\endgroup
 
 \section{评测口径、时间线协议与研究框架}
 
 \subsection{排序指标、统计推断与严格防泄漏时间线}
-记一次新闻展示为 $i$，包含读者 $u_i$、展示日期 $t_i$、按时间先后排列的历史点击序列 $\mathcal{H}_i=(h_{i,1},\dots,h_{i,L_i})$，以及同屏曝光的候选新闻集合 $\mathcal{C}_i=\{c_{i,1},\dots,c_{i,m_i}\}$ 与对应点击标签 $y_{i,j}\in\{0,1\}$。排序模型对每篇候选输出实值打分 $s_{i,j}$，按降序排列候选新闻\textsuperscript{[1]}。本文以展示级宏平均 $\mathrm{nDCG}@10$ 作为主要评价指标，同时报告 $\mathrm{AUC}$、$\mathrm{MRR}$ 与 $\mathrm{nDCG}@5$：
+一次展示指读者看到的一组候选新闻，文中也称一屏。读者 $u_i$ 在日期 $t_i$ 看到的候选集合记为 $\mathcal{C}_i=\{c_{i,1},\dots,c_{i,m_i}\}$，其中 $i$ 为展示编号，$y_{i,j}\in\{0,1\}$ 为各候选的点击标签。模型根据按时间排列的历史点击序列 $\mathcal{H}_i=(h_{i,1},\dots,h_{i,L_i})$ 等信息给出分数 $s_{i,j}$，按分数从高到低重排候选\textsuperscript{[1]}。评价取各次展示的等权平均，主指标为归一化折损累计增益（$\mathrm{nDCG}@10$），并报告受试者工作特征曲线下面积（$\mathrm{AUC}$）、平均倒数排名（$\mathrm{MRR}$）和 $\mathrm{nDCG}@5$。下式中 $K$ 为截断位次。
 \begin{equation}
 \mathrm{DCG}@K(i)=\sum_{r=1}^{\min(K,m_i)}\frac{\mathrm{rel}_{i,(r)}}{\log_2(r+1)},\qquad
 \mathrm{nDCG}@K(i)=\frac{\mathrm{DCG}@K(i)}{\mathrm{IDCG}@K(i)},
 \label{eq:ndcg}
 \end{equation}
-当候选得分出现并列时，采用精确均匀随机排列期望破并列，以避免原始展示顺序干扰指标计算。由于同一读者在不同时刻可触发多次展示，展示级指标之间存在读内相关性，因此全文所有模型配对差值与子群组间差均采用读者聚类配对自助法（2\,000 次按读者整群重抽样）估计 95\% 置信区间（CI）。
+排序后各位置的相关性取该位置新闻的点击标签。将所有已点击项排在未点击项之前，即得分母所用的理想排序。同屏内随机选一篇已点击新闻和一篇未点击新闻，两者分别称为正例和负例。前者排在后者之前的概率即曲线下面积。倒数排名取已点击新闻中排名最靠前者的名次倒数。下文未另行注明的得分均指主指标，配对差按未舍入的数值计算，再与各模型得分分别舍入。同分候选的相对次序可能改变这些指标，故对并列项的等可能排列取期望。一个读者可以贡献多次展示。为保留这些展示间的相关性，配对比较时按读者整群重抽样 2\,000 次，估计 95\% 置信区间（CI）。
 
-为使四个研究问题与最终测试严格对齐在同一防泄漏时间轴上，本文遵循附件 \texttt{sample\_\allowbreak split.csv} 的划分方案，将 2019 年 11 月 9 日至 15 日共 7 个自然日依次切分为四段窗口（表~\ref{tab:timeline}）。前 6 日构成开发集 \texttt{development}，包含 31\,697 次展示、10\,024 名读者、1\,181\,137 次候选曝光与 48\,066 次点击（整体点击率 4.07\%）。在开发集内部，11 月 9 日至 12 日作为统一训练集 \texttt{dev\_train}（19\,321 次展示），11 月 13 日作为固定验证集 \texttt{dev\_val}（6\,327 次展示），11 月 14 日作为开发内封存较晚检验集 \texttt{dev\_late}（6\,049 次展示）；第 7 日（11 月 15 日）的 \texttt{E1}（14\,749 次展示）与 \texttt{E2}（14\,528 次展示）在全部模型与超参数最终锁定前保持绝对封存。全流程中所有热度与曝光统计量均严格服从前向日期约束，即评估或训练第 $t$ 日样本时仅使用严格早于 $t$ 日的历史记录；预训练文本向量 \texttt{all-MiniLM-\allowbreak L6-v2}（384 维，已做 $L_2$ 归一化）覆盖全部新闻，无缺失值。全部数据处理、统计建模与绘图均基于 Python 3.12（NumPy、Pandas、SciPy、scikit-learn、PyTorch 2.6、Matplotlib）在单张 RTX 4060 GPU 上完成，资料取自课程 MIND-small 与微软 \texttt{recommenders}\textsuperscript{[9]}。
+本文按附件 \texttt{sample\_\allowbreak split.csv} 的划分方案，将 2019 年 11 月 9 日至 15 日共 7 个自然日依次切分为四段窗口（表~\ref{tab:timeline}）。前 6 日构成开发集 \texttt{development}，包含 31\,697 次展示、10\,024 名读者、1\,181\,137 次候选曝光与 48\,066 次点击（整体点击率 CTR 4.07\%）。
 
-\begin{tbl}{全局 7 日时间线划分与各研究阶段的数据使用口径总览}{tab:timeline}
+在开发集内部，11 月 9 日至 12 日作为统一训练集 \texttt{dev\_train}（19\,321 次展示），11 月 13 日作为固定验证集 \texttt{dev\_val}（6\,327 次展示），留出 11 月 14 日作跨日检验，记为 \texttt{dev\_late}（6\,049 次展示）；第 7 日（11 月 15 日）的 \texttt{E1}（14\,749 次展示）与 \texttt{E2}（14\,528 次展示）在全部模型与超参数最终锁定前保持封存。
+
+估计第 $t$ 日样本的热度和曝光统计量时，只使用早于 $t$ 日的日志。个人阅读历史以该次展示所附的序列为准。预训练文本向量 \texttt{all-MiniLM-\allowbreak L6-v2}（384 维，已做 $L_2$ 归一化）覆盖全部新闻，无缺失值。数据处理、建模和绘图使用 Python 3.12（NumPy、Pandas、SciPy、scikit-learn、PyTorch 2.6、Matplotlib），计算环境配备单张 RTX 4060 GPU，资料取自课程 MIND-small 与微软 \texttt{recommenders}\textsuperscript{[2]}。
+下表的 P1 至 P4 分别对应 Problem 1 至 Problem 4。表中已见或未见读者的占比按展示次数统计。判定读者是否已见时，验证日查前四天的记录，盲测日查前六天的记录。开发集的描述统计包含留出日。
+
+\begin{tbl}{7 日样本划分与各阶段的数据用途}{tab:timeline}
 \setlength{\tabcolsep}{2.2pt}\fontsize{8.1bp}{10.9bp}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrp{6.8cm}@{}}
 \toprule
-时间窗口 & 样本角色 & 展示数 & 读者数 & CTR & 在各研究阶段中的数据使用定位 \\
+时间窗口 & 样本角色 & 展示数 & 读者数 & CTR & 各阶段的数据用途 \\
 \midrule
 11/09—11/12 & \texttt{dev\_train} & 19\,321 & 8\,081 & 4.21\% & P1—P4 统一训练底座；估计均值/协方差主轴与前向热度；P3 在此做 15\%/35\% 展示级抽样 \\
-11/13（三） & \texttt{dev\_val} & 6\,327 & 4\,220 & 3.86\% & 固定验证日（未见读者 24.2\%、冷启动点击 52.5\%）：P1 建基线、P2 选模、P3 验缩减、P4 复现 \\
-11/14（四） & \texttt{dev\_late} & 6\,049 & 4\,024 & 3.90\% & P1/P4 全程封存；P2 选模锁定后一次性跨日检验，用于考察高秩过拟合与几何校准稳定性 \\
-11/15（五） & \texttt{E1} / \texttt{E2} & 14\,749 / 14\,528 & 10\,059 / 9\,902 & 4.08\% / 4.04\% & 全程封存最终盲测集：\texttt{E1} 含 12.5\% 已见读者、\texttt{E2} 为 \btxt{0.0\% 完全未见读者}；检验读者泛化与跨日漂移 \\
+11/13（三） & \texttt{dev\_val} & 6\,327 & 4\,220 & 3.86\% & 固定验证日（未见读者 24.2\%、冷启动点击 52.5\%）：P1 建基线、P2 选模、P3 检验缩减后稳健性、P4 复现 \\
+11/14（四） & \texttt{dev\_late} & 6\,049 & 4\,024 & 3.90\% & P1 与 P4 不用该日训练或选模，P2 锁定后跨日检验，P3 事后复核，最终六日重训时纳入 \\
+11/15（五） & \texttt{E1} / \texttt{E2} & 14\,749 / 14\,528 & 10\,059 / 9\,902 & 4.08\% / 4.04\% & 已见读者贡献的展示占比为 \texttt{E1} 组 12.5\%、\texttt{E2} 组 \btxt{0.0\%}；检验读者泛化与跨日漂移 \\
 \bottomrule
 \end{tabular*}
 \end{tbl}
 
 \subsection{研究问题与内容安排}
-本文围绕高维预训练语义向量在动态新闻排序中的有效利用与复杂度控制，依次展开五部分工作。第二部分（Problem 1）从样本重叠结构、内容—点击描述性关系与 384 维语义谱分解切入，在揭示高冷启动、长历史主导与语义谱错位之后，结合管理科学相关理论构建 14 参初始主基线 \texttt{M3b}，并引出后续的结构化高维模型选择命题。第三部分（Problem 2）进一步诊断预训练嵌入的各向异性锥体偏移，在统一 Listwise 框架下对比零参数几何校准、内容先验、谱对角与残差低秩适配，借助未触碰的较晚日 \texttt{dev\_late} 检验跨日泛化并阐明长历史上的去均值机理。第四部分（Problem 3）将训练规模依次缩减至 35\% 与 15\%，在子集内部独立重算统计量以检验 Problem 2 选模的稳健性，并对降秩、强正则与贝叶斯平滑调整进行前后对比。第五部分（Problem 4）复现 ACL 2019 神经新闻推荐模型 \texttt{LSTUR} 及其随机掩码规律，诊断端到端词向量与 User ID 嵌入在短窗口下的局限，进而引入零初始化低秩残差网络 \texttt{ResSTUR} 完成适配改造。第六部分解封 \texttt{E1} 与 \texttt{E2} 实施一次性盲测，逐项核对事前预期，并对测试日出现的反转现象给出精确的数学分解与方法论反思。
+已知候选新闻的类别和热度，读者看过的具体内容还能提供多少信息？Problem 1 先考察同屏候选中被点击的新闻是否更接近读者的历史兴趣，再用 384 维语义向量构造匹配特征，与行为信息一起拟合 14 参模型 \texttt{M3b}。
+
+若方差最大的方向和区分点击的方向并不重合，直接使用原始余弦相似度就可能损失信息。Problem 2 因此在同一 Listwise 损失下对照去均值、主成分截断和不同规模的监督调整，留出 \texttt{dev\_late} 检验验证日的优势能否延续。
+
+样本规模还会限制模型可以可靠估计的参数数目。Problem 3 只保留 35\% 或 15\% 的训练展示，在子集内重估统计量，复核 Problem 2 的选择并考察降秩、正则化和平滑的作用。Problem 4 复现 ACL 2019 的 \texttt{LSTUR} 及其掩码实验，再用预训练向量和零初始化残差网络 \texttt{ResSTUR} 减少需估计的参数。最后在封存集 \texttt{E1}、\texttt{E2} 上核对事前预期。
 
 \section{Problem 1：新闻内容、给定语义特征与初始排序模型}
 
 \subsection{样本场景特征与内容—点击描述性关联}
-将验证日 \texttt{dev\_val} 与训练集 \texttt{dev\_train} 的新闻及读者集合交叉对照，可以看到该任务具有三个突出的结构约束（图~\ref{fig:p1_1}）。首先是高比例的新闻冷启动：验证日 44.4\% 的候选曝光与 52.5\% 的真实点击（涉及 3\,866 次展示）来自训练期从未出现过的新新闻，这意味着任何单纯依赖新闻 ID 记忆或历史点击率的模型都无法覆盖超过半数的真实点击。其次是显著的未见读者比例：24.2\% 的验证展示（1\,530 次）来自训练集未曾记录过的读者（\texttt{unseen}），限制了基于 User ID 的长期画像记忆空间。第三是长历史读者占据主体：整个开发集中，空历史（$L=0$）仅占 2.2\%，$1\le L\le 5$ 占 14.7\%，$6\le L\le 20$ 占 35.5\%，超过 20 条历史（$L>20$）占 47.6\%，合计 83.1\% 的展示具有超过 5 条阅读历史，这使得历史信息的聚合方式直接决定排序上限。
+同一篇新闻可能出现在读者历史里，却未在训练期作为候选展示过。新闻在 \texttt{dev\_train} 的候选记录中出现过就属于热启动，否则属于冷启动，无法从训练曝光中估计该新闻的点击率。未见读者指训练集没有记录的读者，模型无法直接查用其 User ID 表征。如图~\ref{fig:p1_1} 所示，\texttt{dev\_val} 有 44.4\% 的候选曝光属于冷启动新闻，它们获得了当日 52.5\% 的点击，涉及 3\,866 次展示。未见读者（\texttt{unseen}）贡献了 1\,530 次展示，占 24.2\%。
 
-\begin{figure}[htbp]
+用 L 表示一屏展示所附的历史点击条数。开发集中按展示统计，空历史（$L=0$）仅占 2.2\%，$1\le L\le 5$ 占 14.7\%，$6\le L\le 20$ 占 35.5\%，超过 20 条历史（$L>20$）占 47.6\%。合计 83.1\% 的展示具有超过 5 条阅读历史，因此有必要检验截断历史会损失多少排序信息。
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/fig1_sample_and_coldstart.pdf}
-\caption{开发样本自然日切分方案与冷启动、未见读者及长历史结构诊断}\label{fig:p1_1}
+\caption{开发集逐日展示数、验证日的冷启动新闻和未见读者占比。右图末项按开发集统计历史超过五条的展示，后文的长历史组限于超过二十条}\label{fig:p1_1}
 \end{figure}
 
-在 \texttt{dev\_train} 的 688\,350 次候选曝光上，区分曝光占比（该类曝光占全量曝光之比）与点击率（CTR，该类点击除以曝光），新闻内容与点击行为呈现出清晰的层次分化（图~\ref{fig:p1_2}）。按主类别看，\texttt{news}（曝光占比 29.2\%，CTR 4.50\%）与 \texttt{sports}（11.2\%，5.31\%）承担了最主要的流量；\texttt{tv}（4.6\%，6.61\%）与 \texttt{music}（4.2\%，6.58\%）的点击率最高；而 \texttt{travel}（4.8\%，2.66\%）与 \texttt{entertainment}（6.2\%，2.92\%）则明显偏低。按读者历史主题匹配看，在非空历史展示中，候选新闻与历史主类别命中时点击率由 2.87\% 升至 4.72\%（1.64 倍），子类别命中时更由 3.02\% 翻倍至 6.07\%（2.01 倍）。按静态文本结构看，含摘要新闻（占 95.6\%）的点击率为 4.24\%，高于缺摘要新闻的 3.46\%；标题 12—14 词的新闻点击率（5.14\%）也高于 8 词及以下新闻（3.74\%），不过静态长度容易混杂不同频道的编辑体裁风格，其真实预测价值仍需经时间外排序检验确认。
+在 \texttt{dev\_train} 的 688\,350 次候选曝光中，\texttt{news} 占 29.2\%，\texttt{sports} 占 11.2\%，两类点击率分别为 4.50\% 和 5.31\%（图~\ref{fig:p1_2}）。若按各类的点击数与曝光数之比排序，排在前两位的是 \texttt{tv} 和 \texttt{music}。它们只占曝光的 4.6\% 和 4.2\%，点击率达 6.61\% 和 6.58\%。曝光份额相近的 \texttt{travel}（4.8\%）与 \texttt{entertainment}（6.2\%）点击率仅为 2.66\% 和 2.92\%。
 
-\begin{tbl}{固定验证集 \texttt{dev\_val} 上行为与 384 维语义特征的展示内配对差（点击均值减未点击均值）}{tab:p1_paired}
+在历史非空的展示中，主类别与历史不匹配时点击率为 2.87\%，匹配时为 4.72\%，后者是前者的 1.64 倍。按子类别划分，两组分别为 3.02\% 和 6.07\%（2.01 倍）。在训练期全部候选曝光中，带摘要新闻的曝光次数占 95.6\%，对应点击率为 4.24\%，缺摘要时为 3.46\%。标题有 12—14 词的新闻点击率为 5.14\%，不超过 8 词时为 3.74\%。这种差别也可能来自各频道的编辑习惯，篇幅对排序的价值还要在验证日检验。
+
+为使比较限于同一组候选，本文在 \texttt{dev\_val} 上计算展示内配对差，即每次展示中已点击候选的特征均值减去未点击候选的特征均值（表~\ref{tab:p1_paired}）。
+
+\begin{tbl}{验证集 \texttt{dev\_val} 上行为特征和 384 维语义特征的同屏差异（点击均值减未点击均值，历史均值先逐条计算余弦相似度再取平均）}{tab:p1_paired}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrr}
 \toprule
@@ -159,43 +193,49 @@
 \end{tabular}}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/fig2_content_click_eda.pdf}
-\caption{\texttt{dev\_train} 新闻类别曝光占比与点击率分化及历史匹配、静态文本对比}\label{fig:p1_2}
+\caption{\texttt{dev\_train} 中各类新闻的曝光份额和点击率（左图按曝光量列出前十类，水平虚线表示六日开发集总体点击率），以及按阅读历史匹配情况和新闻文本特征分组的点击率（右图）}\label{fig:p1_2}
 \end{figure}
 
-为剔除不同展示之间的基线差异，本文进一步在 \texttt{dev\_val} 上计算展示内配对差，即每次展示中已点击候选的特征均值减去未点击候选的特征均值（表~\ref{tab:p1_paired}）。前向平滑流行度 \texttt{pop\_\allowbreak logit}（先验 $\pi_0=0.04$、伪计数 $m=20$）的配对差达到 +0.1507，历史主类别与子类别占比分别为 +0.0578 与 +0.0322。五项基于 384 维语义向量的余弦相似度全部显著为正，且最大值聚合（\texttt{cos\_\allowbreak max\_\allowbreak full} 为 +0.0541，\texttt{cos\_\allowbreak max5} 为 +0.0432）的展示内分离度达到均值聚合（\texttt{cos\_\allowbreak full\_\allowbreak mean} 为 +0.0240）的两倍以上（图~\ref{fig:p1_3}b）。需要说明的是，上述描述性统计均取自观察性曝光日志，可能受到原始系统展示位置与召回策略的混杂，仅用于刻画统计关联而非因果推断。
+前向平滑流行度 \texttt{pop\_\allowbreak logit}（先验 $\pi_0=0.04$、伪计数 $m=20$）的配对差为 +0.1507，历史主类别与子类别占比的配对差分别为 +0.0578 与 +0.0322。根据 384 维语义向量计算出五项余弦特征，它们的展示内配对差均显著为正（图~\ref{fig:p1_3}b）。全历史最大值 \texttt{cos\_\allowbreak max\_\allowbreak full} 和末五条最大值 \texttt{cos\_\allowbreak max5} 的配对差分别为 +0.0541 和 +0.0432，均大于全历史均值 \texttt{cos\_\allowbreak full\_\allowbreak mean} 的配对差（+0.0240）。原系统的召回策略和展示位置也可能影响点击，因而这些差值只能说明关联。
 
 \subsection{给定 384 维语义特征的谱结构诊断、作用与局限}
-为了看清 384 维预训练向量内部的信息分布，本文在 \texttt{dev\_train} 涉及的 $N_{\text{news}}=25\,170$ 篇新闻上对中心化语义矩阵 $\tilde{\mathbf{E}}$ 做协方差谱分解 $\widehat{\boldsymbol{\Sigma}}=\sum_{k=1}^{384}\lambda_k\mathbf{v}_k\mathbf{v}_k^\top$，并将展示内点击与未点击候选的语义差异精确投影到各正交主轴：
+按方差大小排列的主轴，能在多大程度上区分点击与未点击候选？对 384 维预训练向量，我们在 \texttt{dev\_train} 涉及的 $N_{\text{news}}=25\,170$ 篇新闻上对中心化语义矩阵 $\tilde{\mathbf{E}}$ 做协方差谱分解 $\widehat{\boldsymbol{\Sigma}}=\sum_{k=1}^{384}\lambda_k\mathbf{v}_k\mathbf{v}_k^\top$。按特征值降序排列正交主轴，将同屏两类候选与历史的平均内积之差逐轴分解，得到
 \begin{equation}
 \Delta_k = \frac{1}{N_{\text{hist}}}\sum_{i:\,L_i>0}(\bar{\mathbf{h}}_i^\top \mathbf{v}_k)\big((\bar{\mathbf{e}}_i^{+}-\bar{\mathbf{e}}_i^{-})^\top \mathbf{v}_k\big),\qquad
 \sum_{k=1}^{384}\Delta_k = \frac{1}{N_{\text{hist}}}\sum_{i:\,L_i>0}\bar{\mathbf{h}}_i^\top(\bar{\mathbf{e}}_i^{+}-\bar{\mathbf{e}}_i^{-}),
 \label{eq:spectrum}
 \end{equation}
-其中 $\bar{\mathbf{h}}_i$ 为读者完整阅读历史的均值向量，$\bar{\mathbf{e}}_i^{+}$ 与 $\bar{\mathbf{e}}_i^{-}$ 分别为同展示中已点击与未点击候选的均值向量（图~\ref{fig:p1_3}a）。
+对每次展示，$\bar{\mathbf{h}}_i$ 取完整历史的平均向量，$\bar{\mathbf{e}}_i^{+}$ 和 $\bar{\mathbf{e}}_i^{-}$ 分别取同屏已点击和未点击候选的平均向量。三者均直接对原始单位向量求平均，不另做中心化或归一化。本次分解中，中心化只用于估计主轴。式中对训练集内历史非空的展示求和，再除以这类展示的数量。各轴贡献可正可负，图~\ref{fig:p1_3}a 的累计占比取前若干轴贡献之和除以全部主轴的贡献之和。
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.88\linewidth]{figures/fig3_embedding_spectrum.pdf}
-\caption{384 维预训练语义空间的无监督方差谱 vs 点击信号谱及五种聚合分离度}\label{fig:p1_3}
+\caption{训练集上 384 维空间的方差与点击信号分布（左）及验证集上五种历史聚合的展示内配对差（右）}\label{fig:p1_3}
 \end{figure}
 
-从作用来看，给定语义特征在当前场景中具有不可替代的价值：它天然覆盖全部冷启动新新闻与未见读者；即便不引入任何可学习参数，仅凭全历史均值余弦即可在验证集达到 $\mathrm{nDCG}@10=0.3786$，超过使用 9 项行为特征拟合的监督模型（0.3708）；在细粒度内容刻画上，它也能够与离散类别及群体热度形成有效互补。
+新闻上线时即可从文本得到语义向量。对训练集未见的读者，只要有阅读历史，也能据此为候选排序。表~\ref{tab:p1_models} 中，直接用全历史平均余弦的 M1c 在验证日得到 $\mathrm{nDCG}@10=0.3786$，而只拟合 9 项行为特征的模型得分为 0.3708。
 
-与此同时，谱分解与聚合对照也暴露出给定语义特征的五方面局限。第一，无监督方差分布与有监督点击信号高度错位（图~\ref{fig:p1_3}a）：语义协方差矩阵的有效秩 $\operatorname{PR}=(\sum\lambda_k)^2/\sum\lambda_k^2$ 高达 123.32/384，前 32 维仅解释 38.80\% 的无监督方差；但展示内点击语义信号的前 32 维已占 88.25\%，前 64 维占 90.63\%，后 320 维承载了 43.38\% 的向量能量却仅贡献不足 9.4\% 的点击信号，直接计算等权内积必然混入大量尾部噪声。第二，均值池化会稀释读者的多主题兴趣，\texttt{cos\_\allowbreak max\_\allowbreak full} 的配对分离度超过均值余弦两倍，且末 5 条均值余弦（0.3599）显著弱于全历史均值（0.3786），表明长历史包含大量稳定的长期偏好。第三，语义向量本身不感知新闻热度、曝光疲劳与已读去重，且在空历史（$L=0$）样本上退化为常值。第四，给定向量将标题与摘要拼接后整体编码，未能区分读者点击前直接看到的标题与点击后才接触的正文内容；现实中部分新闻存在“标题党”倾向，标题的悬念或情绪表达常与实质内容偏离\textsuperscript{[6]}，拼接编码既可能稀释标题触发信号，又掩盖了标题与内容的错位，后续可考虑分别编码以分离两类表征。第五，若直接在 384 维空间自由学习双线性交互矩阵（14.7 万参），在 1.93 万次训练展示下极易出现严重过拟合，必须施加显式结构约束。
+图~\ref{fig:p1_3}a 中方差占比与点击匹配净差占比并不一致。前 32 维只解释中心化总方差的 38.80\%，对点击匹配净差的贡献却达到 88.25\%。到前 64 维，累计贡献为 90.63\%。余下 320 维占总方差的 43.38\%，对净差的贡献不足 9.4\%。在这 384 维中，协方差矩阵的有效秩 $\operatorname{PR}=(\sum\lambda_k)^2/\sum\lambda_k^2$ 为 123.32。按原始内积排序时，前 32 个方向与尾部方向的权重相同。
+
+按末 5 条记录的平均余弦排序得 0.3599，使用全历史得 0.3786，可见早期记录仍有用。若读者兴趣分散，平均值又可能掩盖个别很相似的记录。全历史最大余弦 \texttt{cos\_\allowbreak max\_\allowbreak full} 的展示内配对差是全历史平均余弦配对差的两倍多。历史为空（$L=0$）时，最大余弦与平均余弦都取固定值。仅凭语义向量无法得知新闻热度、曝光疲劳或读者是否已读过候选。
+
+给定的新闻向量由标题与摘要拼接后编码而成，无法单独衡量标题的作用。读者在列表中可以直接看到标题，有时还能看到摘要。若标题以悬念或情绪吸引点击，却与实际内容不符\textsuperscript{[3]}，拼接编码可能削弱标题信号，也可能掩盖这种错位。检验这一解释需要把标题与摘要分开编码。
+
+若直接在 384 维空间自由学习双线性交互矩阵（14.7 万参），在 1.93 万次训练展示下存在过拟合风险，因而下文比较不同的结构约束。
 
 \subsection{初始排序模型构建、实证结果与模型选择问题}
-在严格前向防泄漏协议下，本文结合数字内容消费领域的管理科学理论，围绕三类核心效应构建三组特征（\texttt{dev\_train} 当日仅用更早日期统计，无记录回退至 $\pi_0=0.04$；\texttt{dev\_val} 使用全部 \texttt{dev\_train} 统计）：
+在 \texttt{dev\_train} 中，热度和曝光次数仅按更早日期的记录统计。尚无曝光记录时，点击率取先验值 $\pi_0=0.04$。\texttt{dev\_val} 使用全部 \texttt{dev\_train} 的统计量。
 
-\itemp{1、行为组（9 项）。}{在信息流环境中，读者的点击决策同时受群体选择信号引发的观察学习（Tucker \& Zhang, 2011\textsuperscript{[2]}）、重复曝光诱发的注意力衰减（wear-out，Braun \& Moe, 2013\textsuperscript{[3]}）以及内容消费饱足效应（satiation，Song 等, 2019\textsuperscript{[4]}）共同驱动。据此构造新闻热度（\texttt{pop\_\allowbreak logit}）、对数曝光次数（\texttt{pop\_\allowbreak log\_\allowbreak exp}）、主类别热度（\texttt{cat\_\allowbreak logit}）、子类别热度（\texttt{sub\_\allowbreak logit}）、历史主类别占比（\texttt{hist\_\allowbreak cat\_\allowbreak frac}）、历史子类别占比（\texttt{hist\_\allowbreak sub\_\allowbreak frac}）、末条主类别匹配（\texttt{last\_\allowbreak cat\_\allowbreak match}）、末条子类别匹配（\texttt{last\_\allowbreak sub\_\allowbreak match}）与重复阅读指示（\texttt{repeat\_\allowbreak news}）。}
-\itemp{2、语义组（5 项）。}{在线新闻消费中，算法对个体异质兴趣与内容语义的精细匹配构成了个性化推荐的核心增量，与群体热度及编辑筛选形成互补（Peukert 等, 2024\textsuperscript{[5]}；Song 等, 2019\textsuperscript{[4]}）。据此纳入前述五种 384 维余弦相似度，即全历史均值（\texttt{cos\_\allowbreak full\_\allowbreak mean}）、末 5 条均值（\texttt{cos\_\allowbreak last5\_\allowbreak mean}）、末 1 条（\texttt{cos\_\allowbreak last1}）、近 5 条最大（\texttt{cos\_\allowbreak max5}）与全历史最大（\texttt{cos\_\allowbreak max\_\allowbreak full}）。}
-\itemp{3、静态文本组（3 项）。}{标题与摘要的长度、信息完整度等表层呈现框架亦可能独立作用于用户的点击意愿（Banerjee \& Urminsky, 2025\textsuperscript{[6]}）。据此构造对数标题词数（\texttt{log\_\allowbreak title\_\allowbreak words}）、对数摘要词数（\texttt{log\_\allowbreak abs\_\allowbreak words}）与是否含摘要（\texttt{has\_\allowbreak abstract}）。}
+\itemp{1、行为组（9 项）。}{新闻热度 \texttt{pop\_\allowbreak logit}、曝光次数加一后的对数 \texttt{pop\_\allowbreak log\_\allowbreak exp} 及主、子类别热度 \texttt{cat\_\allowbreak logit} 和 \texttt{sub\_\allowbreak logit} 记录候选此前的群体表现。另用主、子类别在读者历史中的占比 \texttt{hist\_\allowbreak cat\_\allowbreak frac}、\texttt{hist\_\allowbreak sub\_\allowbreak frac} 及与末条历史的匹配 \texttt{last\_\allowbreak cat\_\allowbreak match}、\texttt{last\_\allowbreak sub\_\allowbreak match} 描述个人偏好，并用 \texttt{repeat\_\allowbreak news} 标记读者是否读过该候选。选取这些变量的依据包括观察学习（Tucker \& Zhang, 2011\textsuperscript{[4]}）、重复曝光后的注意力衰减（Braun \& Moe, 2013\textsuperscript{[5]}）和消费饱足（Song 等, 2019\textsuperscript{[6]}）。群体曝光次数不能直接度量个人看过该新闻多少次。}
+\itemp{2、语义组（5 项）。}{即便类别相同，标题和摘要所谈的事件也可能不同。为补充群体选择与编辑筛选的信息（Peukert 等, 2024\textsuperscript{[7]}；Song 等, 2019\textsuperscript{[6]}），先计算候选与每条历史的 384 维向量余弦。对全历史和末 5 条分别取均值（\texttt{cos\_\allowbreak full\_\allowbreak mean}、\texttt{cos\_\allowbreak last5\_\allowbreak mean}），对全历史和近 5 条分别取最大值（\texttt{cos\_\allowbreak max\_\allowbreak full}、\texttt{cos\_\allowbreak max5}），另保留末 1 条的相似度 \texttt{cos\_\allowbreak last1}。}
+\itemp{3、静态文本组（3 项）。}{标题和摘要在点击前提供的信息量有别（Banerjee \& Urminsky, 2025\textsuperscript{[3]}）。以 \texttt{log\_\allowbreak title\_\allowbreak words} 和 \texttt{log\_\allowbreak abs\_\allowbreak words} 分别记录标题和摘要词数加一后的对数，用 \texttt{has\_\allowbreak abstract} 区分有无摘要。}
 
-在 \texttt{dev\_train} 上对每个点击候选随机不放回抽取至多 5 个同屏未点击候选（共构成 134\,488 对样本），标准化特征差分后拟合无截距成对 $L_2$ Logistic 排序模型，并在正则网格 $C\in\{0.001,0.01,0.1,1.0\}$ 上择优（各模型网格内 $\mathrm{nDCG}@10$ 极差均小于 0.0005），结果汇总于表~\ref{tab:p1_models} 与图~\ref{fig:p1_4}。
+在 \texttt{dev\_train} 中，为每篇被点击的新闻从同屏未点击项中随机、不放回地选取至多 5 个对照项（共构成 134\,488 对样本）。先逐项计算点击项减对照项的特征差，按各列标准差缩放，再用正反两组差值拟合无截距成对 $L_2$ Logistic 排序模型，以正则化强度的倒数为调节参数，在网格 $C\in\{0.001,0.01,0.1,1.0\}$ 上择优（各模型网格内 $\mathrm{nDCG}@10$ 极差均小于 0.0005），结果汇总于表~\ref{tab:p1_models} 与图~\ref{fig:p1_4}。
 
-\begin{tbl}{固定验证集 \texttt{dev\_val}（11/13，N = 6\,327）上各递进初始排序模型表现}{tab:p1_models}
+\begin{tbl}{固定验证集 \texttt{dev\_val}（11/13，N = 6\,327）上各初始排序模型的表现}{tab:p1_models}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrr}
 \toprule
@@ -209,43 +249,57 @@
 \texttt{M3c} & 扩展对照：行为 + 语义 + 静态（3） & 17 & 0.001 & 0.6617 & 0.3705 & 0.3483 & 0.4073 \\
 \bottomrule
 \end{tabular}}
+\tblnote{注\quad 单一均值余弦取自全历史。图表短名与程序的结果键不完全相同，末五条均值、全历史均值、纯语义和纯行为模型按特征组合对应。}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.84\linewidth]{figures/fig4_p1_initial_models.pdf}
-\caption{Problem 1 递进初始排序表现与 \texttt{M3b $-$ M2b} 的子群机制分解}\label{fig:p1_4}
+\caption{Problem 1 初始排序模型的递进比较与 \texttt{M3b $-$ M2b} 的分组得分差}\label{fig:p1_4}
 \end{figure}
 
-从表~\ref{tab:p1_models} 可以看到，行为特征与 384 维语义特征之间存在很强的互补性。同时纳入 9 项行为与 5 项多粒度语义特征的 \texttt{M3b}（14 参）在四项指标上全部居首，相对纯行为模型 \texttt{M2b} 净增 +0.0390（95\% CI $[+0.0331,\allowbreak+0.0447]$），相对仅含单一均值余弦的 \texttt{M3a} 亦净增 +0.0102（$[+0.0068,\allowbreak+0.0137]$）。其标准化回归系数排名前四位依次为 \texttt{cos\_\allowbreak full\_\allowbreak mean}（+0.4324）、\texttt{cos\_\allowbreak max\_\allowbreak full}（+0.3661）、\texttt{pop\_\allowbreak logit}（+0.3480）与 \texttt{hist\_\allowbreak sub\_\allowbreak frac}（+0.2193），而 \texttt{repeat\_\allowbreak news}（$-0.1510$）与 \texttt{pop\_\allowbreak log\_\allowbreak exp}（$-0.1143$）呈显著负权重，方向上与已读饱足排斥及重复曝光衰减相吻合。相比之下，继续加入标题与摘要长度的 \texttt{M3c} 反而小幅回落至 0.4073（差值 $-0.0024$，CI $[-0.0052,\allowbreak+0.0003]$），说明粗粒度长度特征在预训练向量之外未能提供稳健的时间外增量，因此本文选定更简洁的 \texttt{M3b} 作为初始主基线。
+表~\ref{tab:p1_models} 比较了行为特征与 384 维向量的不同组合。同时纳入 9 项行为与 5 项多粒度语义特征的 \texttt{M3b}（14 参）在四项指标上均居首。按主指标计算，它相对纯行为模型 \texttt{M2b} 净增 +0.0390（95\% CI $[+0.0331,\allowbreak+0.0447]$），相对语义项仅用全历史均值余弦的 \texttt{M3a} 亦净增 +0.0102（$[+0.0068,\allowbreak+0.0137]$）。
 
-子群机制分解（图~\ref{fig:p1_4}b）进一步揭示了语义增益的来源。在含冷启动点击的展示上，\texttt{M3b} 相对 \texttt{M2b} 提升 +0.0287；在仅点击热启动老新闻的展示上，纯行为模型因曝光疲劳负权重拖累降至 0.3246，语义匹配则将其抬升 +0.0551，起到了关键的补充作用。按历史长度看，语义增益随历史增加而抬升，在 $L>5$ 的长历史层达到峰值（+0.0407 至 +0.0418）。不过，\texttt{M3b} 仅将 384 维向量压缩为 5 个等权冻结余弦，尚未触及图~\ref{fig:p1_3}a 揭示的高维谱错位。由此引出贯穿 Problem 2 与 Problem 3 的核心模型选择问题：在 14 参行为—语义底座之上，应当如何对 384 维预训练空间施加可量化的几何校准或有监督结构约束（内容先验、谱对角、残差低秩），并权衡完整历史与末 5 条历史以及跨日与小样本条件下的偏差—方差权衡。
+在 \texttt{M3b} 中，标准化回归系数最大的四项是 \texttt{cos\_\allowbreak full\_\allowbreak mean}（+0.4324）、\texttt{cos\_\allowbreak max\_\allowbreak full}（+0.3661）、\texttt{pop\_\allowbreak logit}（+0.3480）和 \texttt{hist\_\allowbreak sub\_\allowbreak frac}（+0.2193）。\texttt{repeat\_\allowbreak news}（$-0.1510$）与 \texttt{pop\_\allowbreak log\_\allowbreak exp}（$-0.1143$）的系数为负。群体曝光记录无法单独识别个人对重复曝光的反应。加入标题与摘要词数及有无摘要的指示项后，\texttt{M3c} 的验证得分为 0.4073（与 M3b 之差为 $-0.0024$，CI $[-0.0052,\allowbreak+0.0003]$）。配对差区间含零，故保留不含这三项的成对模型作为基线。
+
+图~\ref{fig:p1_4}b 中，若一次展示的点击全部落在热启动新闻上，纯行为模型 \texttt{M2b} 只得 0.3246，加入语义特征的 \texttt{M3b} 较它高 +0.0551。含冷启动点击时，同一对照的差值为 +0.0287。按历史长度分组，$L>5$ 的两组增益相近，中历史组为 +0.0407，长历史组为 +0.0418。
+
+\texttt{M3b} 将 384 维空间中的匹配关系归纳为 5 个余弦统计量，但图~\ref{fig:p1_3}a 表明，不同主轴对点击差异的贡献相差很大。
+
+在这个 14 参模型中，384 个方向的差别没有直接进入余弦计算。Problem 2 将考察方向权重和末 5 条截断的影响。Problem 3 再缩减训练样本。
 
 \section{Problem 2：高维预训练语义空间的结构化约束与模型选择}
 
 \subsection{各向异性诊断、复杂度谱与替代解释}
-在构建高维监督模型之前，对 \texttt{dev\_train} 25\,170 篇新闻向量做进一步几何检验发现，除前述谱错位之外，预训练 \texttt{all-MiniLM-\allowbreak L6-v2} 向量还存在明显的各向异性锥体偏移\textsuperscript{[7]}：语料均值向量的欧氏范数高达 $\|\hat{\boldsymbol{\mu}}\|_2=0.2311$，随机抽取两篇无关新闻的平均余弦相似度为 +0.0570；而仅在训练集上减去语料均值并重新单位化后，随机新闻对的平均余弦便骤降至 +0.0017。这说明原始新闻向量整体挤在一个较窄的高维锥体内，直接计算等权内积会不可避免地混入共享背景方向。
+用 \texttt{dev\_train} 的候选新闻和历史新闻合计 25\,170 篇估计语料均值，其欧氏范数为 $\|\hat{\boldsymbol{\mu}}\|_2=0.2311$。另从训练候选中不放回地随机抽取两千篇，遍历其中所有不同新闻对。\texttt{all-MiniLM-\allowbreak L6-v2} 向量的平均余弦相似度为 +0.0570。逐篇减去语料均值再单位化，平均余弦降到 +0.0017。原向量因共享一个方向而彼此靠近，符合预训练表示的各向异性特征\textsuperscript{[8]}。
 
-为了公平比较无监督几何校准与有监督高维微调两类路径，本文在统一的整屏全候选多正例 Listwise Softmax 交叉熵框架下构造打分函数：
+一个读者可以在同一屏点击多篇新闻。我们把这一屏的单位权重平分给被点击的候选，其余候选权重为零。模型对整屏分数做 Softmax，据此计算交叉熵，再对批次内各屏求平均。为比较几何校准和监督微调，以下模型共用这一 Listwise 损失，打分函数写为
 \begin{equation}
 s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{i,j}+\mathbf{w}_{\text{sem}}^\top\tilde{\mathbf{x}}^{\text{sem,0}}_{i,j}}_{\text{14 参底座（原始或几何校准后）}}
 +\underbrace{\mathbf{v}^\top\mathbf{e}_j}_{\text{L1：内容先验}}
 +\underbrace{\Delta s_{\text{int}}(i,j;\,\Delta\mathbf{W})}_{\text{L2/L3：个性化交互}},
 \label{eq:p2_score}
 \end{equation}
-并沿四档可量化的约束复杂度谱展开系统比较：
+式中内容先验取系数向量与候选新闻向量的内积。带波浪号的特征已经标准化。语义特征的上标零对应监督调整前的表示。前两项分别给行为特征和语义匹配特征打分。
 
-\itemp{1、零参数几何校准（\texttt{Center\_384} 与 \texttt{PCA-k}，14 参）。}{仅利用 \texttt{dev\_train} 估计均值 $\hat{\boldsymbol{\mu}}$ 与协方差正交特征基 $\mathbf{V}$，令 $\tilde{\mathbf{e}}_j^{(k)}=\operatorname{Norm}(\mathbf{V}_{1:k}^\top(\mathbf{e}_j-\hat{\boldsymbol{\mu}}))$，其中保留主成分维数 $k\in\{16,32,64,96,128,192,256,384\}$，不引入任何额外监督参数。}
-\itemp{2、内容先验微调（\texttt{L1} 398 参 / \texttt{PCA128\_L1} 142 参）。}{仅在底座之上学习全局内容偏置 $\mathbf{v}^\top\mathbf{e}_j$，并施加 $L_2$ 惩罚 $\frac{\lambda_v}{2}\|\mathbf{v}\|_2^2$。}
-\itemp{3、谱对角微调（\texttt{L2} 782 参 / \texttt{PCA128\_L2} 270 参）。}{在正交协方差主轴上学习对角重加权矩阵 $\Delta\mathbf{W}=\mathbf{V}\operatorname{diag}(\boldsymbol{\delta})\mathbf{V}^\top$，施加严格凸惩罚 $\frac{\lambda_{\text{int}}}{2}\|\boldsymbol{\delta}\|_2^2$。}
-\itemp{4、残差低秩适配（\texttt{L3\_bilin(r)} 与 \texttt{L3\_res(r)}，3\,470—49\,554 参）。}{同时施加显式秩约束 $\operatorname{rank}(\Delta\mathbf{W})\le r$ 与核范数变分代理 Frobenius 惩罚 $\frac{\lambda_{\text{int}}}{2}(\|\mathbf{U}\|_F^2+\|\mathbf{V}_{\text{lr}}\|_F^2)$。}
+同一则新闻面对不同读者时，内容先验相同，交互项则随阅读历史而变。各方案沿用相同的行为特征，其中谱对角和低秩模型均保留内容先验。
 
-实验运行之前，本文先明确三项需要逐一排除的替代解释，并记录四项事前预期。第一项替代解释是损失函数混杂，即验证增益可能来自将 Problem 1 的成对 Logistic 替换为 Listwise 交叉熵，为此设置同为 14 参的 Listwise 底座 \texttt{L0\_raw} 与成对基线 \texttt{M3b} 直接对照。第二项替代解释是全局主题偏置与个性化交互混杂，为此用仅含内容先验的 \texttt{L1} 对照 \texttt{L0} 与 \texttt{L2}/\texttt{L3}，剥离热门主题全局偏好带来的增量。第三项替代解释是无监督几何校准与有监督高维微调混杂，为此用零参数校准方案 \texttt{Center\_384}/\texttt{PCA-k} 与万参有监督方案 \texttt{L3} 正面比较。基于前述谱诊断，事前预期为：在有效秩附近（$k\approx 128$）做去均值与截断应带来明显提升且保持很小的泛化差距（H1）；在 4 天短训练窗口下，万参高秩微调 \texttt{L3} 容易在较晚日 \texttt{dev\_late} 出现性能回吐（H2）；完整阅读历史应大幅优于末 5 条截断，且去均值在长历史（$L>20$）上的收益最大（H3）；由于不依赖 User ID，改进应对已见读者与未见读者同步有效（H4）。
+\itemp{1、零参数几何校准（\texttt{Center\_384} 与 \texttt{PCA-k}，模型共 14 参）。}{只用 \texttt{dev\_train} 估计均值 $\hat{\boldsymbol{\mu}}$ 和协方差矩阵的正交特征基 $\mathbf{V}$。减去均值后，将新闻向量投影到前若干个主轴上并单位化，即 $\tilde{\mathbf{e}}_j^{(k)}=\operatorname{Norm}(\mathbf{V}_{1:k}^\top(\mathbf{e}_j-\hat{\boldsymbol{\mu}}))$。保留的维数为 $k\in\{16,32,64,96,128,192,256,384\}$。主成分分析（PCA）不使用点击标签，校准本身不新增可训练参数。}
+\itemp{2、内容先验微调（\texttt{L1} 398 参 / \texttt{PCA128\_L1} 142 参）。}{有些新闻可能普遍受读者青睐。用所有读者共享的系数估计这部分得分 $\mathbf{v}^\top\mathbf{e}_j$，叠加到基线分数上。截断时以 $\tilde{\mathbf{e}}_j^{(128)}$ 替换原向量，系数也只需 128 维。两种设定均对系数施加 $L_2$ 惩罚 $\frac{\lambda_v}{2}\|\mathbf{v}\|_2^2$。}
+\itemp{3、谱对角微调（\texttt{L2} 782 参 / \texttt{PCA128\_L2} 270 参）。}{原始模型将历史均值和候选向量投影到相同的主轴上。截断模型先逐篇做上述投影和单位化，再取历史均值。每个轴上两个坐标的乘积表示该方向的匹配程度。模型学习权重 $\delta_k$，将这些乘积加权求和，作为额外的交互得分。历史为空时这项记零。在主轴坐标下，交互矩阵为对角阵，截断时仅保留相应的轴。写回原坐标即 $\Delta\mathbf{W}=\mathbf{V}\operatorname{diag}(\boldsymbol{\delta})\mathbf{V}^\top$，权重的严格凸惩罚为 $\frac{\lambda_{\text{int}}}{2}\|\boldsymbol{\delta}\|_2^2$。}
+\itemp{4、残差低秩适配（\texttt{L3\_bilin(r)} 与 \texttt{L3\_res(r)}，3\,470—49\,554 参）。}{双线性模型将两个低秩因子相乘，用所得矩阵直接计算历史与候选的交互得分。残差模型的底座按指定历史窗口提取特征，额外的残差分支最多读取其中最近一百条。先把低秩变换的结果加回原向量，再单位化，重算相似度。均值和最大值都用变换后的值减去原值。另将变换后的余弦相似度乘以可学习的正系数，经 Softmax 得到各条历史的权重，再对这些相似度加权求和。三者的线性组合加到原得分上。两种模型均限制秩 $\operatorname{rank}(\Delta\mathbf{W})\le r$，并以两因子的 Frobenius 范数平方和近似约束核范数，惩罚项为 $\frac{\lambda_{\text{int}}}{2}(\|\mathbf{U}\|_F^2+\|\mathbf{V}_{\text{lr}}\|_F^2)$。}
 
-\subsection{全谱选模结果与未触碰 \texttt{dev\_late} 上的跨日泛化反转}
-全部超参数与模型选择均严格在 \texttt{dev\_train}（11/09—11/12）$\to$ \texttt{dev\_val}（11/13）上完成并锁定，随后一次性在全程未触碰的较晚日 \texttt{dev\_late}（11/14，6\,049 次展示）上检验跨日泛化。为区分模型结构与热度时效性的影响，\texttt{dev\_late} 同时报告 2 日锁定热度（仅用 11/09—11/12）与 1 日前向刷新热度（纳入 11/13）两种口径，完整结果见表~\ref{tab:p2_main} 与图~\ref{fig:p2_1}—\ref{fig:p2_2}。
+比较训练方式时，选用同为 14 参的 Listwise 交叉熵模型 \texttt{L0\_raw}（简称 \texttt{L0}）与 Problem 1 的成对 Logistic 基线 \texttt{M3b}。两者的负采样方式也有差别，无法单独识别损失函数的作用。为区分全局主题偏好与个性化交互，用在原始底座上仅增加内容先验的 \texttt{L1} 分别对照未中心化基线与 \texttt{L2}/\texttt{L3}。最后，比较零参数校准方案 \texttt{Center\_384}/\texttt{PCA-k} 与万参有监督方案 \texttt{L3} 的排序表现。在同一截断空间内，分别比较纯校准、加内容先验和再加谱对角交互的模型。
 
-\begin{tbl}{Problem 2 全复杂度谱模型在 \texttt{dev\_val}（11/13）与未触碰 \texttt{dev\_late}（11/14）上的跨日对比}{tab:p2_main}
+点击匹配差集中在少数主轴上。由此推测，去均值后在有效秩附近截断（$k\approx 128$），得分比未中心化基线明显提高，训练与验证得分仍应接近（H1）。只有 4 天训练记录时，参数上万的高秩模型 \texttt{L3} 在 \texttt{dev\_late} 上相对未中心化基线的优势应会缩小（H2）。
+
+对读者历史，我们预期用全历史会大幅优于仅用末 5 条，去均值的收益也应以长历史组（$L>20$）最大（H3）。已见与未见读者都可能有阅读历史，模型校准的是新闻向量，不依赖 User ID。若校准改善了历史与候选的匹配，按主成分截断的谱对角模型相对未中心化基线的增益应同时见于已见和未见读者（H4）。
+
+\subsection{全谱选模结果与留出集 \texttt{dev\_late} 上的跨日泛化反转}
+模型和超参数的选择均在 \texttt{dev\_train}（11/09—11/12）$\to$ \texttt{dev\_val}（11/13）上完成并锁定，各方案在未参与选模的 \texttt{dev\_late}（11/14，6\,049 次展示）上检验跨日泛化。为区分模型结构与热度时效性的影响，\texttt{dev\_late} 同时报告 2 日锁定热度（仅用 11/09—11/12）与 1 日前向刷新热度（纳入 11/13）两种口径，主要结果见表~\ref{tab:p2_main} 与图~\ref{fig:p2_1}—\ref{fig:p2_2}。
+每次训练结束后，按训练集索引等距抽取两千次展示。这些展示的平均得分减去验证集平均得分即训验差距（gap）。除另附指标名的列外，较晚日各列均报告主排序指标，缩减实验沿用锁定热度。模型缩写 L2\_raw 即原始空间的 L2，L3\_r64 和 L3\_res\_r64 均表示秩为 64 的残差变体。
+
+\begin{tbl}{Problem 2 各模型在 \texttt{dev\_val}（11/13）与留出集 \texttt{dev\_late}（11/14）上的跨日对比}{tab:p2_main}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -255,7 +309,7 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 \texttt{L1}（原始 384 内容先验） & 398 & 0.6722 & 0.3769 & 0.4128 & +0.0555 & 0.6595 & 0.3925 & 0.3962 \\
 \texttt{L2}（原始 384 谱对角） & 782 & 0.6732 & 0.3774 & 0.4131 & +0.0557 & 0.6600 & 0.3929 & 0.3960 \\
 \texttt{L3\_bilin(r=32)} & 24\,974 & 0.6746 & 0.3756 & 0.4130 & +0.0708 & 0.6532 & 0.3854 & 0.3864 \\
-\texttt{L3\_res(r=16)} / \texttt{(r=64)} & 1.27万 / 4.96万 & 0.6816 / \textbf{0.6827} & 0.3763 / 0.3777 & 0.4137 / 0.4156 & +0.0836 / +0.0819 & 0.6579 / 0.6577 & 0.3884 / 0.3905 & — / 0.3906 \\
+\texttt{L3\_res(r=16)} / \texttt{(r=64)} & 1.27万 / 4.96万 & 0.6816 / \textbf{0.6827} & 0.3763 / 0.3777 & 0.4137 / 0.4156 & +0.0836 / +0.0819 & 0.6551 / 0.6577 & 0.3884 / 0.3905 & — / 0.3906 \\
 \midrule
 \texttt{PCA\_16} / \texttt{PCA\_64} & 14 & 0.6696 / 0.6792 & 0.3686 / 0.3780 & 0.4047 / 0.4141 & +0.0232 / +0.0205 & 0.6536 / 0.6645 & 0.3813 / 0.3930 & 0.3847 / 0.3959 \\
 \texttt{Center\_384}（纯去均值） & 14 & 0.6761 & 0.3800 & 0.4164 & +0.0185 & 0.6653 & 0.3963 & 0.4013 \\
@@ -264,35 +318,44 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 \btxt{\texttt{PCA128\_L2}（最终方案）} & \textbf{270} & 0.6801 & \textbf{0.3827} & \textbf{0.4178} & +0.0279 & \textbf{0.6654} & 0.3960 & \textbf{0.4019} \\
 \bottomrule
 \end{tabular}}
+\tblnote{注\quad 秩为十六的残差模型在锁定热度下的次日曲线下面积和主指标来自第三问的全量训练记录。两项均与本表采用相同的训练、验证与复核日期。加粗用于标示重点比较项，舍入后同值的结果不据此区分优劣。}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig1_p2_geometry_and_spectrum.pdf}
-\caption{去均值与 PCA-$k$ 截断跨日曲线及 L2 正交主轴谱微调幅度诊断}\label{fig:p2_1}
+\caption{去均值及 PCA-$k$ 截断的逐日得分与 L2 模型各组主轴的平均绝对权重（图中 li 为交互项正则系数 $\lambda_{\mathrm{int}}$）}\label{fig:p2_1}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig2_p2_model_selection_and_late.pdf}
-\caption{全复杂度谱在 \texttt{dev\_val} 与封存 \texttt{dev\_late} 上的跨日表现及配对 95\% CI}\label{fig:p2_2}
+\caption{不同参数规模下各模型在 \texttt{dev\_val} 与留出集 \texttt{dev\_late} 上的跨日得分及相对未中心化基线的配对差（按读者聚类，图中“未触碰”指未参与选模，次日热度锁定）与 95\% CI}\label{fig:p2_2}
 \end{figure}
 
-对照表~\ref{tab:p2_main} 的上下两部分，三项替代解释均得到清晰甄别。首先，同为 14 参的 Listwise 底座 \texttt{L0\_raw}（0.4103）仅比成对基线 \texttt{M3b}（0.4097）高 0.0006，排除了损失函数替换主导性能提升的可能。其次，在未中心化的原始空间中，仅学全局偏置的 \texttt{L1}（0.4128）与谱对角 \texttt{L2}（0.4131）均有小幅增益，且图~\ref{fig:p2_1}b 显示 \texttt{L2} 学得的主轴权重均值 $|\hat{\delta}_k|$ 由前 16 轴的 0.367 单调衰减至后 256 轴的 0.032，与 Problem 1 图~\ref{fig:p1_3}a 揭示的点击信号集中度相互印证。
+表~\ref{tab:p2_main} 列出整屏训练的结果。同为 14 参的 Listwise 底座 \texttt{L0\_raw}（0.4103）仅比前节的成对基线 \texttt{M3b}（0.4097）高 0.0006。两者还采用了不同的负例选择方式。在未中心化的原始空间中，仅额外学习内容先验的 \texttt{L1}（0.4128）与谱对角 \texttt{L2}（0.4131）均有小幅增益，且图~\ref{fig:p2_1}b 显示 \texttt{L2} 学得的主轴权重绝对值 $|\hat{\delta}_k|$ 的组内均值由前 16 轴的 0.367 单调衰减至后 256 轴的 0.032，与 Problem 1 图~\ref{fig:p1_3}a 揭示的点击信号集中度相互印证。
 
-然而，当复杂度继续推升至万参级残差低秩适配时，单日验证与跨日泛化出现了显著背离。在 \texttt{dev\_val} 上，4.96 万参的 \texttt{L3\_res(r=64)} 达到 0.4156（$\mathrm{AUC}=0.6827$），但训练—验证泛化差距同步升至 +0.0819。一旦转入未触碰的较晚日 \texttt{dev\_late}，高秩方案的优势全部消失：\texttt{L3\_bilin(r=32)} 降至 0.3854，较 \texttt{L0\_raw}（0.3902）显著恶化 $-0.0048$（95\% CI $[-0.0095,-0.0001]$）；\texttt{L3\_res(r=64)} 亦回落至 0.3905，与基线无统计差异（CI $[-0.0044,+0.0049]$），直接印证了事前预期 H2。
+在 \texttt{dev\_val} 上，含 4.96 万个参数的 \texttt{L3\_res(r=64)} 得分为 0.4156（$\mathrm{AUC}=0.6827$），训练得分还要高 +0.0819。
 
-与之形成鲜明对照的是无监督几何校准路线（图~\ref{fig:p2_1}a）。过激截断至 16 维的 \texttt{PCA\_16} 因丢失有效语义降至 0.4047，但仅做零参数去均值的 \texttt{Center\_384} 与截断至有效秩附近的 \texttt{PCA\_128}（均保持 14 参）即在 \texttt{dev\_val} 跃升至 0.4164 与 0.4163（相对基线提升 +0.0061，CI $[+0.0025,+0.0095]$），训验差距仅 +0.0185；更重要的是，这份增益在 \texttt{dev\_late} 上得以完整延续，两模型分别取得 0.3963 与 0.3964（净增 +0.0062，CI $[+0.0025,+0.0098]$）。在此 128 维去噪子空间内进一步叠加强正则内容先验（$\lambda_v=0.1$）与谱对角微调（$\lambda_{\text{int}}=0.003$）后，270 参的 \texttt{PCA128\_L2} 在 \texttt{dev\_val} 取得全场最高的 $\mathrm{nDCG}@10=0.4178$（+0.0076，CI $[+0.0038,+0.0113]$）、$\mathrm{MRR}=0.3827$ 与 $\mathrm{AUC}=0.6801$，在 \texttt{dev\_late} 的 2 日锁定口径（0.3960，+0.0058）与 1 日刷新口径（0.4019）上同样表现居前。
+转到 \texttt{dev\_late}，同一个残差模型 \texttt{L3\_res(r=64)} 得 0.3905，与 \texttt{L0\_raw}（0.3902）的配对差区间含零（CI $[-0.0044,+0.0049]$）。双线性模型 \texttt{L3\_bilin(r=32)} 在这一天的得分为 0.3854，与基线相差 $-0.0048$（95\% CI $[-0.0095,-0.0001]$）。残差模型的优势缩小，双线性模型则由领先转为落后，与 H2 一致。
 
-\subsection{历史截断对比、长历史锥体坍缩机理与最终方案锁定}
-表~\ref{tab:p2_hist_sub} 与图~\ref{fig:p2_3} 汇报了完整阅读历史与仅保留末 5 条历史的对照检验，以及按读者可见性、冷热启动和历史长度拆分的结果。将阅读历史截断至末 5 条后，所有模型在 \texttt{dev\_val} 上均大幅下降 0.0265 至 0.0299（例如 \texttt{PCA128\_L2} 由 0.4178 降至 0.3881，完整减末 5 差值的 95\% CI 为 $[+0.0245,+0.0351]$），在 \texttt{dev\_late} 上的跌幅更扩大至 0.0378 至 0.0402。
+保留的主成分数量也影响排序效果（图~\ref{fig:p2_1}a）。只保留 16 维时， \texttt{PCA\_16} 的得分降至 0.4047，但仅做零参数去均值的 \texttt{Center\_384} 与截断至有效秩附近的 \texttt{PCA\_128}（均保持 14 参）在 \texttt{dev\_val} 分别取得 0.4164 与 0.4163（后者相对基线提升 +0.0061，CI $[+0.0025,+0.0095]$），两者的训练得分减验证得分均为 +0.0185。在 \texttt{dev\_late} 上，两模型分别取得 0.3963 与 0.3964（后者净增 +0.0062，CI $[+0.0025,+0.0098]$）。这与首项预期相符。两种方案得分接近，尚看不出截断本身有额外收益。
 
-进一步按历史长度观察 \texttt{PCA128\_L2} 相对 \texttt{L0\_raw} 的增益（图~\ref{fig:p2_3}b），可以发现清晰的递增规律：在短历史（$1\le L\le 5$）上二者几乎持平（$-0.0002$），在中历史（$6\le L\le 20$）上增至 +0.0030，而在占 48.5\% 的长历史（$L>20$）上大幅升至 +0.0137（由 0.3997 升至 0.4134）。背后的统计机理源于大数定律：对 $L>20$ 条未中心化的历史新闻向量求算术平均时，各新闻围绕均值的零均值个性成分按 $1/\sqrt{L}$ 相互抵消，而共享锥体偏移向量 $\boldsymbol{\mu}$ 并不会抵消，结果导致长历史用户的均值表征不断向公共背景方向坍缩。去均值校准从根源上消除了这一偏移，从而在长历史读者上释放出最大增益。按读者与内容分层看，\texttt{PCA128\_L2} 对已见读者（+0.0070）与未见读者（+0.0093，组间差 CI 含零）、冷启动点击（+0.0057）与仅热启动点击（+0.0105）均实现同步提升，验证了事前预期 H3 与 H4。
+在 128 维截断子空间内加入受强正则约束的内容先验（$\lambda_v=0.1$）与谱对角微调（$\lambda_{\text{int}}=0.003$）后，270 参的 \texttt{PCA128\_L2} 在 \texttt{dev\_val} 取得表中最高的 $\mathrm{nDCG}@10=0.4178$（+0.0076，CI $[+0.0038,+0.0113]$）和 $\mathrm{MRR}=0.3827$，对应的 $\mathrm{AUC}=0.6801$。在 \texttt{dev\_late} 上，2 日锁定热度下该模型为 0.3960（相对基线 +0.0058），略低于同维数的纯校准方案。1 日刷新热度后则以 0.4019 居首。
 
-\begin{figure}[htbp]
+\subsection{历史截断对比、长历史组的可能解释与最终方案锁定}
+表~\ref{tab:p2_hist_sub} 与图~\ref{fig:p2_3} 比较了完整历史和末 5 条历史，并分别按读者是否已见、展示是否含冷启动点击及历史长度分组。表中分组列只报告完整历史方案的得分，截断前后的差值和置信区间按全部展示估计。截断组在训练、验证和跨日检验时都只输入每屏历史的末 5 条，按此重新提取特征并训练模型。语料均值和主轴仍按完整训练历史及训练候选估计。截断后，图中六种模型在 \texttt{dev\_val} 上均大幅下降 0.0265 至 0.0299（例如 \texttt{PCA128\_L2} 由 0.4178 降至 0.3881，完整历史得分减去末 5 条历史得分所得差值的 95\% CI 为 $[+0.0245,+0.0351]$）。本节历史截断和读者分组的次日检验均锁定热度。纯校准的截断组还调低了学习率。三个 PCA 方案在 \texttt{dev\_late} 上的降幅为 0.0378 至 0.0402。
+
+在验证日按历史长度分组，\texttt{PCA128\_L2} 相对 \texttt{L0\_raw} 的增益逐组增大（图~\ref{fig:p2_3}b）。在短历史（$1\le L\le 5$）组，得分差为 $-0.0001$，在中历史（$6\le L\le 20$）组增至 +0.0030，而在占 48.5\% 的长历史（$L>20$）组增至 +0.0137（由 0.3997 升至 0.4134）。验证日长历史组的增益还包含主成分截断和微调的影响，只能部分支持 H3。
+
+一种可能的解释是，对 $L>20$ 条未中心化的历史新闻向量求算术平均时，若围绕总体均值的偏差近似独立且均值为零，其平均值的标准差按 $1/\sqrt{L}$ 衰减，而各向量共有的总体均值 $\boldsymbol{\mu}$ 并不会抵消。这会使平均向量更接近共同方向，向量所反映的读者间兴趣差异可能随之缩小。真实阅读序列可能相关，上述近似只能作为一种解释。
+
+在验证日按读者与内容分层看，\texttt{PCA128\_L2} 对已见读者（+0.0070）与未见读者（+0.0093，组间差 CI 含零）、含冷启动点击的展示（+0.0057）与仅含热启动点击的展示（+0.0105），相对未中心化基线的增益点估计均为正。因此 H4 只获得验证日点估计的支持。次日已见读者组的增益为 +0.0085，未见组为 $-0.0021$，两组增益之差（未见减已见）的 95\% CI 为 $[-0.0192,-0.0018]$。
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig3_p2_history_and_subgroups.pdf}
-\caption{完整历史 vs 末 5 条历史截断损失及 \texttt{PCA128\_L2} 的分群增益机理}\label{fig:p2_3}
+\caption{从全历史缩短至末 5 条后的得分降幅及 \texttt{PCA128\_L2} 的分组得分差}\label{fig:p2_3}
 \end{figure}
 
 \begin{tbl}{完整历史 vs 末 5 条历史截断检验及 \texttt{seen}/\texttt{unseen}、冷/热启动子群表现（\texttt{dev\_val}，$\mathrm{nDCG}@10$）}{tab:p2_hist_sub}
@@ -302,27 +365,33 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 模型方案 & 完整历史 & 末 5 条 & Full$-$Last5（95\% CI） & \texttt{seen}（75.8\%） & \texttt{unseen}（24.2\%） & 冷启动（3\,866） & 仅热启动（2\,461） \\
 \midrule
 \texttt{L0\_raw}（14 参） & 0.4103 & 0.3838 & $+0.0265\ [+0.0216,\,+0.0317]$ & 0.4099 & 0.4114 & 0.4329 & 0.3747 \\
-\texttt{L2}（原始 782 参） & 0.4131 & 0.3851 & $+0.0279\ [+0.0225,\,+0.0333]$ & 0.4125 & 0.4148 & 0.4366 & 0.3761 \\
-\texttt{L3\_res(r=64)} & 0.4156 & 0.3882 & $+0.0275\ [+0.0223,\,+0.0331]$ & 0.4151 & 0.4174 & 0.4437 & 0.3716 \\
+\texttt{L2}（原始 782 参） & 0.4131 & 0.3851 & $+0.0279\ [+0.0225,\,+0.0333]$ & 0.4123 & 0.4155 & 0.4351 & 0.3785 \\
+\texttt{L3\_res(r=64)} & 0.4156 & 0.3882 & $+0.0275\ [+0.0223,\,+0.0331]$ & 0.4151 & 0.4174 & 0.4456 & 0.3686 \\
 \texttt{PCA\_128}（14 参） & 0.4163 & 0.3871 & $+0.0292\ [+0.0239,\,+0.0342]$ & 0.4168 & 0.4148 & 0.4364 & 0.3848 \\
 \btxt{\texttt{PCA128\_L2}（270 参）} & \textbf{0.4178} & \textbf{0.3881} & $\mathbf{+0.0297\ [+0.0245,\,+0.0351]}$ & \textbf{0.4169} & \textbf{0.4207} & \textbf{0.4386} & \textbf{0.3852} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}} \tblnote{注\quad 末两列按是否含冷启动点击划分展示。粗体标示锁定方案及其得分，不表示各列最高值。}
 \end{tbl}
 
-综合验证精度、跨日稳健性与参数简洁性，本文锁定保留完整历史的 270 参 \texttt{PCA128\_L2} 作为 Problem 2 最终方案，并以 14 参 \texttt{PCA\_128} 作为极简备选。该方案适合高冷启动、短训练窗口与长历史主导的新闻流场景，但也存在明确的适用边界：前向热度特征对跨日时间间隔较敏感（\texttt{dev\_late} 上 2 日锁定为 0.3960，1 日刷新则升至 0.4019），空历史展示（2.2\%）仍需依赖行为回退，且硬投影去除均值方向隐含假定语料中心方向在测试日不承载突出的热点偏置。解封评估集之前，本文对 11 月 15 日的 \texttt{E1}/\texttt{E2} 形成如下事前预期：\texttt{PCA128\_L2} 的绝对 $\mathrm{nDCG}@10$ 预计落在 0.395—0.415 区间；若分布延续前 6 日结构，它应相对未中心化 \texttt{L0\_raw} 保持约 +0.005 至 +0.008 的优势，并显著胜过被否决的高秩方案 \texttt{L3\_res}。
+按验证得分和参数规模，Problem 2 选用完整历史下的 270 参 \texttt{PCA128\_L2}，另保留 14 参 \texttt{PCA\_128} 供比较。较晚日只用于事后复核。
+
+在 \texttt{dev\_late} 上，热度从 2 日锁定改为间隔 1 日刷新，谱对角模型的得分从 0.3960 变为 0.4019，提醒我们解读跨日差值时还要考虑统计量的时效。就整个开发集而言，历史为空的展示只占 2.2\%，此时仍能利用新闻热度等行为特征和全局内容先验。
+
+冷启动点击多、阅读历史长的特点能否延续，语料均值方向与当日热点是否重合，都可能影响校准效果。解封前，我们预计 11 月 15 日在 \texttt{E1} 和 \texttt{E2} 上，\texttt{PCA128\_L2} 的 $\mathrm{nDCG}@10$ 会落在 0.395—0.415。若前 6 日的数据分布延续，预期它会比未中心化模型 \texttt{L0\_raw} 高约 +0.005 至 +0.008，并显著优于秩为六十四的高秩残差模型 \texttt{L3\_res}。
 
 \section{Problem 3：训练规模缩减下的选模稳健性与小样本自适应调整}
 
 \subsection{展示级无泄漏抽样协议与分布稀疏化}
-为检验训练数据大幅缩减时原有模型选择是否依然合理，本文保持固定验证集 \texttt{dev\_val}（11/13，6\,327 次）与事后复核集 \texttt{dev\_late}（11/14）不变，以单次展示为单位对 \texttt{dev\_train}（19\,321 条）随机不放回抽样，分别保留 15\%（2\,898 条）、35\%（6\,762 条）与 100\% 训练记录。在 15\% 与 35\% 两个缩减档位上，各开展 3 组独立随机种子重复，用以同时刻画跨抽样子集的标准差与单子集内的读者聚类 95\% CI。每个训练子集内部均完全独立重新估计语料均值 $\hat{\boldsymbol{\mu}}$、协方差特征基 $\mathbf{V}$ 与前向热度统计，避免全量统计向小样本泄漏。
+验证用的 \texttt{dev\_val}（11/13，6\,327 次展示）和复核用的 \texttt{dev\_late}（11/14）保持不变。我们从 \texttt{dev\_train} 的 19\,321 次展示中随机抽取 15\%（2\,898 次）或 35\%（6\,762 次），抽取时不放回，并以保留 100\% 展示的结果作对照。每次抽样后都只用抽中的记录估计语料均值 $\hat{\boldsymbol{\mu}}$、协方差特征基 $\mathbf{V}$ 和前向热度。
 
-数据缩减给任务带来了剧烈的稀疏化冲击。当训练比例从 100\% 降至 35\% 再降至 15\% 时，训练集覆盖的独立读者由 8\,081 人减至 4\,404 人与 2\,319 人，导致固定验证集上的未见读者占比由 24.2\% 升至 50.6\% 与 71.0\%，冷启动点击占比由 52.5\% 升至 62.6\% 与 64.5\%，单篇热新闻的平均训练曝光次数缩减至原来的 1/6.7。相比之下，训练新闻语义协方差的有效秩在 15\% 样本下仍稳定保持在 122.40（全量为 123.32），表明无监督主子空间的估计在小样本下具有很高的统计稳定性。
+在 15\% 和 35\% 两档各用 3 个种子，每次抽样和训练共用同一种子。因此验证得分的样本标准差同时反映了抽样和训练中的随机性。首次抽样（主种子 20261327）另按读者聚类，估计模型间配对差的 95\% CI。
+
+以主种子为例，保留 100\%、35\% 和 15\% 的展示，训练集依次覆盖 8\,081、4\,430 和 2\,352 名读者。同一批验证展示中，来自未见读者的比例因此从 24.2\% 增至 50.6\% 和 71.0\%。冷启动新闻在验证点击中所占的份额也从 52.5\% 增至 62.6\% 和 64.5\%。对单篇新闻而言，均匀抽取 15\% 的展示，预期只留下约 1/6.7 的曝光记录。全量与 15\% 训练集的有效秩接近，分别为 123.32 和 124.43，具体的主轴方向仍可能不同。
 
 \subsection{训练数据减少时 Problem 2 选模的合理性检验}
-直接沿用 Problem 2 锁定的超参数，在 15\%、35\% 与 100\% 三个规模下重拟合完整复杂度谱，结果见表~\ref{tab:p3_scale} 与图~\ref{fig:p3_1}。
+沿用 Problem 2 的模型结构与正则系数，分别用 15\%、35\% 和 100\% 的训练展示重新拟合八种方案。最小样本档的批量减半。结果见表~\ref{tab:p3_scale} 和图~\ref{fig:p3_1}。
 
-\begin{tbl}{15\%、35\% 与 100\% 训练规模下各模型在 \texttt{dev\_val} 的表现（3 种子均值 $\pm$ SD）}{tab:p3_scale}
+\begin{tbl}{15\%、35\% 与 100\% 训练规模下各模型在验证日与较晚日的表现（缩减档的验证得分与训验差距均为 3 个种子的均值，部分列出标准差 SD，全量和较晚日各一次）}{tab:p3_scale}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -336,20 +405,26 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 \texttt{L3\_res(r=16)} / \texttt{(r=64)} & 1.27万 / 4.96万 & 0.3991 / $0.3985\pm 0.0015$ & 0.4059 / $0.4075\pm 0.0025$ & 0.4137 / 0.4156 & $-0.0146$ / $-0.0171$ & +0.0937 / +0.0882 & 0.3788 / 0.3838 \\
 \bottomrule
 \end{tabular}}
+\tblnote{注\quad 缩减档相对全量的变化按表内四位小数直接相减，区别于按读者配对估计的模型间差值。}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig1_p3_scaling_curves.pdf}
-\caption{训练规模缩减（15\% / 35\% / 100\%）下的选模反转曲线与泛化差距膨胀}\label{fig:p3_1}
+\caption{训练规模缩减（15\% / 35\% / 100\%）下的模型得分与训练、验证得分差}\label{fig:p3_1}
 \end{figure}
 
-学习曲线给出了非常清晰的分化。如果此前仅凭单日验证集选用了万参高秩模型 \texttt{L3\_res(r=16/64)}，在样本缩减后便会发生剧烈的选模反转：全量下高于基线 \texttt{L0\_raw}（0.4103）的 \texttt{L3\_res}（0.4137 / 0.4156），在 35\% 样本下即已跌破基线（0.4059 / 0.4075 vs 0.4081），在 15\% 样本下进一步降至 0.3991 与 0.3985，相对基线显著恶化 $-0.0062$（CI $[-0.0110,-0.0013]$），训验泛化差距升至 +0.088 至 +0.094。
+缩减训练集后，两种秩的残差模型 \texttt{L3\_res(r=16/64)} 都从领先转为落后（斜线两侧依次列出两种秩的得分）。全量训练时，基线 \texttt{L0\_raw} 得分为 0.4103，\texttt{L3\_res} 为 0.4137 / 0.4156。按三个种子取平均，35\% 样本下残差模型得分为 0.4059 / 0.4075，低于基线的 0.4081。样本减至 15\% 后，均值降至 0.3991 / 0.3985。单看主种子，秩为六十四的模型相对基线的配对差为 $-0.0062$（CI $[-0.0110,-0.0013]$）。两种秩下训练与验证得分之差按三个种子平均后为 +0.088 至 +0.094。
 
-反观 Problem 2 最终选定的 \texttt{PCA128\_L2}，在训练数据大幅减少时仍高度合理。即便仅保留 15\% 的训练展示，\texttt{PCA128\_L2}（0.4138）与 \texttt{PCA128\_L1}（0.4139）相对全量仅下降 0.0038 至 0.0040，相对未中心化基线 \texttt{L0\_raw}（0.4054）的净增反而由全量的 +0.0076 扩大至 +0.0096（CI $[+0.0060,+0.0133]$），甚至超过 100\% 训练的 \texttt{L0\_raw}（0.4103），在 \texttt{dev\_late} 复核上也保持全场最高（0.3953）。同时可以注意到，15\% 样本下仅 14 参的 \texttt{PCA\_128}（0.4133，跌幅 $-0.0030$，泛化差距 +0.0161）已几乎追平 270 参的 \texttt{PCA128\_L2}，说明在极小样本下仍有进一步压缩方差的空间。
+Problem 2 选用的 \texttt{PCA128\_L2} 在全量训练下比 \texttt{L0\_raw} 高 +0.0076。只保留 15\% 的展示，用主种子抽得的同一批训练记录作比较，增益为 +0.0096（CI $[+0.0060,+0.0133]$）。该次抽样中，谱对角模型在 \texttt{dev\_late} 的得分为 0.3953，居表中该列首位。
+
+对不同种子取平均，\texttt{PCA128\_L2}（0.4138）和 \texttt{PCA128\_L1}（0.4139）比各自全量得分低 0.0038 至 0.0040，仍高于同档未中心化基线的均值 0.4054，也高于用 100\% 训练记录拟合的 \texttt{L0\_raw}（0.4103）。在 15\% 这一档，14 参的 \texttt{PCA\_128} 已有 0.4133（相对全量变化 $-0.0030$，训练与验证相差 +0.0161），接近 270 参的 \texttt{PCA128\_L2}。前者的跨种子标准差为 0.0008，后者为 0.0012。
 
 \subsection{小样本自适应调整与调整前后对比}
-针对小样本引发的参数估计方差膨胀与热新闻曝光稀疏，本文从三方面实施自适应调整：一是在结构层面对高秩 \texttt{L3\_r64} 降秩至 $r=4$，或将 \texttt{PCA128\_L2} 进一步退阶至 14 参的 \texttt{PCA\_128}；二是在优化层面增强正则与早停，15\% 样本下将正则系数放大 5 倍并将 Dropout 提至 0.35（35\% 下放大 2.5 倍、Dropout 0.25），同时收紧早停耐心；三是在特征层面重校准贝叶斯热度平滑伪计数 $m$，将其由全量时的 20 上调至 15\% 下的 60 与 35\% 下的 40，以抑制低曝光新闻的点击率估计噪声。调整前后的完整对照见表~\ref{tab:p3_adj} 与图~\ref{fig:p3_2}。
+为控制小样本下的估计方差，对高秩 \texttt{L3\_r64} 降秩至 $r=4$，或将 \texttt{PCA128\_L2} 进一步退阶至 14 参的 \texttt{PCA\_128}。在加强正则的方案中，只放大内容先验和交互项的惩罚系数，底座的惩罚系数不变。15\% 样本下将这两项系数放大 5 倍并将 Dropout 提至 0.35（35\% 下放大 2.5 倍、Dropout 0.25），同时减少触发早停所需的连续无改善轮数。为减小低曝光新闻点击率估计的波动，平滑方案在每档样本内对所有新闻采用相同的贝叶斯热度平滑伪计数 $m$，将其由全量时的 20 上调至 15\% 下的 60 与 35\% 下的 40。主要调整对照见表~\ref{tab:p3_adj}。
+表中联合调整同时增强正则、提高 Dropout、加强平滑，将早停等待轮数从 4 减至 3，学习率从 0.008 降至 0.006。高秩对照降至秩 4 时也加强正则、Dropout 和平滑，早停同样改为 3 轮，学习率从 0.004 降至 0.003。单独平滑只改变伪计数。退阶加平滑还去掉先验与交互项，提高学习率，并缩短早停等待时间。
+
+35\% 档的谱对角基准在规模实验中每批使用一百二十八次展示，调整实验中为六十四次。两次的验证均值分别为 0.4151 和 0.4149。各表采用本次运行的对照，调整前后只在同表内比较，验证得分和训验差距均按三个种子平均，较晚日和配对区间只用主种子。
 
 \begin{tbl}{15\% 与 35\% 样本下小样本自适应调整前后对比（3 种子均值 $\pm$ SD 与主种子配对 CI）}{tab:p3_adj}
 \resizebox{\linewidth}{!}{%
@@ -358,79 +433,103 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 比例 & 调整前后方案 & 参数 & \texttt{val} AUC & \texttt{val} nDCG@10 & 泛化 gap & \texttt{late} & 主种子较调整前（95\% CI） \\
 \midrule
 15\% & 调整前：\texttt{L3\_res(r=64)} & 49\,554 & $0.6584\pm 0.0043$ & $0.3985\pm 0.0015$ & +0.0882 & 0.3838 & 基准（高秩对照） \\
-15\% & 调整 1：\texttt{L3\_r4}+5$\times$正则+平滑 & 3\,474 & $0.6639\pm 0.0052$ & $0.4033\pm 0.0014$ & +0.0515 & 0.3869 & $\mathbf{+0.0050\ [+0.0005,\,+0.0090]}$ \\
+15\% & \texttt{L3\_r4}+5$\times$正则+平滑 & 3\,474 & $0.6639\pm 0.0052$ & $0.4033\pm 0.0014$ & +0.0515 & 0.3869 & $\mathbf{+0.0050\ [+0.0005,\,+0.0090]}$ \\
 15\% & 调整前：\texttt{PCA128\_L2}（P2 原参） & 270 & $0.6767\pm 0.0035$ & $\mathbf{0.4138\pm 0.0012}$ & +0.0274 & \textbf{0.3953} & 基准（较 \texttt{L3} +0.0158） \\
-15\% & 调整 2：\texttt{PCA128\_L2} 联合调整 & 270 & $0.6759\pm 0.0021$ & $0.4133\pm 0.0008$ & +0.0207 & 0.3951 & $-0.0012\ [-0.0030,\,+0.0005]$ \\
-15\% & 调整 3：退阶 \texttt{PCA\_128}+平滑($m=60$) & \textbf{14} & $0.6750\pm 0.0030$ & $0.4134\pm \mathbf{0.0005}$ & \textbf{+0.0169} & 0.3943 & $-0.0013\ [-0.0034,\,+0.0008]$ \\
+15\% & \texttt{PCA128\_L2} 联合调整 & 270 & $0.6759\pm 0.0021$ & $0.4133\pm 0.0008$ & +0.0207 & 0.3951 & $-0.0012\ [-0.0030,\,+0.0005]$ \\
+15\% & 退阶 \texttt{PCA\_128}+平滑($m=60$) & \textbf{14} & $0.6750\pm 0.0030$ & $0.4134\pm \mathbf{0.0005}$ & \textbf{+0.0169} & 0.3943 & $-0.0013\ [-0.0034,\,+0.0008]$ \\
 \midrule
 35\% & 调整前：\texttt{PCA128\_L2}（P2 原参） & 270 & $\mathbf{0.6784\pm 0.0020}$ & $\mathbf{0.4149\pm 0.0012}$ & +0.0301 & 0.3951 & 基准（较 \texttt{L3} +0.0054） \\
-35\% & 调整 2：\texttt{PCA128\_L2}+平滑($m=40$) & 270 & $0.6781\pm 0.0011$ & $\mathbf{0.4149\pm 0.0014}$ & +0.0309 & \textbf{0.3963} & $+0.0001\ [-0.0021,\,+0.0021]$ \\
-35\% & 调整 3：\texttt{PCA128\_L2} 联合调整 & 270 & $0.6764\pm 0.0019$ & $0.4149\pm 0.0015$ & \textbf{+0.0243} & 0.3958 & $+0.0001\ [-0.0023,\,+0.0025]$ \\
+35\% & \texttt{PCA128\_L2}+平滑($m=40$) & 270 & $0.6781\pm 0.0011$ & $\mathbf{0.4149\pm 0.0014}$ & +0.0309 & \textbf{0.3963} & $+0.0001\ [-0.0021,\,+0.0021]$ \\
+35\% & \texttt{PCA128\_L2} 联合调整 & 270 & $0.6764\pm 0.0019$ & $0.4149\pm 0.0015$ & \textbf{+0.0243} & 0.3958 & $+0.0001\ [-0.0023,\,+0.0025]$ \\
 \bottomrule
 \end{tabular}}
+\tblnote{注\quad 粗体提示所比较的方案或指标，不表示未加粗的同值项较差。末列为主种子下相对同档调整前模型的验证主指标差及区间。高秩基准指秩为六十四的残差模型。}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig2_p3_adjustments_before_after.pdf}
 \caption{15\% 与 35\% 训练样本下各类小样本自适应调整的前后对比}\label{fig:p3_2}
 \end{figure}
 
-对比调整前后的结果可以看到两种截然不同的效应。对于原本过拟合的高秩模型，降秩与强正则能够立即带来显著改善：15\% 样本下将 \texttt{L3\_r64} 降秩至 $r=4$ 并配合 5 倍正则与平滑后，验证 $\mathrm{nDCG}@10$ 显著回升 +0.0050（CI $[+0.0005,+0.0090]$），泛化差距由 +0.0882 降至 +0.0515；但即便如此，它仍明显落后于几何校准后的 \texttt{PCA128} 家族（切换结构可进一步提升 +0.0158），说明在参数规模与数据规模严重失配时，仅靠调参不足以替代正确的结构选择。相比之下，对于原本已充分约束的 \texttt{PCA128\_L2}，小样本调整的作用主要体现在稳定均值与压缩方差：15\% 样本下采用联合调整或退阶至 14 参 \texttt{PCA\_128}+平滑，在保持均值无统计损失（CI 含零）的同时，将泛化差距由 +0.0274 降至 +0.0169，跨种子标准差缩减逾半（$\pm 0.0012\to \pm 0.0005$）；在 35\% 样本下将平滑伪计数调升至 $m=40$，则使 \texttt{dev\_late} 达到全场最高的 0.3963。
+15\% 样本下将 \texttt{L3\_r64} 降秩至 $r=4$、将先验和交互项的惩罚系数增至 5 倍并加强平滑后，主种子下的验证 $\mathrm{nDCG}@10$ 显著回升 +0.0050（CI $[+0.0005,+0.0090]$）。三个种子的平均泛化差距由 +0.0882 降至 +0.0515。
+
+仅保留百分之十五训练展示时，调整前谱对角模型比高秩模型高 0.0158（主种子）。图~\ref{fig:p3_2} 显示，残差模型降秩并联合调整后，三个种子的平均验证得分在百分之十五档上升，在百分之三十五档下降。
+
+对于 \texttt{PCA128\_L2}，两档样本中调整前后的得分波动有所不同。15\% 样本下采用联合调整或退阶至 14 参 \texttt{PCA\_128}+平滑，主种子得分变化的区间均含零，其中退阶加平滑将跨种子平均泛化差距由 +0.0274 降至 +0.0169。验证主指标的跨种子标准差缩小了一半以上（表中均值后的加减项为 $\pm 0.0012\to \pm 0.0005$）。在 35\% 样本下，表中单独平滑与联合调整的主指标跨种子标准差均略高于调整前。仅将平滑伪计数调升至 $m=40$，该模型在 \texttt{dev\_late} 上取得表中该档最高分 0.3963。
 
 \section{Problem 4：LSTUR 神经新闻推荐复现、适用性评估与残差改造}
 
 \subsection{原文、代码来源、实验差异与复现步骤}
-在外部公开研究复现部分，本文选取微软亚洲研究院发表于 ACL 2019 的经典神经新闻推荐模型 \btxt{LSTUR}\textsuperscript{[8]}（An et al., ACL 2019, pp. 336--345），其官方参考实现与配套资源取自微软开源仓库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[9]}（包括 \texttt{lstur.py}、\texttt{lstur\_MIND.ipynb} 以及官方 300 维 GloVe\textsuperscript{[10]} 词向量资源包 \texttt{MINDsmall\_utils.zip}）。LSTUR 的新闻编码器由 CNN 卷积、词级注意力与主/子类别嵌入拼接构成；用户编码器由基于 GRU 的短期表征（STUR）与零初始化的 User ID 长期表征（LTUR）共同构成，提供初始化（\texttt{LSTUR-ini}）与拼接（\texttt{LSTUR-con}）两种融合方式。训练时，模型对长期表征施加伯努利随机掩码 $\mathbf{u}_l=M\cdot\mathbf{W}_u[u]$（$M\sim\operatorname{Bernoulli}(1-p)$）以缓解对用户 ID 的过度依赖，并以 $K=4$ 负采样 Softmax 作为损失函数。
+复现对象是微软亚洲研究院的长短期用户表征模型 \btxt{LSTUR}\textsuperscript{[9]}（An et al., ACL 2019, pp. 336--345）。我们从微软仓库 \texttt{recommenders-team/\allowbreak recommenders}\textsuperscript{[2]} 取得 \texttt{lstur.py} 和 \texttt{lstur\_MIND.ipynb}，并使用配套的 \texttt{MINDsmall\_utils.zip} 中的 300 维 GloVe\textsuperscript{[10]} 词向量。
 
-由于原文使用的 4 周私有 MSN 日志（21 天训练、7 天测试，共 39.3 万次展示，未见读者约 8.2\%，负正比 18.74）并未公开，本文在本项目同源的 MIND-small 开发集（\texttt{dev\_train} 4 天 1.93 万展示训练、\texttt{dev\_val} 1 天 6\,327 展示验证，不触碰 \texttt{dev\_late}/\texttt{E1}/\texttt{E2}）上开展复现，两套实验设置的系统差异汇总于表~\ref{tab:p4_diff}。复现基于 PyTorch 与单张 RTX 4060 GPU，严格还原原文完整架构（300 核 CNN 拼接 50 维主类与 50 维子类嵌入，共 400 维，可训练参数 1\,483 万），同时保留去类别版本以对照官方源码 \texttt{lstur.py}。全部实验固定随机种子 \texttt{20261226}，依次执行主架构消融、$p\in\{0.0,0.1,\dots,0.9\}$ 步长 0.1 的 20 组随机掩码扫描、MiniLM 替换与 15\% 小样本压测，最后完成残差低秩改造。
+为与 ACL 2019 原文对照，保留两种融合长短期兴趣的方式。
 
-\begin{tbl}{ACL 2019 原文实验设置与本项目 MIND-small 开发集复现设置的系统差异}{tab:p4_diff}
+LSTUR 用卷积神经网络（CNN）和词级注意力编码标题，再拼接主、子类别嵌入。门控循环单元（GRU）按顺序读取最近至多五十条历史新闻，给出短期表征（STUR）。长期表征（LTUR）来自按 User ID 查找的向量，初值为零。\texttt{LSTUR-ini} 用长期向量初始化循环状态，\texttt{LSTUR-con} 则将长期向量与短期向量拼接，二者各占新闻向量维度的一半。为限制模型对读者身份的依赖，训练时以概率 $p$ 屏蔽长期向量，即 $\mathbf{u}_l=M\cdot\mathbf{W}_u[u]$，$M\sim\operatorname{Bernoulli}(1-p)$。用户向量与候选新闻向量的内积为排序得分。每个正例搭配 $K=4$ 个抽样负例，用 Softmax 损失训练。
+
+原文使用的 4 周私有 MSN 日志（21 天训练、7 天测试，共 39.3 万次展示，按人数计未见读者约 8.2\%，负正比 18.74）未公开。我们在本项目的 MIND-small 开发集（\texttt{dev\_train} 4 天 1.93 万展示训练、\texttt{dev\_val} 1 天 6\,327 展示验证，训练和选模均未使用 \texttt{dev\_late}/\texttt{E1}/\texttt{E2}）上复现。
+
+原文按人数统计未见读者比例，本项目按展示次数统计。两套实验设置的差异汇总于表~\ref{tab:p4_diff}。
+
+复现基于 PyTorch 与单张 RTX 4060 GPU，采用原文完整架构（300 核 CNN 拼接 50 维主类与 50 维子类嵌入，共 400 维，初始化变体的可训练参数为 1\,483 万），同时保留去类别版本以对照官方源码 \texttt{lstur.py}。
+
+本节 15\% 子集独立抽样（种子 20261541），与第三问的抽样不同。主架构复现的训练种子为 \texttt{20261226}。初始化和拼接两种变体分别取 $p\in\{0.0,0.1,\dots,0.9\}$，步长为 0.1，共做 20 组随机掩码实验。另在 15\% 训练样本下比较不同架构。
+
+\begin{tbl}{ACL 2019 原实验与 MIND-small 开发集复现的设置对照}{tab:p4_diff}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llll}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule
 对比维度 & 原文设置（An et al., 2019） & 本项目复现设置（\texttt{development}） & 对复现结果的预期影响 \\
 \midrule
-时间跨度与规模 & 4 周私有日志（21 天训/7 天测，39.3 万展示） & 1 周公开日志（4 天训/1 天验，1.93 万/0.63 万展示） & 样本量为原文 1/20，LTUR 难充分估计 \\
-未见读者占比 & 约 8.2\%（2\,062/25\,000） & \texttt{dev\_val} 达 24.2\%（15\% 子样本升至 70.1\%） & 纯 LTUR 退化更剧，掩码 $p$ 保护更关键 \\
+时间跨度与规模 & 4 周私有日志（21 天训/7 天测，39.3 万展示） & 1 周公开日志（4 天训/1 天验，1.93 万/0.63 万展示） & 训练展示约为原文总量的 1/20 \\
+未见读者 & 人数占比约 8.2\%（2\,062/25\,000） & \texttt{dev\_val} 展示占比 24.2\%（15\% 子样本升至 70.1\%） & 分母不同，不能直接比较 \\
 候选负正比 & 18.74 & 23.57（均 37.26 候选、1.52 点击） & 同屏负例更密，顶部排序难度略高 \\
-词向量与评测 & 200 维 GloVe + 300 核 CNN + 类别；10 次重复 & 官方 300 维 GloVe（100\% 覆盖）+ 400 维；精确破并列 + 聚类 CI & 与官方 \texttt{lstur.yaml} 对齐，全模型 1\,483 万参 \\
+词向量与评测 & 200 维 GloVe + 300 核 CNN + 类别；10 次重复 & 官方 300 维 GloVe（100\% 覆盖）+ 400 维；并列取期望 + 聚类 CI & 与官方 \texttt{lstur.yaml} 对齐，全模型 1\,483 万参 \\
 \bottomrule
 \end{tabular}}
+\tblnote{注\quad 复现实验列的候选负正比、每屏平均候选数与点击数按六日开发集统计。训练包中每篇新闻的标题最多取前三十个词元，覆盖率为其中被词表收录的词元占比。末行的四百维指复现模型输出的新闻表示，参数量按全量训练的初始化变体统计。}
 \end{tbl}
 
 \subsection{核心结果复现、原文差异与 10 档掩码扫描}
-表~\ref{tab:p4_all} 上半部与图~\ref{fig:p4_main}—\ref{fig:p4_mask} 展示了核心复现结果。在主架构排序方面，验证集 $\mathrm{nDCG}@10$ 严格保持 \texttt{LSTUR-ini}（0.3902）$>$ \texttt{LSTUR-con}（0.3896）$>$ \texttt{STUR}（0.3879）$\gg$ \texttt{LTUR}（0.3314，\texttt{LSTUR-ini} 净高 +0.0588，CI $[+0.0512,+0.0661]$）；加入主/子类别嵌入后较官方去类别简化版（0.3862）提升 +0.0040。这些相对排序与组件方向均与原文 Table 2、Fig. 4 和 Fig. 7 一致。
+复现实验的结果见表~\ref{tab:p4_all} 上半部与图~\ref{fig:p4_main}—\ref{fig:p4_mask}。按验证集 $\mathrm{nDCG}@10$ 的点估计排序， \texttt{LSTUR-ini}（0.3902）$>$ \texttt{LSTUR-con}（0.3896）$>$ \texttt{STUR}（0.3879）$\gg$ \texttt{LTUR}（0.3314，\texttt{LSTUR-ini} 净高 +0.0588，CI $[+0.0512,+0.0661]$）；初始化变体比参照官方代码复现的去类别版（0.3862）高 +0.0040，配对差区间含零。去类别版还将卷积核数增至四百。两种配置的得分次序和各主架构的相对次序与原文 Table 2、Fig. 4 和 Fig. 7 一致。
 
-在随机掩码敏感性实验上（图~\ref{fig:p4_mask}），按步长 0.1 扫描 10 档 $p$ 后，\texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 的全部四项指标均在 $p=0.5$ 同步达峰，精确重现了原文 Fig. 8 的倒 U 形规律。相对无掩码（$p=0.0$），$p=0.5$ 使 \texttt{LSTUR-ini} 的 $\mathrm{nDCG}@10$ 由 0.3854 显著升至 0.3952（+0.0098，CI $[+0.0053,+0.0141]$），使 \texttt{LSTUR-con} 由 0.3847 升至 0.3905（+0.0058，CI $[+0.0009,+0.0108]$），而掩码过强（$p=0.9$）后两者均明显回落。按读者可见性拆分发现，$p=0.5$ 不仅保护了未见读者（+0.0086），对已见读者的提升甚至更大（+0.0101），说明无掩码时 323 万参数的 User ID 查找表会在 4 天短窗口内过度记忆偶然点击。
+在单独的掩码实验中（图~\ref{fig:p4_mask}），按步长 0.1 扫描 10 档 $p$ 后，\texttt{LSTUR-ini} 与 \texttt{LSTUR-con} 在 $p=0.5$ 附近表现较好，只有后者的四项指标均在该档达到最大值，整体趋势与原文 Fig. 8 的倒 U 形相符。
 
-受数据规模与时间窗口缩减的影响，复现结果也在三处细节上与原文存在差异。其一，4 天短窗口与 24.2\% 未见读者大幅收窄了长期表征的边际贡献，\texttt{LSTUR-ini} 相对纯短期 \texttt{STUR} 的增量由原文的 +0.0082 缩至 +0.0023（CI 含零）。其二，在 1.93 万展示的小样本下，省去 96 万 GRU 参数的简单历史平均模型 \texttt{Avg}（0.3924）在顶部排序 $\mathrm{nDCG}@10$ 上略高于 \texttt{LSTUR-ini}（不过其全局 $\mathrm{AUC}$ 仍低于 GRU）。其三，训练量缩减至原文约 1/20 且候选负正比更高，使复现的绝对 $\mathrm{nDCG}@10$ 接近微软官方 MINDdemo Notebook 报告的 0.3983，而低于原文 4 周大日志上的 0.4137。
+主架构复现的批量大小为 128，学习率为 0.0008。独立扫描改用批量 256 和学习率 0.001，本段差值均在扫描内部计算。相对无掩码（$p=0.0$），$p=0.5$ 使 \texttt{LSTUR-ini} 的 $\mathrm{nDCG}@10$ 由 0.3854 显著升至 0.3952（+0.0098，CI $[+0.0053,+0.0141]$），使 \texttt{LSTUR-con} 由 0.3847 升至 0.3905（+0.0058，CI $[+0.0009,+0.0108]$），而掩码过强（$p=0.9$）后两者的主指标点估计均回落。对初始化变体按读者可见性拆分发现，$p=0.5$ 在未见读者中也有增益（+0.0086），已见读者的增益点估计略大（+0.0101），一种可能是无掩码时 323 万参数的 User ID 查找表容易在 4 天短窗口内过度记忆偶然点击。
 
-\begin{figure}[htbp]
+长期表征的优势在本样本中较小。训练期只有 4 天，验证展示中有 24.2\% 来自未见读者。\texttt{LSTUR-ini} 相对纯短期 \texttt{STUR} 的增量由原文的 +0.0082 缩至 +0.0023（CI 含零）。在 1.93 万展示的小样本下，省去 96 万 GRU 参数的简单历史平均模型 \texttt{Avg}（0.3924）在顶部排序 $\mathrm{nDCG}@10$ 上略高于 \texttt{LSTUR-ini}，按展示平均的 $\mathrm{AUC}$ 则低于 LSTUR-ini。本实验的训练展示数约为原文训练与测试总展示数的 1/20，候选负正比也更高。在这一设置下，初始化变体的复现得分 $\mathrm{nDCG}@10=0.3902$ 接近微软官方 Notebook 在 MIND 演示集上报告的 0.3983，而低于原文 4 周日志上的 0.4137。
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/fig2_p4_main_reproduction.pdf}
-\caption{LSTUR 核心架构复现对照（Table 2）及读者/冷热启动子群表现}\label{fig:p4_main}
+\caption{LSTUR 核心架构复现对照（An 等原文表 2）及分组得分。图中“官方码”指本项目参照官方代码复现的去类别变体}\label{fig:p4_main}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig3_p4_masking_ablation.pdf}
-\caption{长期用户表征随机掩码概率 $p$ 完整 10 档扫描（仿 ACL 2019 原文 Fig. 8 样式）}\label{fig:p4_mask}
+\caption{长期用户表征随机掩码概率 $p$ 完整 10 档扫描（误差棒为按读者聚类估计的均值上下各一个标准误）}\label{fig:p4_mask}
 \end{figure}
 
 \subsection{适用性诊断与残差低秩改造（\texttt{ResSTUR}）}
-将原版 LSTUR 置于本项目场景中评估，可以观察到明显的两阶段瓶颈（表~\ref{tab:p4_all} 下半部与图~\ref{fig:p4_app}）。首先，即便用冻结的 384 维 MiniLM 向量替换原版 GloVe+CNN，\texttt{STUR-MiniLM} 参数减至 109 万、$\mathrm{nDCG}@10$ 升至 0.3973（叠加 User ID 反降至 0.3938），简单拼接 9 项前向行为特征后也仅达 0.3984，仍落后 14 参的 Problem 1 基线 \texttt{M3b}（0.4097）超过 1.1 个百分点；原因在于单 400 维用户向量会压平读者的多兴趣峰值，且 $K=4$ 负采样引入了额外优化方差。其次，参照 Problem 3 将训练展示缩减至 15\%（2\,898 条，未见读者达 70.1\%）后，千万级原版 \texttt{LSTUR-GloVe} 跌至 0.3498（$-0.0404$），百万级 \texttt{STUR-MiniLM} 亦跌至 0.3538（$-0.0435$），暴露出端到端神经架构在短窗口小样本下的严重方差问题。
+更换 LSTUR 的新闻编码器时（表~\ref{tab:p4_all} 与图~\ref{fig:p4_app}），学习率和训练轮数也有变化。我们将冻结的 384 维 MiniLM 向量线性映射为与原 CNN 输出等长的向量，经 ReLU 激活后拼接主类和子类嵌入。在复现的纯短期模型中替换 GloVe+CNN 后，\texttt{STUR-MiniLM} 参数减至 109 万、$\mathrm{nDCG}@10$ 升至 0.3973。将 User ID 表征用作循环网络的初始隐状态时，得分为 0.3938。不加用户 ID，在内积上叠加 9 项前向行为特征的线性得分后，验证得分为 0.3984，比 14 参的 Problem 1 基线 \texttt{M3b}（0.4097）低约 1.1 个百分点。单个 400 维用户向量可能难以同时表征多种兴趣，每个正例抽取 $K=4$ 个负例也可能增大优化方差。两种解释尚待检验。
+
+将训练展示缩减至 15\%（2\,898 条，未见读者贡献的验证展示占 70.1\%）后，复现的 LSTUR-ini（图中标为 \texttt{LSTUR-GloVe}）降至 0.3498（$-0.0404$），\texttt{STUR-MiniLM} 降至 0.3538（$-0.0435$）。批量和部分模型的训练轮数也有调整，降幅可能受这些设置影响。
 
 \begin{tbl}{LSTUR 复现、简单适配与零初始化残差改造 \texttt{ResSTUR} 及 P1 \texttt{M3b} 对比（\texttt{dev\_val}）}{tab:p4_all}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
-模型方案 & 可训练参数 & 100\% AUC & 100\% MRR & 100\% nDCG@10 & 15\% AUC & 15\% nDCG@10 \\
+模型方案 & 全量训练参数 & 100\% AUC & 100\% MRR & 100\% nDCG@10 & 15\% AUC & 15\% nDCG@10 \\
 \midrule
 \textit{原文 Table 2：\texttt{LSTUR-ini}（4 周 MSN）} & — & \textit{0.6356} & \textit{0.3098} & \textit{0.4137} & — & — \\
-复现 \texttt{LTUR} / \texttt{Avg} / \texttt{STUR}（GloVe） & 13.87M / 10.64M / 11.60M & 0.5746 / 0.6525 / 0.6614 & 0.2974 / 0.3557 / 0.3483 & 0.3314 / 0.3924 / 0.3879 & — / — / 0.6179 & — / — / 0.3549 \\
-复现 \texttt{LSTUR-con} / \texttt{LSTUR-ini}（$p=0.5$） & 12.61M / 14.83M & 0.6612 / 0.6583 & 0.3512 / 0.3491 & 0.3896 / 0.3902 & — / 0.6105 & — / 0.3498 \\
-简单换：\texttt{STUR-MiniLM} / \texttt{+行为9} & 1.09M / 1.09M & 0.6660 / 0.6690 & 0.3609 / 0.3629 & 0.3973 / 0.3984 & 0.6196 / — & 0.3538 / — \\
+复现 LTUR & 13.87M & 0.5746 & 0.2974 & 0.3314 & — & — \\
+复现 Avg & 10.64M & 0.6525 & 0.3557 & 0.3924 & — & — \\
+复现 STUR & 11.60M & 0.6614 & 0.3483 & 0.3879 & 0.6179 & 0.3549 \\
+复现 LSTUR-con（$p=0.5$） & 12.61M & 0.6612 & 0.3512 & 0.3896 & — & — \\
+复现 LSTUR-ini（$p=0.5$） & 14.83M & 0.6583 & 0.3491 & 0.3902 & 0.6105 & 0.3498 \\
+替换编码器 STUR-MiniLM & 1.09M & 0.6660 & 0.3609 & 0.3973 & 0.6196 & 0.3538 \\
+STUR-MiniLM+行为9 & 1.09M & 0.6690 & 0.3629 & 0.3984 & — & — \\
 \midrule
 \texttt{P1 主基线 M3b}（行为9+语义5） & \textbf{14} & 0.6677 & 0.3727 & 0.4097 & 0.6645 & \textbf{0.4062} \\
 \texttt{ResSTUR}（纯内容，零行为，$r=16\to 8$） & 26\,599 & 0.6701 & 0.3694 & 0.4062 & 0.6583 & 0.3921 \\
@@ -440,29 +539,33 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 \end{tabular}}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig4_p4_applicability.pdf}
-\caption{LSTUR 的 15\% 小样本压力测试及由原版到 \texttt{ResSTUR} 残差改造的性能跃升}\label{fig:p4_app}
+\caption{LSTUR 的 15\% 小样本检验与 \texttt{ResSTUR} 残差改造的得分变化（初始化变体的参数量对应本次全量训练，Hybrid 指加入行为特征的 STUR-MiniLM）}\label{fig:p4_app}
 \end{figure}
 
-针对上述四项瓶颈，本文沿用与 Problem 2 一致的“预训练 + 零初始化低秩残差微调”思路，将原版模型改造为仅 26\,608 参（较原版压缩 557 倍）的 \texttt{ResSTUR}，具体包含四项改动：
+沿用 Problem 2 的低秩残差设计，加入行为特征后模型共 26\,608 参（约为复现的初始化变体的 1/557）。下文说明 \texttt{ResSTUR} 的结构和训练方式。
 
-\itemp{1、零初始化 384 维低秩残差新闻适配。}{直接在完整 384 维空间学习 $\mathbf{e}'_j=\operatorname{Norm}(\mathbf{e}_j+\mathbf{B}\mathbf{A}\mathbf{e}_j)$（$r=16$）并叠加全局内容先验，在保留有效秩达 123.3 的预训练几何的同时小幅适配点击任务。}
-\itemp{2、残差低秩时序 GRU 与候选感知多粒度注意力。}{沿读者历史叠加零初始化低秩残差 GRU，并联合全历史均值、指数近因衰减、候选感知 Softmax 注意力与显式最大值峰值聚合，避免单向量压平多兴趣。}
-\itemp{3、整屏全候选 Listwise 损失。}{利用单屏均值仅 37 篇候选的特点直接优化整屏多正例交叉熵，消除 $K=4$ 随机负采样引入的梯度噪声。}
-\itemp{4、移除 User ID 并融合 9 项前向行为特征。}{放弃短窗口高方差的 User ID 查找表，同时保留叠入 16 维低秩 User ID 的 \texttt{ResLSTUR} 作为严格消融对照。}
+\itemp{1、在原有 384 维新闻向量上学习残差。}{残差分支先降维，再映回 384 维。将残差加回原向量并单位化，得到 $\mathbf{e}'_j=\operatorname{Norm}(\mathbf{e}_j+\mathbf{B}\mathbf{A}\mathbf{e}_j)$（$r=16$）。从零均值正态分布抽取 $\mathbf{A}$ 的初值，令 $\mathbf{B}$ 初值为零。这样训练从有效秩为 123.3 的原表示开始，首次前向计算时残差为零。另估计全局内容先验。}
+\itemp{2、按候选汇总历史。}{低秩残差 GRU 按时间顺序处理最近至多八十条历史记录。将各步输出映射回新闻向量所在空间，加到对应历史向量上，逐条单位化后再与候选计算余弦。残差映射的输出初始为零。候选与这段历史的余弦相似度取均值、最大值和近因衰减加权均值，另算末五条均值，以及按候选与历史的匹配程度做 Softmax 注意力加权的均值。模型学习这五项的权重，把加权和与内容先验、行为特征的线性得分相加。}
+\itemp{3、按整屏计算 Listwise 损失。}{开发集平均每屏约有 37 篇候选，计算多正例交叉熵时可以保留全部候选。不必再为每个正例随机抽取 $K=4$ 个负例，从而避免这一步抽样带来的梯度噪声。}
+\itemp{4、用 9 项前向行为特征补充语义得分。}{主模型省去 User ID 查找表。为检验读者身份能否改善排序，在消融对照 \texttt{ResLSTUR} 中加入 16 维低秩 User ID 表征。}
 
-改造效果在表~\ref{tab:p4_all} 中非常直观。\texttt{ResSTUR+行为9} 在验证集四项指标上全部超过 P1 主基线 \texttt{M3b}，$\mathrm{AUC}$ 达到 0.6804（净增 +0.0127，CI $[+0.0066,+0.0188]$），$\mathrm{nDCG}@10$ 达到 0.4139（较原版高 +0.0237）；即便叠入 16 维轻量 User ID（\texttt{ResLSTUR}），表现反而回落至 0.4118，再次说明短窗口下显式用户 ID 表缺乏正收益。在 15\% 小样本下将残差秩降至 $r=8$（13\,120 参）后，模型稳守 $\mathrm{AUC}=0.6656$（略超 \texttt{M3b}）与 $\mathrm{nDCG}@10=0.4018$（较原版提升 +0.0520），有效缓解了深度模型在小样本下的性能坍塌。
+表~\ref{tab:p4_all} 列出全量训练的参数量。此时，\texttt{ResSTUR+行为9} 的三项验证指标点估计均高于 P1 的 \texttt{M3b}。其中 $\mathrm{AUC}$ 为 0.6804，增量为 +0.0127（CI $[+0.0066,+0.0188]$）。按 $\mathrm{nDCG}@10$，改造后得分为 0.4139，较复现的初始化变体高 +0.0237，与 M3b 的差值为 +0.0042（95\% CI $[-0.0017,+0.0099]$），未达显著水平。加回 16 维读者表征后，\texttt{ResLSTUR} 得分为 0.4118。
+
+训练展示减至 15\% 时，不含用户标识的主模型降秩至 $r=8$，共 13\,120 个参数。批量和适配层学习率也调低，Dropout 与权重衰减增大。其 $\mathrm{AUC}=0.6656$，略高于 \texttt{M3b}。降秩后的 $\mathrm{nDCG}@10=0.4018$，较复现的初始化变体高 +0.0520，低于同档的 M3b（0.4062）。
 
 \section{封存评估集 \texttt{E1} 与 \texttt{E2} 的最终一次性盲测与结论}
 
 \subsection{\texttt{E1} 与 \texttt{E2} 结构特征与严格一次性盲测结果}
-在 Problem 1—4 的全部模型架构、正则超参数与训练轮次完全锁定之后，本文一次性解封 2019 年 11 月 15 日的两个评估集：\texttt{E1}（14\,749 次展示，10\,059 名读者，点击率 4.08\%）与 \texttt{E2}（14\,528 次展示，9\,902 名读者，点击率 4.04\%），全过程不依据测试标签做任何调参或早停。先看两套评估集的结构构成：\texttt{E1} 与 \texttt{E2} 在平均候选数（37.37 vs 37.38）、冷启动新闻曝光占比（51.0\% vs 51.2\%）、冷启动点击占比（49.7\% vs 49.6\%）以及长历史占比（$L>20$：47.5\% vs 47.6\%）上几乎完全一致；两者唯一实质性差异在于读者重叠度——\texttt{E1} 包含 12.5\% 相对 6 日开发集的已见读者，而 \texttt{E2} 为 0.0\% 完全未见读者，构成了检验读者泛化能力的自然控制对照。
+Problem 1—4 的模型、正则系数和训练轮次均在解封前确定。2019 年 11 月 15 日的两个评估集一次解封，标签只用于评估。\texttt{E1} 有 10\,059 名读者、14\,749 次展示，点击率为 4.08\%。\texttt{E2} 有 9\,902 名读者、14\,528 次展示，点击率为 4.04\%。
 
-表~\ref{tab:final_e1e2} 与图~\ref{fig:final_e1e2} 报告了 8 个锁定方案在主口径（基于全 6 日开发集 11/09—11/14 按锁定轮次重训，预测 11/15）与敏感性口径（仅用 4 日 \texttt{dev\_train} 做 3 日前向预测）上的盲测表现。
+两个集合最明显的差别在读者构成。\texttt{E1} 中，12.5\% 的展示来自前 6 日开发集已见的读者，\texttt{E2} 中这一比例为 0.0\%。按 \texttt{E1}、\texttt{E2} 的顺序看，每屏平均有 37.37 和 37.38 篇候选，以整个开发集的候选曝光为准，冷启动新闻占盲测曝光的 51.0\% 和 51.2\%，占点击的 49.7\% 和 49.6\%。长历史（$L>20$）展示的比例也很接近，分别为 47.5\% 和 47.6\%。
 
-\begin{tbl}{封存评估集 \texttt{E1}（12.5\% 已见读者）与 \texttt{E2}（0.0\% 完全未见读者）一次性锁定盲测结果}{tab:final_e1e2}
+同样预测 11/15，表~\ref{tab:final_e1e2} 中的 8 个方案都用 11/09—11/14 共 6 日数据重训。成对模型固定正则化参数，其余模型按预定轮次训练。图~\ref{fig:final_e1e2}a 展示这一主口径的结果。对另有短窗口记录的方案，表中还列出只用 4 日 \texttt{dev\_train} 训练、预测训练结束后第 3 日的得分。
+
+\begin{tbl}{封存评估集 \texttt{E1}（已见读者展示占 12.5\%）与 \texttt{E2}（已见读者展示占 0.0\%）一次性锁定盲测结果}{tab:final_e1e2}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -474,66 +577,80 @@ s(i,j)=\underbrace{\mathbf{w}_{\text{beh}}^\top\tilde{\mathbf{x}}^{\text{beh}}_{
 \texttt{PCA\_128}（14 参） & 0.6646 & 0.3688 & 0.4136 & 0.6608 & 0.3758 & 0.4208 & 0.4009 & 0.4072 \\
 \texttt{PCA128\_L1}（142 参） & 0.6657 & 0.3699 & 0.4146 & 0.6623 & 0.3763 & 0.4217 & 0.4019 & 0.4083 \\
 \btxt{\texttt{PCA128\_L2}（P2 锁定，270 参）} & 0.6656 & 0.3697 & 0.4144 & 0.6624 & 0.3762 & 0.4216 & 0.4020 & 0.4083 \\
-\texttt{L3\_res\_r64}（P2 否决，4.96万） & 0.6651 & 0.3699 & 0.4153 & 0.6629 & 0.3793 & 0.4233 & 0.3971 & 0.4021 \\
+\texttt{L3\_res\_r64}（高秩对照，4.96万） & 0.6651 & 0.3699 & 0.4153 & 0.6629 & 0.3793 & 0.4233 & 0.3971 & 0.4021 \\
 \texttt{P4\_ResSTUR\_Beh9}（2.66万） & 0.6641 & 0.3693 & 0.4136 & 0.6633 & 0.3794 & 0.4234 & — & — \\
 \bottomrule
 \end{tabular}}
-\tblnote{注\quad 主口径（前 6 列）基于全 6 日开发集（31\,697 条）按锁定轮次重训；后 2 列为仅用 4 日 \texttt{dev\_train}（19\,321 条）3 日前向预测的 $\mathrm{nDCG}@10$。主口径下 \texttt{PCA128\_L2 $-$ L0\_raw}：\texttt{E1} $-0.0060$ $[-0.0084,-0.0036]$，\texttt{E2} $-0.0060$ $[-0.0082,-0.0037]$；3 日前向下 \texttt{PCA128\_L2 $-$ L3\_res\_r64}：\texttt{E1} \btxt{+0.0049} $[+0.0017,+0.0081]$，\texttt{E2} \btxt{+0.0062} $[+0.0030,+0.0093]$。}
+\tblnote{注\quad 方括号内为按读者聚类的配对差置信区间（百分之九十五）。主口径（前 6 个指标列）基于全 6 日开发集（31\,697 条）按解封前设定重训；后 2 个指标列为仅用 4 日 \texttt{dev\_train}（19\,321 条）3 日前向预测的 $\mathrm{nDCG}@10$。主口径下 \texttt{PCA128\_L2 $-$ L0\_raw}：\texttt{E1} $-0.0060$ $[-0.0084,-0.0036]$，\texttt{E2} $-0.0060$ $[-0.0082,-0.0037]$；3 日前向预测中 \texttt{PCA128\_L2 $-$ L3\_res\_r64}：\texttt{E1} \btxt{+0.0049} $[+0.0017,+0.0081]$，\texttt{E2} \btxt{+0.0062} $[+0.0030,+0.0093]$。}
 \end{tbl}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/fig_final_e1_e2.pdf}
-\caption{封存集 \texttt{E1}/\texttt{E2} 一次性盲测结果与 7 日跨日主流中心度突变机制诊断}\label{fig:final_e1e2}
+\caption{封存集 \texttt{E1}/\texttt{E2} 一次性盲测结果与 7 天内同屏主流中心度差的变化（P128 表示 PCA 投影至 128 维，Beh9 表示九项行为特征，模型依表中顺序排列。左图 Center 为去均值后拟合的排序模型，右图只比较零参数打分，主流中心度为新闻向量在语料均值单位方向上的投影）}\label{fig:final_e1e2}
 \end{figure}
 
-\subsection{事前预期对照与跨日主流中心度突变机制诊断}
-将盲测结果与解封前记录的事前预期逐项比对，首先有四项判断得到印证。其一，\texttt{PCA128\_L2} 的绝对表现（\texttt{E1} 为 0.4144，\texttt{E2} 为 0.4216）稳健落在并略高于事前预期的 0.395—0.415 区间。其二，全部 8 个锁定模型在 0.0\% 已见读者的 \texttt{E2} 上均高于 \texttt{E1} 约 +0.007 至 +0.008，直接说明无 User ID 的行为—语义架构不存在对训练期读者的过拟合。其三，重训时纳入 11 月 13—14 日热度统计使全部方案跃升 +0.011 至 +0.013，再次印证前向热度特征具有很强的时间衰减敏感性。其四，在 3 日前向敏感性口径下，\texttt{PCA128\_L2} 依然显著优于被 Problem 2 否决的高秩 \texttt{L3\_res\_r64}（\texttt{E1} 净增 +0.0049，$[+0.0017,+0.0081]$；\texttt{E2} 净增 +0.0062，$[+0.0030,+0.0093]$），且在中心化家族内部持续优于 \texttt{PCA\_128}（+0.0008 至 +0.0011）。
+\subsection{事前预期对照与主流中心度差的逐日变化}
+盲测只支持部分事前预期。\texttt{PCA128\_L2} 的得分在两组间有所不同（\texttt{E1} 为 0.4144，\texttt{E2} 为 0.4216）。前者落在事前预期的 0.395—0.415 区间，后者略高于上限。全部 8 个锁定模型在已见读者展示占比为 0.0\% 的 \texttt{E2} 上均高于 \texttt{E1}，多数差值约为 +0.007 至 +0.008。两组的展示构成不同，不能单独识别读者可见性的影响。重训时纳入 11 月 13—14 日的样本与热度统计后，多数可比方案提高约 +0.011 至 +0.013，无法单独识别热度更新的贡献。
 
-但盲测也出现了一项出乎事前预期的全口径反转：在前 6 日（含 \texttt{dev\_val} 与 \texttt{dev\_late}）持续领先 +0.006 至 +0.008 的中心化家族（\texttt{Center\_384}、\texttt{PCA\_128}、\texttt{PCA128\_L2}）以及高维监督模型（\texttt{L3\_res}、\texttt{ResSTUR}），在 11 月 15 日全口径上反而落后于最简洁的 14 参未中心化基线 \texttt{P1\_M3b}（0.4218 / 0.4297）与 \texttt{L0\_raw}（0.4203 / 0.4276）约 0.005 至 0.008。严格拆解未中心化余弦的代数恒等式，可以找到这一反转的精确数学根源：
+两种训练窗口下，谱对角与高秩残差模型的得分次序相反。全量重训后，前者在两组的点估计都略低，配对差区间均含零。只用较早的训练记录做 3 日前向预测时，\texttt{PCA128\_L2} 对 Problem 2 的 \texttt{L3\_res\_r64} 才有显著优势。\texttt{E1} 上的增量为 +0.0049（区间 $[+0.0017,+0.0081]$），\texttt{E2} 上为 +0.0062（区间 $[+0.0030,+0.0093]$）。若改与 \texttt{PCA\_128} 比较，两种训练窗口下的增量都很小（+0.0008 至 +0.0011），四个配对差区间均含零。
+
+在 \texttt{dev\_val} 与锁定热度的 \texttt{dev\_late} 上，谱对角模型相对 L0\_raw 分别高 0.0076 和 0.0058。中心化方案（\texttt{Center\_384}、\texttt{PCA\_128}、\texttt{PCA128\_L2}）以及高维监督模型（\texttt{L3\_res}、\texttt{ResSTUR+行为9}），用前六日数据重训后，在 11 月 15 日均落后于 14 参未中心化基线 \texttt{P1\_M3b}（0.4218 / 0.4297）与 \texttt{L0\_raw}（0.4203 / 0.4276），其中谱对角模型与两项基线的差距均超过 0.005，最大约为 0.008。为考察这一变化，先分解单位新闻向量与历史均值的内积。记语料均值为 $\boldsymbol{\mu}$，其单位方向为 $\mathbf{d}=\boldsymbol{\mu}/\|\boldsymbol{\mu}\|$（图中记为 $\hat{\boldsymbol{\mu}}$）。
 \begin{equation}
-\mathbf{e}_j^\top \bar{\mathbf{h}}_i = (\mathbf{e}_j-\boldsymbol{\mu})^\top(\bar{\mathbf{h}}_i-\boldsymbol{\mu})+\underbrace{\|\boldsymbol{\mu}\|\,(\mathbf{e}_j^\top\hat{\boldsymbol{\mu}})}_{\text{新闻主流中心度偏置}}+\mathrm{const}(i).
+\mathbf{e}_j^\top \bar{\mathbf{h}}_i = (\mathbf{e}_j-\boldsymbol{\mu})^\top(\bar{\mathbf{h}}_i-\boldsymbol{\mu})+\underbrace{\|\boldsymbol{\mu}\|\,(\mathbf{e}_j^\top\mathbf{d})}_{\text{新闻主流中心度偏置}}+\mathrm{const}(i).
 \label{eq:decomp}
 \end{equation}
-式~\eqref{eq:decomp} 表明，未中心化内积等于去均值个性化内积加上一项与候选新闻主流中心度 $\mathbf{e}_j^\top\hat{\boldsymbol{\mu}}$ 成正比的全局偏置（另加仅与展示 $i$ 有关的排序无关常数）。在全部 7 个自然日上逐日计算展示内点击与未点击候选的主流中心度差 $\Delta(\mathbf{e}^\top\hat{\boldsymbol{\mu}})$，并与零参数去均值的净增对照（图~\ref{fig:final_e1e2}b），二者的相关系数高达 $r=-0.989$。在前 6 个开发日（11/09—11/14）中，该中心度差均值仅为 +0.0020（11 月 10 日甚至为 $-0.0144$），意味着这 6 天里 $\mathbf{e}_j^\top\hat{\boldsymbol{\mu}}$ 主要表现为各向异性噪声，去除它在 6 天中全部带来正收益（+0.0066 至 +0.0333）。然而 11 月 15 日（周五）突发高集中度的主流热点，使 $\Delta(\mathbf{e}^\top\hat{\boldsymbol{\mu}})$ 骤增近 4 倍，达到 +0.0227（\texttt{E1}）与 +0.0236（\texttt{E2}）。
+式~\eqref{eq:decomp} 表明，未中心化内积等于去均值个性化内积加上一项与候选新闻主流中心度 $\mathbf{e}_j^\top\mathbf{d}$ 成正比的全局偏置（另加在展示 $i$ 内不随候选改变的常数）。在 7 个自然日内按日计算展示内点击与未点击候选的主流中心度差 $\Delta(\mathbf{e}^\top\mathbf{d})$，测试日两组分别计入，合计八个观测点。将其与零参数打分的得分差（中心化减原始，不含学习得到的行为权重）对照（图~\ref{fig:final_e1e2}b），二者的描述性相关系数为 $r=-0.989$。
 
-\begin{tbl}{封存评估集 \texttt{E1} 与 \texttt{E2} 上 \texttt{PCA128\_L2} 相对 \texttt{L0\_raw} 的子群机制拆解（6 日重训，$\mathrm{nDCG}@10$）}{tab:e1e2_sub}
+在前 6 个开发日（11/09—11/14）中，该中心度差均值仅为 +0.0020（11 月 10 日为 $-0.0144$）。这 6 天里， $\mathbf{e}_j^\top\mathbf{d}$ 的同屏均值差（已点击减未点击）有正有负，去均值在 6 天中均带来正收益（+0.0066 至 +0.0333）。11 月 15 日（周五）的 $\Delta(\mathbf{e}^\top\mathbf{d})$ 约为前一天的 4 倍，分别为 +0.0227（\texttt{E1}）与 +0.0236（\texttt{E2}）。
+
+逐日汇总未记录历史聚合方式、中心化后的归一化步骤及均值估计窗口，不能据此确定排名反转的原因。
+在 E1 和 E2 上，谱对角模型相对 L0\_raw 的平均得分差都约为 $-0.0060$。按点击对象分组（表~\ref{tab:e1e2_sub}、图~\ref{fig:final_e1e2}a 嵌图），得分差一正一负。
+
+\begin{tbl}{封存评估集 \texttt{E1} 与 \texttt{E2} 上 \texttt{PCA128\_L2} 相对 \texttt{L0\_raw} 的分组比较（6 日重训，$\mathrm{nDCG}@10$）}{tab:e1e2_sub}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
 子群分层 & \texttt{E1} 展示数 & \texttt{E1 L0\_raw} & \texttt{E1 PCA128\_L2} & \texttt{E1} 净差 $\Delta$ & \texttt{E2} 展示数 & \texttt{E2 L0\_raw} & \texttt{E2 PCA128\_L2} & \texttt{E2} 净差 $\Delta$ \\
 \midrule
-已见读者（\texttt{seen}） / 未见（\texttt{unseen}） & 1\,841 / 12\,908 & 0.4248 / 0.4197 & 0.4205 / 0.4135 & $-0.0042$ / $-0.0062$ & 0 / 14\,528 & — / 0.4276 & — / 0.4216 & — / $-0.0060$ \\
-\btxt{含冷启动点击（56.4\%）} & 8\,297 & 0.3896 & \textbf{0.3938} & \textbf{+0.0042} & 8\,198 & 0.3955 & \textbf{0.3996} & \textbf{+0.0041} \\
-仅热启动老新闻（43.6\%） & 6\,452 & 0.4599 & 0.4408 & $-0.0191$ & 6\,330 & 0.4691 & 0.4501 & $-0.0190$ \\
-短历史（$1\le L\le 5$） / 中历史（$6\text{--}20$） & 2\,179 / 5\,096 & 0.4298 / 0.4295 & 0.4181 / 0.4225 & $-0.0117$ / $-0.0070$ & 2\,170 / 5\,006 & 0.4219 / 0.4424 & 0.4115 / 0.4356 & $-0.0104$ / $-0.0068$ \\
-长历史（$L>20$，47.5\%） & 7\,009 & 0.4139 & 0.4110 & $-0.0029$ & 6\,918 & 0.4236 & 0.4193 & $-0.0043$ \\
+已见读者 & 1\,841 & 0.4248 & 0.4205 & $-0.0042$ & 0 & — & — & — \\
+未见读者 & 12\,908 & 0.4197 & 0.4135 & $-0.0062$ & 14\,528 & 0.4276 & 0.4216 & $-0.0060$ \\
+\btxt{含冷启动点击（56.3\%）} & 8\,297 & 0.3896 & \textbf{0.3938} & \textbf{+0.0042} & 8\,198 & 0.3955 & \textbf{0.3996} & \textbf{+0.0041} \\
+仅含热启动点击（43.7\%） & 6\,452 & 0.4599 & 0.4408 & $-0.0191$ & 6\,330 & 0.4691 & 0.4501 & $-0.0190$ \\
+短历史（$1\le L\le5$） & 2\,179 & 0.4298 & 0.4181 & $-0.0117$ & 2\,170 & 0.4219 & 0.4115 & $-0.0104$ \\
+中历史（$6\le L\le20$） & 5\,096 & 0.4295 & 0.4225 & $-0.0070$ & 5\,006 & 0.4424 & 0.4356 & $-0.0068$ \\
+长历史（$L>20$） & 7\,009 & 0.4139 & 0.4110 & $-0.0029$ & 6\,918 & 0.4236 & 0.4193 & $-0.0043$ \\
 \bottomrule
-\end{tabular}}
+\end{tabular}} \tblnote{注\quad 冷热两组占比以两集合计展示数为分母。历史长度分组只列有阅读记录的展示，空历史展示仍计入总体。}
 \end{tbl}
 
-子群拆解（表~\ref{tab:e1e2_sub} 与图~\ref{fig:final_e1e2}a 嵌框）进一步证实了上述机制。在占 56.4\% 展示的冷启动点击子群上（\texttt{E1} 8\,297 条、\texttt{E2} 8\,198 条），\texttt{PCA128\_L2} 依然稳定优于未中心化底座 \texttt{L0\_raw}（\texttt{E1} 提升 +0.0042，由 0.3896 升至 0.3938；\texttt{E2} 提升 +0.0041，由 0.3955 升至 0.3996），同时也优于 \texttt{PCA\_128}（+0.0025）。总体的 $-0.0060$ 差值全部来源于仅点击热启动老新闻的 43.6\% 展示（\texttt{E1} $-0.0191$，\texttt{E2} $-0.0190$）：正是这批从 11 月 14 日延续至 15 日的主流热新闻携带了很高的 $\mathbf{e}_j^\top\hat{\boldsymbol{\mu}}$，硬投影删除 $\hat{\boldsymbol{\mu}}$ 后模型失去了这一通道，而未中心化 14 参基线隐式保留了 $+\|\boldsymbol{\mu}\|(\mathbf{e}_j^\top\hat{\boldsymbol{\mu}})$ 偏置项，因而在该热点日受益。同时，按历史长度观察，\texttt{PCA128\_L2 $-$ L0\_raw} 仍由短历史（$-0.0117$ / $-0.0104$）单调改善至长历史（$-0.0029$ / $-0.0043$），长历史上的去各向异性机理并未失效。
+含冷启动点击的展示在 \texttt{E1} 有 8\,297 次，在 \texttt{E2} 有 8\,198 次，合占 56.3\%。从 \texttt{L0\_raw} 改为 \texttt{PCA128\_L2}，\texttt{E1} 得分从 0.3896 升至 0.3938（+0.0042），\texttt{E2} 从 0.3955 升至 0.3996（+0.0041）。其余 43.7\% 只有热启动点击，差值为 \texttt{E1} $-0.0191$、\texttt{E2} $-0.0190$，抵消了前一组的增益。
 
+热启动只表示曾有曝光。若 11 月 14 日到 15 日持续热门的新闻有较高的 $\mathbf{e}_j^\top\mathbf{d}$，去均值就可能削弱它们在 $\mathbf{d}$ 方向上的共同优势。原始内积包含 $+\|\boldsymbol{\mu}\|(\mathbf{e}_j^\top\mathbf{d})$，经余弦归一化和特征加权后，不能据此推断未中心化 14 参模型的偏好。另按历史长度分组，\texttt{PCA128\_L2 $-$ L0\_raw} 从短历史组的 $-0.0117$、$-0.0104$ 逐组收窄到长历史组的 $-0.0029$、$-0.0043$。
+
+\enlargethispage{\baselineskip}
 \subsection{主要结论与方法论启示}
-回顾四个研究问题与封存盲测的全过程，本文关于高维动态推荐建模的主要认识可以概括为三点。
+验证日领先的谱对角模型在全量重训后落后于盲测居首的成对模型。以未中心化的整屏模型为基线，谱对角模型在含冷启动点击组的增益未能抵消仅热启动点击组的损失。
 
-首先，在短观察窗口、高冷启动与有限样本下，低复杂度结构应当优先于高自由度参数堆叠。无论是 14 参的行为—语义底座 \texttt{M3b}、270 参的几何校准谱对角模型 \texttt{PCA128\_L2}，还是压缩 557 倍至 2.66 万参的零初始化残差网络 \texttt{ResSTUR}，都以显著更高的参数效率胜过千万级端到端神经模型与万级高秩微调。其次，仅凭单日验证集做模型选择存在较高误判风险，必须配合跨日封存检验与小样本压力测试。本文在未触碰的 \texttt{dev\_late} 与 15\% 缩减样本上均观察到高秩方案的显著回吐，而低方差结构在这两类检验中才真正显露稳健优势。
+14 参的 \texttt{M3b}、270 参的 \texttt{PCA128\_L2} 和残差网络 \texttt{ResSTUR+行为9} 的验证得分均超过复现的初始化变体。残差网络的 2.66 万个参数约为该变体的 1/557。与高秩残差模型相比，谱对角模型在三日前向预测中领先，全量重训后略低。
 
-最后，封存盲测中的 11 月 15 日热点反转提示我们，面对非平稳新闻流中的语料主方向 $\hat{\boldsymbol{\mu}}$，未来工程与建模上不宜简单采用“硬删除”，而应实施“正交解耦”：将去均值后的个性化余弦 $(\tilde{\mathbf{e}}_j^\top\tilde{\bar{\mathbf{h}}}_i)$ 与显式标量主流中心度 $(\mathbf{e}_j^\top\hat{\boldsymbol{\mu}})$ 正交并行输入模型，使系统在常态日与冷启动场景下持续获得去各向异性收益，同时在突发主流热点日保留动态加权该偏置项的能力。
+评估日从验证日推迟至 \texttt{dev\_late} 或训练展示减至 15\% 时，高秩残差模型的得分降幅均大于谱对角模型的相应降幅。
 
+11 月 15 日，点击项的主流中心度平均高于同屏未点击项。可将中心化余弦与主流中心度 $\mathbf{e}_j^\top\mathbf{d}$ 分开建模，检验能否保留含冷启动点击组的增益，减少仅热启动点击组的损失。\par
+\clearpage\markright{参考文献}
 \vspace{1pt}
 \begingroup
 \fontsize{8.4bp}{11.0bp}\selectfont\raggedright
-\noindent{\sffamily\bfseries\fontsize{10.2bp}{13.2bp}\selectfont\color{DeepTeal}参考文献}\par\nopagebreak\vspace{1.5pt}
+\noindent{\headingfont\fontsize{10.2bp}{13.2bp}\selectfont 参考文献}\par\nopagebreak\vspace{1.5pt}
 \noindent [1]\enspace WU F Z, QIAO Y, CHEN J H, et al. MIND: A Large-scale Dataset for News Recommendation[C]//Proceedings of ACL 2020: 3597--3606.\par\vspace{0.5pt}
-\noindent [2]\enspace TUCKER C, ZHANG J. How Does Popularity Information Affect Choices? A Field Experiment[J]. Management Science, 2011, 57(5): 828--842.\par\vspace{0.5pt}
-\noindent [3]\enspace BRAUN M, MOE W W. Online Display Advertising: Modeling the Effects of Multiple Creatives and Individual Impression Histories[J]. Marketing Science, 2013, 32(5): 753--767.\par\vspace{0.5pt}
-\noindent [4]\enspace SONG Y, SAHOO N, OFEK E. When and How to Diversify---A Multicategory Utility Model for Personalized Content Recommendation[J]. Management Science, 2019, 65(8): 3737--3757.\par\vspace{0.5pt}
-\noindent [5]\enspace PEUKERT C, SEN A, CLAUSSEN J. The Editor and the Algorithm: Recommendation Technology in Online News[J]. Management Science, 2024, 70(9): 5816--5831.\par\vspace{0.5pt}
-\noindent [6]\enspace BANERJEE A, URMINSKY O. The Language That Drives Engagement: A Systematic Large-scale Analysis of Headline Experiments[J]. Marketing Science, 2025, 44(3): 566--592.\par\vspace{0.5pt}
-\noindent [7]\enspace MU J, VISWANATH P. All-but-the-Top: Simple and Effective Postprocessing for Word Representations[C]//ICLR 2018.\par\vspace{0.5pt}
-\noindent [8]\enspace AN M X, WU F Z, WU C H, et al. Neural News Recommendation with Long- and Short-term User Representations[C]//Proceedings of ACL 2019: 336--345. DOI: 10.18653/v1/P19-1033.\par\vspace{0.5pt}
-\noindent [9]\enspace RECOMMENDERS CONTRIBUTORS. Recommenders: Best Practices on Recommendation Systems (\texttt{lstur.py}; \texttt{lstur\_MIND.ipynb})[EB/OL]. \url{https://github.com/recommenders-team/recommenders}.\par\vspace{0.5pt}
+\noindent [2]\enspace RECOMMENDERS CONTRIBUTORS. Recommenders: Best Practices on Recommendation Systems (\texttt{lstur.py}; \texttt{lstur\_MIND.ipynb})[EB/OL]. [2026-12-28]. \url{https://github.com/recommenders-team/recommenders}.\par\vspace{0.5pt}
+\noindent [3]\enspace BANERJEE A, URMINSKY O. The Language That Drives Engagement: A Systematic Large-scale Analysis of Headline Experiments[J]. Marketing Science, 2025, 44(3): 566--592.\par\vspace{0.5pt}
+\noindent [4]\enspace TUCKER C, ZHANG J. How Does Popularity Information Affect Choices? A Field Experiment[J]. Management Science, 2011, 57(5): 828--842.\par\vspace{0.5pt}
+\noindent [5]\enspace BRAUN M, MOE W W. Online Display Advertising: Modeling the Effects of Multiple Creatives and Individual Impression Histories[J]. Marketing Science, 2013, 32(5): 753--767.\par\vspace{0.5pt}
+\noindent [6]\enspace SONG Y, SAHOO N, OFEK E. When and How to Diversify---A Multicategory Utility Model for Personalized Content Recommendation[J]. Management Science, 2019, 65(8): 3737--3757.\par\vspace{0.5pt}
+\noindent [7]\enspace PEUKERT C, SEN A, CLAUSSEN J. The Editor and the Algorithm: Recommendation Technology in Online News[J]. Management Science, 2024, 70(9): 5816--5831.\par\vspace{0.5pt}
+\noindent [8]\enspace MU J, VISWANATH P. All-but-the-Top: Simple and Effective Postprocessing for Word Representations[C]//ICLR 2018.\par\vspace{0.5pt}
+\noindent [9]\enspace AN M X, WU F Z, WU C H, et al. Neural News Recommendation with Long- and Short-term User Representations[C]//Proceedings of ACL 2019: 336--345. DOI: 10.18653/v1/P19-1033.\par\vspace{0.5pt}
 \noindent [10]\enspace PENNINGTON J, SOCHER R, MANNING C D. GloVe: Global Vectors for Word Representation[C]//Proceedings of EMNLP 2014: 1532--1543.\par
 \endgroup
 

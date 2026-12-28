@@ -1,0 +1,1 @@
+{"name": "e03_s12000.pt", "sha256": "9393f198ed1497340f55b755b657d6693c48a2e3764a81694a9df34578f81f5b", "bytes": 232309063, "precision": "fp16", "scaler": {"scale": 131072.0, "growth_factor": 2.0, "backoff_factor": 0.5, "growth_interval": 2000, "_growth_tracker": 760}, "skipped_updates": 15, "variant": "CROWN", "seed": 0, "epoch": 3, "step": 12000, "elapsed": 11257.201328546998}

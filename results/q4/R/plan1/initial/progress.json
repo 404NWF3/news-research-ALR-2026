@@ -1,0 +1,179 @@
+{
+  "route": "R",
+  "scope": "local progress audit only",
+  "all_requested_tests_verified": false,
+  "requested_tests": 15,
+  "verified_test_count": 0,
+  "verified_tests": [],
+  "pending": [
+    {
+      "variant": "ATT",
+      "seed": 0,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "CROWN",
+      "seed": 0,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "R-bypass",
+      "seed": 0,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "ATT",
+      "seed": 1,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "CROWN",
+      "seed": 1,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "R-bypass",
+      "seed": 1,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "ATT",
+      "seed": 2,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "CROWN",
+      "seed": 2,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "R-bypass",
+      "seed": 2,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "ATT",
+      "seed": 3,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "CROWN",
+      "seed": 3,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "R-bypass",
+      "seed": 3,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "ATT",
+      "seed": 4,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "CROWN",
+      "seed": 4,
+      "reason": "no local fit archive",
+      "missing_files": []
+    },
+    {
+      "variant": "R-bypass",
+      "seed": 4,
+      "reason": "no local fit archive",
+      "missing_files": []
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "attempt": "T4-1",
+      "variant": "ATT",
+      "seed": 0,
+      "status": {
+        "session": "q4r-76984a-t",
+        "hardware": "Tesla T4 High-RAM",
+        "status": "session lost during ATT seed 0 before the first validation",
+        "last_logged_training_batch": 2000,
+        "last_logged_elapsed_seconds": 788.79,
+        "completed_epochs": 0,
+        "completed_tests": 0,
+        "included_in_reproduction": false,
+        "last_seen_unavailable_utc": "2026-12-26 11:46:24",
+        "evidence": "Colab pruned the stale local session and reported no active sessions twice. A further download returned session not found. Actual shutdown reason unknown.",
+        "recovered": "Shared split, adapter, full cache, source, test and validation truth, first training hook and partial log."
+      },
+      "logged_peak_bytes": 3211839488,
+      "train_batches_per_epoch": 14044,
+      "first_train_hook_verified": true,
+      "observed_phases": [
+        "train"
+      ],
+      "attempt_sha256": {
+        "ATT_0_partial.log": "21db9753142f8b3a7d81f1beda9fb709e111889e78077dd16706554816dc136c",
+        "progress.json": "bf124f8e3cf893fda8a5081a0e5829fa115ffc814c7fce154bc99c95b84de1a5",
+        "runtime.jsonl": "e8d866a0ef559a3001754cb438a10af2bb4ab386590f6ca2d234e0bd1e23b130",
+        "status.json": "956f408d7b5c48c570e73c61023fc29c571bcce7f38a2e9b6c67b80486857432"
+      }
+    }
+  ],
+  "recovery_states": [
+    {
+      "name": "e01_s14044.pt",
+      "sha256": "98928127d24b681e08006bb022b85ff9e97f66bb12d3b61ad1d6944a17f5b78b",
+      "bytes": 143657444,
+      "precision": "fp16",
+      "scaler": {
+        "scale": 16384.0,
+        "growth_factor": 2.0,
+        "backoff_factor": 0.5,
+        "growth_interval": 2000,
+        "_growth_tracker": 0
+      },
+      "skipped_updates": 8,
+      "variant": "ATT",
+      "seed": 0,
+      "epoch": 1,
+      "step": 14044,
+      "elapsed": 3658.9744364220005
+    }
+  ],
+  "shared": {
+    "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+    "split_sha256": "8e147096d1401a84f238579d025f6612a16815e6da23db1e6f889384c9e50ba1",
+    "cache_sha256": "7272ddbb0730a0e1265a5e262e868ecbf8f3f595c9c7e38b7e59f6ce1ef62074",
+    "patch_sha256": "7959331cd55e5dba73cd22a32ac829eb8c75f39f5d8a7c69ddd938572e4f339c",
+    "staged_files": 17,
+    "cache_files": 15,
+    "glove_archive_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+    "glove_text_sha256": "3546fe00b5659a045c7fd9879b7a70f02985205c43f9b90bf9ea1434adc38db2",
+    "torchtext_wheel_sha256": "d265a648722164043bd76e59a8d49a44a96a2f4f74e5e1f84801c047db9f20ce",
+    "entity_context_bypass": true
+  },
+  "split": {
+    "counts": {
+      "train": 149116,
+      "dev": 7849,
+      "test": 73152
+    },
+    "split_seed": 0,
+    "split_calls": 1,
+    "train_samples": 224692,
+    "skipped_positive_rows": 0,
+    "test_candidates": 2740998,
+    "test_scorable": 73152,
+    "byte_exact_first_five": true
+  }
+}

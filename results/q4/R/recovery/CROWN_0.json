@@ -1,0 +1,1 @@
+{"name": "e06_s14044.pt", "sha256": "35004363bfb21c12a9ffdeae7e4d9e926ead7cf6e4116af236f1190b4c08b093", "bytes": 232312903, "precision": "fp16", "scaler": {"scale": 32768.0, "growth_factor": 2.0, "backoff_factor": 0.5, "growth_interval": 2000, "_growth_tracker": 0}, "skipped_updates": 36, "variant": "CROWN", "seed": 0, "epoch": 6, "step": 14044, "elapsed": 25487.701266650998}

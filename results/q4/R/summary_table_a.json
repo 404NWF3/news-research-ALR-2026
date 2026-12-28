@@ -1,0 +1,208 @@
+{
+  "scope": "Plan 1, paired seed 0 only",
+  "names": {
+    "CROWN": "Hybrid",
+    "ATT": "ATT"
+  },
+  "test_impressions": 73152,
+  "test_readers": 50000,
+  "test_candidates": 2740998,
+  "unit": "equally weighted test impressions",
+  "dev_sha256": "b6c460e33b1a8693252ded6e626da7d3ccf78920eea2ec11889020bb7d8443ef",
+  "paper": "CROWN, WWW 2025, Table 6",
+  "models": {
+    "ATT": {
+      "model": "ATT",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "metrics": {
+        "auc": 0.6673098098271185,
+        "mrr": 0.3156003157423721,
+        "ndcg5": 0.35194327234376976,
+        "ndcg10": 0.41416835665272617
+      },
+      "per_impression_sha256": "7e26b607bc667bd94a669828191b17b02679dfa5ec84d86ca847546adbf5c62e"
+    },
+    "CROWN": {
+      "model": "CROWN",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "metrics": {
+        "auc": 0.6719696737231855,
+        "mrr": 0.32472838111831903,
+        "ndcg5": 0.358331772762177,
+        "ndcg10": 0.42041481179771684
+      },
+      "per_impression_sha256": "5de0a29d6b95c336dd23d532112325997bbc2bc9cb523016f74cf81a539aabf5"
+    }
+  },
+  "rows": [
+    {
+      "model_or_contrast": "ATT",
+      "metric": "auc",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.6736,
+      "repro": 0.6673098098271185,
+      "repro_minus_paper": -0.00629019017288146,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "ATT",
+      "metric": "mrr",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.3236,
+      "repro": 0.3156003157423721,
+      "repro_minus_paper": -0.007999684257627926,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "ATT",
+      "metric": "ndcg5",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.3601,
+      "repro": 0.35194327234376976,
+      "repro_minus_paper": -0.008156727656230212,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "ATT",
+      "metric": "ndcg10",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.4208,
+      "repro": 0.41416835665272617,
+      "repro_minus_paper": -0.006631643347273841,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "CROWN",
+      "metric": "auc",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.6857,
+      "repro": 0.6719696737231855,
+      "repro_minus_paper": -0.013730326276814475,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "CROWN",
+      "metric": "mrr",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.3405,
+      "repro": 0.32472838111831903,
+      "repro_minus_paper": -0.015771618881680993,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "CROWN",
+      "metric": "ndcg5",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.3783,
+      "repro": 0.358331772762177,
+      "repro_minus_paper": -0.019968227237823044,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "CROWN",
+      "metric": "ndcg10",
+      "seed": 0,
+      "best_epoch": 6,
+      "total_epochs": 6,
+      "paper": 0.4384,
+      "repro": 0.42041481179771684,
+      "repro_minus_paper": -0.017985188202283175,
+      "ci_lower": null,
+      "ci_upper": null
+    },
+    {
+      "model_or_contrast": "CROWN-ATT",
+      "metric": "auc",
+      "seed": 0,
+      "best_epoch": null,
+      "total_epochs": null,
+      "paper": 0.0121,
+      "repro": 0.004659863896066971,
+      "repro_minus_paper": -0.007440136103933029,
+      "ci_lower": 0.0032874040597102978,
+      "ci_upper": 0.005996184831419177
+    },
+    {
+      "model_or_contrast": "CROWN-ATT",
+      "metric": "mrr",
+      "seed": 0,
+      "best_epoch": null,
+      "total_epochs": null,
+      "paper": 0.0169,
+      "repro": 0.009128065375946962,
+      "repro_minus_paper": -0.007771934624053036,
+      "ci_lower": 0.007695935684513988,
+      "ci_upper": 0.01058409338759712
+    },
+    {
+      "model_or_contrast": "CROWN-ATT",
+      "metric": "ndcg5",
+      "seed": 0,
+      "best_epoch": null,
+      "total_epochs": null,
+      "paper": 0.0182,
+      "repro": 0.006388500418407196,
+      "repro_minus_paper": -0.011811499581592805,
+      "ci_lower": 0.0047886383938624925,
+      "ci_upper": 0.007983229124452682
+    },
+    {
+      "model_or_contrast": "CROWN-ATT",
+      "metric": "ndcg10",
+      "seed": 0,
+      "best_epoch": null,
+      "total_epochs": null,
+      "paper": 0.0176,
+      "repro": 0.006246455144990629,
+      "repro_minus_paper": -0.011353544855009372,
+      "ci_lower": 0.004865805765910261,
+      "ci_upper": 0.007633176518880929
+    }
+  ],
+  "primary": {
+    "delta": 0.006246455144990629,
+    "paper_delta": 0.0176,
+    "gap_vs_paper": -0.011353544855009372,
+    "ci_lower": 0.004865805765910261,
+    "ci_upper": 0.007633176518880929
+  },
+  "bootstrap": {
+    "unit": "original user_ID",
+    "order": "lexicographic",
+    "seed": 20261226,
+    "draws": 10000,
+    "rng": "NumPy PCG64",
+    "numpy": "2.5.5",
+    "method": "paired cluster percentile, linear quantiles",
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "interpretation": "Reader sampling conditional on the fitted pair. Does not estimate variation across training seeds."
+  }
+}

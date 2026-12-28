@@ -1,0 +1,408 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "torch_geometric": {
+      "version": "2.8.0",
+      "imported": true,
+      "error": []
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "imported": true,
+      "error": []
+    },
+    "sklearn": {
+      "version": "1.6.1",
+      "imported": true,
+      "error": []
+    },
+    "torch_scatter": {
+      "version": null,
+      "imported": false,
+      "error": [
+        "ModuleNotFoundError: No module named 'torch_scatter'"
+      ]
+    },
+    "nltk": {
+      "version": "3.10.4",
+      "imported": true,
+      "error": []
+    },
+    "transformers": {
+      "version": "5.24.1",
+      "imported": true,
+      "error": []
+    },
+    "fastformer": {
+      "version": null,
+      "imported": false,
+      "error": [
+        "ModuleNotFoundError: No module named 'fastformer'"
+      ]
+    },
+    "torchtext": {
+      "version": null,
+      "imported": false,
+      "error": [
+        "ModuleNotFoundError: No module named 'torchtext'"
+      ]
+    }
+  },
+  "upstream_readme": {
+    "python": "3.10.16",
+    "torch": "2.0.1",
+    "torchtext": "0.15.2"
+  },
+  "source": {
+    "remote": "https://github.com/seongeunryu/crown-www25.git",
+    "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+    "entity_context_bypass": true,
+    "upstream_sha256": {
+      "LICENSE": "4d370ba6bf5d700c96e00dee9851286e36d5db880bef1f3c8e260b9a7e45ac1b",
+      "README.md": "844bdca12b66d1c1c807684d63aac490fd8abdb1bee36c0c211d471f8ae4104d",
+      "adressaToMIND.py": "14920c87c9f7efd87d1665a950f4c1ef8e26cdc235496e6c1566f0bd23bc7114",
+      "aggregate_result.py": "5a4447b1c6e550ce84e2d40535becb166375458a5619d77e8578e94bede71d9e",
+      "config.py": "ccf980989d8433cee4cd6ff76505a48b137e2c3290b9c78ee4917ad934340814",
+      "corpus.py": "c0d266dcdcb31a9c765ddbb689b57ba71cd304033ab0ff6192e85754557c9077",
+      "dataset.py": "6d3aaa3c915ab609a0b14de94e60e7ea85080003ebb5b4b365fb1e7102eaa7e8",
+      "evaluate.py": "c788b2116757a9fae3f558acf6b59df318df0345f0d22881d3e6e239714864cc",
+      "layers.py": "116b611f09a688871fcf6fd27bb1c693220d36194a75541836e0cda640dfdc0a",
+      "main.py": "b38041bca54cad4215b5c513a4b9d1001eead62e723fc5e519ebf1d06549e897",
+      "model.py": "ef1214369b2805e679fcd8d7bb97dbb4c93acd0ef911c8f807e3cffe8b6dba03",
+      "newsEncoders.py": "d3a2cf89583c3c136e497a00691e2c4fabe4f6409c19d6e03933c84c5a70c9e0",
+      "prepare_dataset.py": "ad806c557446448d1a996ef89a6fd370f5a89c424bec578dbe86ba456ce98de9",
+      "trainer.py": "7eceb919ebcafb96d52e05b9f09ebb40c82652180bf45928cf26b0f2de72f3c4",
+      "userEncoders.py": "bd6b5cf128972a7aa0f38588bb024ed6237d2322d285e9bb098cdaf3d62a7fd0",
+      "util.py": "0ce45676d4a79825abdaf5c59991c5a7befa80d3045af17ce35f19e309981b21"
+    },
+    "patch_sha256": "7959331cd55e5dba73cd22a32ac829eb8c75f39f5d8a7c69ddd938572e4f339c",
+    "staged_sha256": {
+      "LICENSE": "4d370ba6bf5d700c96e00dee9851286e36d5db880bef1f3c8e260b9a7e45ac1b",
+      "README.md": "844bdca12b66d1c1c807684d63aac490fd8abdb1bee36c0c211d471f8ae4104d",
+      "adressaToMIND.py": "14920c87c9f7efd87d1665a950f4c1ef8e26cdc235496e6c1566f0bd23bc7114",
+      "aggregate_result.py": "5a4447b1c6e550ce84e2d40535becb166375458a5619d77e8578e94bede71d9e",
+      "config.py": "0158fca9abf05d269f9e66636e58af515fd2fa6ccde8d19c6b238f3e3fa50496",
+      "corpus.py": "6ed6bceac3cfc7612bb7278be9baf0df58ee702c6b2d8e7ff746cf51ea77ea8e",
+      "dataset.py": "6d3aaa3c915ab609a0b14de94e60e7ea85080003ebb5b4b365fb1e7102eaa7e8",
+      "evaluate.py": "c788b2116757a9fae3f558acf6b59df318df0345f0d22881d3e6e239714864cc",
+      "layers.py": "116b611f09a688871fcf6fd27bb1c693220d36194a75541836e0cda640dfdc0a",
+      "main.py": "b38041bca54cad4215b5c513a4b9d1001eead62e723fc5e519ebf1d06549e897",
+      "model.py": "ef1214369b2805e679fcd8d7bb97dbb4c93acd0ef911c8f807e3cffe8b6dba03",
+      "newsEncoders.py": "3990b88cbe1a956e893a31bd052413742d50a53ffb50818ec9af17f78fa5b25c",
+      "paper.json": "48e98973e5d06294945abbbaae29f9d7c184eca5b675554ef4bbec3555a541bd",
+      "prepare_dataset.py": "ad806c557446448d1a996ef89a6fd370f5a89c424bec578dbe86ba456ce98de9",
+      "trainer.py": "e34eb916f562e5c7f18594ce7379381a7eac6b3f4e955cb1c877d0717921771e",
+      "userEncoders.py": "f7347eed7908b78557a4f44aa5ea291e7bc6e17176051118b990283625aa4a53",
+      "util.py": "5f280dd54ac23879dd5968de972d03252f65dba4167fd87acb13af3907f365a1"
+    }
+  },
+  "glove": {
+    "wheel": "torchtext-0.15.2-cp310-cp310-manylinux1_x86_64.whl",
+    "wheel_sha256": "d265a648722164043bd76e59a8d49a44a96a2f4f74e5e1f84801c047db9f20ce",
+    "torchtext": "0.15.2",
+    "torch": "2.14.1+cu130",
+    "source_sha256": "b9f7b09ad070f4e623dcbf1d06a71eb41a51ffc3073eb2bee100ec13dd1d7b0d",
+    "source": "torchtext/vocab/vectors.py",
+    "parser": "original _infer_shape, Vectors.cache parsing loop and GloVe constructor",
+    "omitted": [
+      "binary imports",
+      "TLS override",
+      "download",
+      "pickle cache"
+    ],
+    "max_vectors": 10000000000,
+    "fixture": {
+      "rows": 5,
+      "dim": 300,
+      "exact_vectors": true,
+      "exact_token_indices": true,
+      "exact_mean": true,
+      "cases": [
+        "header",
+        "utf8",
+        "nonbreaking_space",
+        "invalid_utf8",
+        "duplicate_token",
+        "missing"
+      ]
+    },
+    "archive_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+    "text_sha256": "3546fe00b5659a045c7fd9879b7a70f02985205c43f9b90bf9ea1434adc38db2",
+    "text_bytes": 5646239124,
+    "text_crc32": "11eb8e17",
+    "zip_crc_matches": true,
+    "shape": [
+      2196018,
+      300
+    ],
+    "text_rows": 2196018,
+    "last_token": "<unk>",
+    "loaded_tokens": 2196018,
+    "unique_tokens": 2196017,
+    "all_finite": true,
+    "sample_indices": {
+      ",": 0,
+      ".": 1,
+      "the": 2,
+      "-": 16,
+      "did": 127,
+      "tax": 1024,
+      "implications": 8192,
+      "13:40": 65536,
+      "smart-mouthed": 524288,
+      "wave-dancer": 1048576,
+      "Intervarsities": 2097152,
+      "<unk>": 2196017
+    },
+    "sample_max_abs_error": 0.0
+  },
+  "resources": {
+    "upstream": "https://github.com/seongeunryu/crown-www25.git",
+    "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+    "wikidata_url": "https://mind201910.blob.core.windows.net/knowledge-graph/wikidata-graph.zip",
+    "torchtext_wheel_sha256": "d265a648722164043bd76e59a8d49a44a96a2f4f74e5e1f84801c047db9f20ce",
+    "wikidata_unavailable": "curl: (22) The requested URL returned error: 409",
+    "glove_url": "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip",
+    "zip_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+    "zip_bytes": 2176768976,
+    "lfs_metadata": "https://huggingface.co/api/models/stanfordnlp/glove?blobs=true",
+    "published_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+    "txt_sha256": "3546fe00b5659a045c7fd9879b7a70f02985205c43f9b90bf9ea1434adc38db2",
+    "txt_bytes": 5646239124,
+    "txt_crc32": "11eb8e17",
+    "zip_crc_passed": true
+  },
+  "diagnostic": "ATT and CROWN seed 0 only. No trained bypass runs in Plan 1.",
+  "text": "Author tokenizer, thresholds and word counting unchanged. Initial table shared across all seeds.",
+  "monitoring": "Trainer records auxiliary loss before backward. Test scores saved before sorting.",
+  "execution": {
+    "phase": "Plan 1 complete",
+    "initial_state": "plan1/initial/env_and_patches.json",
+    "original_split_calls": 1,
+    "extra_split_calls": 0,
+    "settings": {
+      "max_epoch": 6,
+      "patience": 2,
+      "criterion": "auc",
+      "tie": "last",
+      "batch_size": 16,
+      "lr": 5e-05,
+      "optimizer": "Adam",
+      "clip": 4,
+      "weight_decay": 0,
+      "dropout": 0.2,
+      "training": "FP16 AMP + GradScaler, independent slots",
+      "evaluation": "FP32 static news cache, sampled full forward comparisons"
+    },
+    "fits": {
+      "ATT": {
+        "precision": "fp16",
+        "independent_dropout": true,
+        "eval_cache": true,
+        "benchmark": null,
+        "versions": {
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "numpy": "2.4.6",
+          "sklearn": "1.6.1",
+          "pyg": "2.8.0"
+        }
+      },
+      "CROWN": {
+        "precision": "fp16",
+        "independent_dropout": true,
+        "eval_cache": true,
+        "benchmark": null,
+        "versions": {
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "numpy": "2.4.6",
+          "sklearn": "1.6.1",
+          "pyg": "2.8.0"
+        }
+      }
+    }
+  },
+  "continuation": [
+    {
+      "folder": "plan1/logs/vm1",
+      "hardware": {
+        "session": "q4p1-0ffb71-vm1-hm",
+        "hardware": "Tesla T4 High-RAM",
+        "start_utc_seconds": 1798305261,
+        "initial_cu_balance": 179.94,
+        "cu_per_hour": 2.17,
+        "rate_source": "colab usage at 17:14 UTC with only this session active",
+        "tiers_tried": [
+          "G4",
+          "A100",
+          "L4",
+          "T4 High-RAM"
+        ],
+        "stopped": true,
+        "end_utc_seconds": 1798341137,
+        "end_bound": "last confirmed online, actual shutdown time unknown",
+        "cleanup": "colab sessions reported pruned stale session and no active sessions on server",
+        "confirmed_absent_utc": "2026-12-27 06:12:04 UTC",
+        "balance_at_absence": 156.17,
+        "interrupted": "CROWN seed 0 epoch 3, latest downloaded state at batch 12000",
+        "validation_restart": "ATT first incomplete validation discarded before any new optimizer step, wrapper binding corrected.",
+        "initial_watch_state_sha256": "9393f198ed1497340f55b755b657d6693c48a2e3764a81694a9df34578f81f5b"
+      },
+      "choice": {
+        "device": "Tesla T4",
+        "independent_dropout": true,
+        "resume": {
+          "name": "e01_s14044.pt",
+          "sha256": "98928127d24b681e08006bb022b85ff9e97f66bb12d3b61ad1d6944a17f5b78b",
+          "bytes": 143657444,
+          "precision": "fp16",
+          "scaler": {
+            "scale": 16384.0,
+            "growth_factor": 2.0,
+            "backoff_factor": 0.5,
+            "growth_interval": 2000,
+            "_growth_tracker": 0
+          },
+          "skipped_updates": 8,
+          "variant": "ATT",
+          "seed": 0,
+          "epoch": 1,
+          "step": 14044,
+          "elapsed": 3658.9744364220005
+        },
+        "settings": {
+          "R_CORE_SEEDS": "1",
+          "R_DIAG_SEEDS": "0",
+          "R_PRECISION": "fp16",
+          "R_EVAL_CACHE": "1",
+          "R_SAVE_INTERVAL": "1500"
+        },
+        "epoch": 6,
+        "early_stopping_epoch": 2
+      },
+      "rebuild": "plan1/logs/vm1/rebuild.json",
+      "versions": "plan1/logs/vm1/requirements.lock"
+    },
+    {
+      "folder": "plan1/logs/vm2",
+      "hardware": {
+        "session": "q4p1-0ffb71-vm2-t4",
+        "hardware": "Tesla T4 Standard",
+        "start_utc_seconds": 1798352014,
+        "initial_cu_balance": 156.17,
+        "cu_per_hour": 1.32,
+        "rate_source": "colab usage at 06:13 UTC with only this session active",
+        "tiers_tried": [
+          "G4",
+          "A100",
+          "L4",
+          "T4 High-RAM",
+          "T4"
+        ],
+        "stopped": true,
+        "end_utc_seconds": 1798356137,
+        "end_bound": "last confirmed online, actual shutdown time unknown",
+        "cleanup": "colab sessions showed zero active sessions on server",
+        "confirmed_absent_utc": "2026-12-27 11:45:41 UTC",
+        "balance_at_absence": 154.24,
+        "interrupted": "CROWN seed 0 epoch 4, latest downloaded state at batch 6000"
+      },
+      "choice": {
+        "device": "Tesla T4",
+        "independent_dropout": true,
+        "resume": {
+          "name": "e03_s12000.pt",
+          "sha256": "9393f198ed1497340f55b755b657d6693c48a2e3764a81694a9df34578f81f5b",
+          "bytes": 232309063,
+          "precision": "fp16",
+          "scaler": {
+            "scale": 131072.0,
+            "growth_factor": 2.0,
+            "backoff_factor": 0.5,
+            "growth_interval": 2000,
+            "_growth_tracker": 760
+          },
+          "skipped_updates": 15,
+          "variant": "CROWN",
+          "seed": 0,
+          "epoch": 3,
+          "step": 12000,
+          "elapsed": 11257.201328546998
+        },
+        "settings": {
+          "R_CORE_SEEDS": "1",
+          "R_DIAG_SEEDS": "0",
+          "R_PRECISION": "fp16",
+          "R_EVAL_CACHE": "1",
+          "R_SAVE_INTERVAL": "1500"
+        },
+        "epoch": 6,
+        "early_stopping_epoch": 2
+      },
+      "rebuild": "plan1/logs/vm2/rebuild.json",
+      "versions": "plan1/logs/vm2/requirements.lock"
+    },
+    {
+      "folder": "plan1/logs/vm3",
+      "hardware": {
+        "session": "q4p1-0ffb71-vm3-t4",
+        "hardware": "Tesla T4 Standard",
+        "start_utc_seconds": 1798372118,
+        "initial_cu_balance": 154.24,
+        "cu_per_hour": 1.32,
+        "rate_source": "colab usage at 11:48 UTC with only this session active",
+        "tiers_tried": [
+          "G4",
+          "A100",
+          "L4",
+          "T4 High-RAM",
+          "T4"
+        ],
+        "stopped": true,
+        "end_utc_seconds": 1798389563,
+        "cleanup": "colab stop terminated session, no active sessions found on server",
+        "confirmed_absent_utc": "2026-12-27 16:39:24 UTC",
+        "balance_at_absence": 147.9
+      },
+      "choice": {
+        "device": "Tesla T4",
+        "independent_dropout": true,
+        "resume": {
+          "name": "e04_s06000.pt",
+          "sha256": "5a11c8c96af43a0d9a440c10fcbcb774c3c5e5360e952d70a3be1440d11c6e29",
+          "bytes": 232310407,
+          "precision": "fp16",
+          "scaler": {
+            "scale": 65536.0,
+            "growth_factor": 2.0,
+            "backoff_factor": 0.5,
+            "growth_interval": 2000,
+            "_growth_tracker": 1708
+          },
+          "skipped_updates": 18,
+          "variant": "CROWN",
+          "seed": 0,
+          "epoch": 4,
+          "step": 6000,
+          "elapsed": 14059.893423285997
+        },
+        "settings": {
+          "R_CORE_SEEDS": "1",
+          "R_DIAG_SEEDS": "0",
+          "R_PRECISION": "fp16",
+          "R_EVAL_CACHE": "1",
+          "R_SAVE_INTERVAL": "1500"
+        },
+        "epoch": 6,
+        "early_stopping_epoch": 2
+      },
+      "rebuild": "plan1/logs/vm3/rebuild.json",
+      "versions": "plan1/logs/vm3/requirements.lock"
+    }
+  ]
+}

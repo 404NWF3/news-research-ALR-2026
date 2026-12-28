@@ -1,0 +1,43 @@
+{
+  "remote": "https://github.com/seongeunryu/crown-www25.git",
+  "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+  "entity_context_bypass": true,
+  "upstream_sha256": {
+    "LICENSE": "4d370ba6bf5d700c96e00dee9851286e36d5db880bef1f3c8e260b9a7e45ac1b",
+    "README.md": "844bdca12b66d1c1c807684d63aac490fd8abdb1bee36c0c211d471f8ae4104d",
+    "adressaToMIND.py": "14920c87c9f7efd87d1665a950f4c1ef8e26cdc235496e6c1566f0bd23bc7114",
+    "aggregate_result.py": "5a4447b1c6e550ce84e2d40535becb166375458a5619d77e8578e94bede71d9e",
+    "config.py": "ccf980989d8433cee4cd6ff76505a48b137e2c3290b9c78ee4917ad934340814",
+    "corpus.py": "c0d266dcdcb31a9c765ddbb689b57ba71cd304033ab0ff6192e85754557c9077",
+    "dataset.py": "6d3aaa3c915ab609a0b14de94e60e7ea85080003ebb5b4b365fb1e7102eaa7e8",
+    "evaluate.py": "c788b2116757a9fae3f558acf6b59df318df0345f0d22881d3e6e239714864cc",
+    "layers.py": "116b611f09a688871fcf6fd27bb1c693220d36194a75541836e0cda640dfdc0a",
+    "main.py": "b38041bca54cad4215b5c513a4b9d1001eead62e723fc5e519ebf1d06549e897",
+    "model.py": "ef1214369b2805e679fcd8d7bb97dbb4c93acd0ef911c8f807e3cffe8b6dba03",
+    "newsEncoders.py": "d3a2cf89583c3c136e497a00691e2c4fabe4f6409c19d6e03933c84c5a70c9e0",
+    "prepare_dataset.py": "ad806c557446448d1a996ef89a6fd370f5a89c424bec578dbe86ba456ce98de9",
+    "trainer.py": "7eceb919ebcafb96d52e05b9f09ebb40c82652180bf45928cf26b0f2de72f3c4",
+    "userEncoders.py": "bd6b5cf128972a7aa0f38588bb024ed6237d2322d285e9bb098cdaf3d62a7fd0",
+    "util.py": "0ce45676d4a79825abdaf5c59991c5a7befa80d3045af17ce35f19e309981b21"
+  },
+  "patch_sha256": "7959331cd55e5dba73cd22a32ac829eb8c75f39f5d8a7c69ddd938572e4f339c",
+  "staged_sha256": {
+    "LICENSE": "4d370ba6bf5d700c96e00dee9851286e36d5db880bef1f3c8e260b9a7e45ac1b",
+    "README.md": "844bdca12b66d1c1c807684d63aac490fd8abdb1bee36c0c211d471f8ae4104d",
+    "adressaToMIND.py": "14920c87c9f7efd87d1665a950f4c1ef8e26cdc235496e6c1566f0bd23bc7114",
+    "aggregate_result.py": "5a4447b1c6e550ce84e2d40535becb166375458a5619d77e8578e94bede71d9e",
+    "config.py": "0158fca9abf05d269f9e66636e58af515fd2fa6ccde8d19c6b238f3e3fa50496",
+    "corpus.py": "6ed6bceac3cfc7612bb7278be9baf0df58ee702c6b2d8e7ff746cf51ea77ea8e",
+    "dataset.py": "6d3aaa3c915ab609a0b14de94e60e7ea85080003ebb5b4b365fb1e7102eaa7e8",
+    "evaluate.py": "c788b2116757a9fae3f558acf6b59df318df0345f0d22881d3e6e239714864cc",
+    "layers.py": "116b611f09a688871fcf6fd27bb1c693220d36194a75541836e0cda640dfdc0a",
+    "main.py": "b38041bca54cad4215b5c513a4b9d1001eead62e723fc5e519ebf1d06549e897",
+    "model.py": "ef1214369b2805e679fcd8d7bb97dbb4c93acd0ef911c8f807e3cffe8b6dba03",
+    "newsEncoders.py": "3990b88cbe1a956e893a31bd052413742d50a53ffb50818ec9af17f78fa5b25c",
+    "paper.json": "48e98973e5d06294945abbbaae29f9d7c184eca5b675554ef4bbec3555a541bd",
+    "prepare_dataset.py": "ad806c557446448d1a996ef89a6fd370f5a89c424bec578dbe86ba456ce98de9",
+    "trainer.py": "e34eb916f562e5c7f18594ce7379381a7eac6b3f4e955cb1c877d0717921771e",
+    "userEncoders.py": "f7347eed7908b78557a4f44aa5ea291e7bc6e17176051118b990283625aa4a53",
+    "util.py": "5f280dd54ac23879dd5968de972d03252f65dba4167fd87acb13af3907f365a1"
+  }
+}

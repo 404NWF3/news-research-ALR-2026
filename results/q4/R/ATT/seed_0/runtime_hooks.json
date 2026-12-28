@@ -1,0 +1,403 @@
+[
+  {
+    "model": "CROWN-ATT",
+    "training": true,
+    "B": 16,
+    "C": 5,
+    "valid_history_lengths": [
+      30,
+      16,
+      50,
+      50,
+      8,
+      50,
+      50,
+      7,
+      10,
+      50,
+      40,
+      40,
+      28,
+      50,
+      50,
+      50
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          16,
+          5,
+          900
+        ],
+        "category_logits": [
+          80,
+          18
+        ],
+        "L_cat": 2.8149657249450684,
+        "weighted": 0.8444898128509521,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          16,
+          50,
+          900
+        ],
+        "category_logits": [
+          800,
+          18
+        ],
+        "L_cat": 2.863515615463257,
+        "weighted": 0.8590547442436218,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      16,
+      5,
+      900
+    ],
+    "scores": [
+      16,
+      5
+    ],
+    "trainer": {
+      "primary": 2.0729825496673584,
+      "auxiliary": 0.8590547442436218,
+      "shape": [],
+      "total": 2.932037353515625,
+      "source": "history",
+      "additions": 1
+    },
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "train"
+  },
+  {
+    "model": "CROWN-ATT",
+    "training": true,
+    "B": 4,
+    "C": 5,
+    "valid_history_lengths": [
+      50,
+      28,
+      11,
+      10
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          4,
+          5,
+          900
+        ],
+        "category_logits": [
+          20,
+          18
+        ],
+        "L_cat": 0.32055434584617615,
+        "weighted": 0.09616630524396896,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          4,
+          50,
+          900
+        ],
+        "category_logits": [
+          200,
+          18
+        ],
+        "L_cat": 0.26745736598968506,
+        "weighted": 0.08023720234632492,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      4,
+      5,
+      900
+    ],
+    "scores": [
+      4,
+      5
+    ],
+    "trainer": {
+      "primary": 1.7084698677062988,
+      "auxiliary": 0.08023720234632492,
+      "shape": [],
+      "total": 1.7887070178985596,
+      "source": "history",
+      "additions": 1
+    },
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "train"
+  },
+  {
+    "model": "CROWN-ATT",
+    "training": false,
+    "B": 16,
+    "C": 1,
+    "valid_history_lengths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      50,
+      50,
+      17,
+      17
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          16,
+          1,
+          900
+        ],
+        "category_logits": [
+          16,
+          18
+        ],
+        "L_cat": 0.5936734676361084,
+        "weighted": 0.1781020611524582,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          16,
+          50,
+          900
+        ],
+        "category_logits": [
+          800,
+          18
+        ],
+        "L_cat": 0.08938702940940857,
+        "weighted": 0.026816105470061302,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      16,
+      1,
+      900
+    ],
+    "scores": [
+      16,
+      1
+    ],
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "dev"
+  },
+  {
+    "model": "CROWN-ATT",
+    "training": false,
+    "B": 15,
+    "C": 1,
+    "valid_history_lengths": [
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          15,
+          1,
+          900
+        ],
+        "category_logits": [
+          15,
+          18
+        ],
+        "L_cat": 0.3370528519153595,
+        "weighted": 0.1011158674955368,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          15,
+          50,
+          900
+        ],
+        "category_logits": [
+          750,
+          18
+        ],
+        "L_cat": 0.2302519530057907,
+        "weighted": 0.06907559186220169,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      15,
+      1,
+      900
+    ],
+    "scores": [
+      15,
+      1
+    ],
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "dev"
+  },
+  {
+    "model": "CROWN-ATT",
+    "training": false,
+    "B": 16,
+    "C": 1,
+    "valid_history_lengths": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          16,
+          1,
+          900
+        ],
+        "category_logits": [
+          16,
+          18
+        ],
+        "L_cat": 0.0008400874794460833,
+        "weighted": 0.0002520262496545911,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          16,
+          50,
+          900
+        ],
+        "category_logits": [
+          800,
+          18
+        ],
+        "L_cat": 0.0002052697673207149,
+        "weighted": 6.158094038255513e-05,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      16,
+      1,
+      900
+    ],
+    "scores": [
+      16,
+      1
+    ],
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "test"
+  },
+  {
+    "model": "CROWN-ATT",
+    "training": false,
+    "B": 6,
+    "C": 1,
+    "valid_history_lengths": [
+      41,
+      41,
+      41,
+      41,
+      41,
+      41
+    ],
+    "news_calls": [
+      {
+        "site": "candidate",
+        "output": [
+          6,
+          1,
+          900
+        ],
+        "category_logits": [
+          6,
+          18
+        ],
+        "L_cat": 0.010155805386602879,
+        "weighted": 0.0030467414762824774,
+        "L_cat_shape": []
+      },
+      {
+        "site": "history",
+        "output": [
+          6,
+          50,
+          900
+        ],
+        "category_logits": [
+          300,
+          18
+        ],
+        "L_cat": 0.0004459000192582607,
+        "weighted": 0.00013377000868786126,
+        "L_cat_shape": []
+      }
+    ],
+    "user_output": [
+      6,
+      1,
+      900
+    ],
+    "scores": [
+      6,
+      1
+    ],
+    "variant": "ATT",
+    "seed": 0,
+    "phase": "test"
+  }
+]

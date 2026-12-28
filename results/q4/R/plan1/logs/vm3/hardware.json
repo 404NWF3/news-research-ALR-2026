@@ -1,0 +1,20 @@
+{
+  "session": "q4p1-0ffb71-vm3-t4",
+  "hardware": "Tesla T4 Standard",
+  "start_utc_seconds": 1798372118,
+  "initial_cu_balance": 154.24,
+  "cu_per_hour": 1.32,
+  "rate_source": "colab usage at 11:48 UTC with only this session active",
+  "tiers_tried": [
+    "G4",
+    "A100",
+    "L4",
+    "T4 High-RAM",
+    "T4"
+  ],
+  "stopped": true,
+  "end_utc_seconds": 1798389563,
+  "cleanup": "colab stop terminated session, no active sessions found on server",
+  "confirmed_absent_utc": "2026-12-27 16:39:24 UTC",
+  "balance_at_absence": 147.9
+}

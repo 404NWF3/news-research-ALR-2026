@@ -1,0 +1,32 @@
+{
+  "device": "Tesla T4",
+  "independent_dropout": true,
+  "resume": {
+    "name": "e04_s06000.pt",
+    "sha256": "5a11c8c96af43a0d9a440c10fcbcb774c3c5e5360e952d70a3be1440d11c6e29",
+    "bytes": 232310407,
+    "precision": "fp16",
+    "scaler": {
+      "scale": 65536.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 1708
+    },
+    "skipped_updates": 18,
+    "variant": "CROWN",
+    "seed": 0,
+    "epoch": 4,
+    "step": 6000,
+    "elapsed": 14059.893423285997
+  },
+  "settings": {
+    "R_CORE_SEEDS": "1",
+    "R_DIAG_SEEDS": "0",
+    "R_PRECISION": "fp16",
+    "R_EVAL_CACHE": "1",
+    "R_SAVE_INTERVAL": "1500"
+  },
+  "epoch": 6,
+  "early_stopping_epoch": 2
+}

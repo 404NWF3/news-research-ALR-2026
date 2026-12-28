@@ -1,0 +1,15 @@
+PASS author order and unique source keys, seed 0, 149116 train + 7849 valid, 73152 scorable test rows, byte-exact adapter recorded
+PASS pinned source, patch and frozen cache hashes, shared configuration and seed
+PASS archived GloVe and torchtext checksum, CRC and parser parity receipts
+Original package bytes and vector archives were checked on the VM. Local audit uses the receipts.
+PASS dev truth SHA-256 and support: 7849 rows, 289007 candidates, 11652 clicks
+PASS test truth SHA-256 and support: 73152 rows, 2740998 candidates, 111383 clicks
+PASS T4-1 ATT seed 0 first training forward [16,5], one weighted history category loss
+PARTIAL last batch entered 2000/14044 at 788.79 s. No validation, test result or verified checkpoint for this attempt.
+PASS mirrored training state ATT_0 epoch 1 step 14044 SHA-256
+PASS restart test on synthetic tensors and identical ATT first training trace on both T4s
+Verified completed tests: 0/15. No partial attempts are scored.
+ATT seeds without a verified local test [0, 1, 2, 3, 4]
+CROWN seeds without a verified local test [0, 1, 2, 3, 4]
+R-bypass seeds without a verified local test [0, 1, 2, 3, 4]
+Progress check only. Use r_verify.py for the full reproduction and Table A.

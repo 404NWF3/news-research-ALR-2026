@@ -10,3 +10,7 @@ p4/mind_utils/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+/.agents
+/.claude
+/aigc_workspace

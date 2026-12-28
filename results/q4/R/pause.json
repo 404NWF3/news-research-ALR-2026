@@ -1,0 +1,65 @@
+{
+  "session": "q4r-76984a-c4-t4",
+  "hardware": "Tesla T4 Standard",
+  "status": "paused by user during validation of ATT seed 0, epoch 1",
+  "checkpoint": "recovery/ATT_0.pt",
+  "checkpoint_metadata": {
+    "name": "e01_s14044.pt",
+    "sha256": "98928127d24b681e08006bb022b85ff9e97f66bb12d3b61ad1d6944a17f5b78b",
+    "bytes": 143657444,
+    "precision": "fp16",
+    "scaler": {
+      "scale": 16384.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 0
+    },
+    "skipped_updates": 8,
+    "variant": "ATT",
+    "seed": 0,
+    "epoch": 1,
+    "step": 14044,
+    "elapsed": 3658.9744364220005
+  },
+  "verification": {
+    "verified": true,
+    "parameters_and_buffers": 147,
+    "finite": true,
+    "adam_slots": 44,
+    "optimizer_updates": 14036,
+    "completed_training_epochs": 1,
+    "train_rows": 224692,
+    "loss": 1.6865375042343662,
+    "completed_validations": 0,
+    "completed_tests": 0,
+    "epoch": 1,
+    "step": 14044,
+    "precision": "fp16",
+    "scaler": {
+      "scale": 16384.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 0
+    },
+    "skipped_updates": 8,
+    "rng": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ],
+    "next_phase": "Validate epoch 1 on all R-valid candidates after replaying the loader. No repeated optimizer step.",
+    "sha256": "98928127d24b681e08006bb022b85ff9e97f66bb12d3b61ad1d6944a17f5b78b"
+  },
+  "completed_epochs": 1,
+  "completed_validations": 0,
+  "completed_tests": 0,
+  "validation_metrics": null,
+  "second_epoch_started": false,
+  "session_check": "colab stop returned Session terminated, colab sessions listed no GPU and one unrelated CPU runtime",
+  "confirmed_stopped_utc": "2026-12-26 15:16:36",
+  "resumed_from_step": 4500,
+  "formal_results_complete": false
+}

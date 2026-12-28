@@ -1,0 +1,22 @@
+{
+  "session": "q4p1-0ffb71-vm2-t4",
+  "hardware": "Tesla T4 Standard",
+  "start_utc_seconds": 1798352014,
+  "initial_cu_balance": 156.17,
+  "cu_per_hour": 1.32,
+  "rate_source": "colab usage at 06:13 UTC with only this session active",
+  "tiers_tried": [
+    "G4",
+    "A100",
+    "L4",
+    "T4 High-RAM",
+    "T4"
+  ],
+  "stopped": true,
+  "end_utc_seconds": 1798356137,
+  "end_bound": "last confirmed online, actual shutdown time unknown",
+  "cleanup": "colab sessions showed zero active sessions on server",
+  "confirmed_absent_utc": "2026-12-27 11:45:41 UTC",
+  "balance_at_absence": 154.24,
+  "interrupted": "CROWN seed 0 epoch 4, latest downloaded state at batch 6000"
+}

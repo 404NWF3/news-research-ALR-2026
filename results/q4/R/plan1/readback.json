@@ -1,0 +1,158 @@
+{
+  "route": "R",
+  "plan": 1,
+  "paired_seeds": [
+    0
+  ],
+  "full_five_seed_reproduction": false,
+  "commit": "d50aa15c4df65012d9ae9a265d5b13a75cc2b5d7",
+  "source": "MINDsmall_dev",
+  "impressions": 73152,
+  "candidates": 2740998,
+  "clicks": 111383,
+  "readers": 50000,
+  "all_labels_verified": true,
+  "all_source_keys_verified": true,
+  "inputs_sha256": {
+    "split_manifest.json": "8e147096d1401a84f238579d025f6612a16815e6da23db1e6f889384c9e50ba1",
+    "split_keys.csv": "e387cd8f457b40992ded58263ad798b25d7f8ab16a37e54125111fc0a1cd955b",
+    "cache.json": "7272ddbb0730a0e1265a5e262e868ecbf8f3f595c9c7e38b7e59f6ce1ef62074",
+    "test_truth.txt.gz": "e47e5f30ff49282bc1be5cd757af6c8ebcdde628550f358b03e390bb42bd3217",
+    "MINDsmall_dev/behaviors.tsv": "b6c460e33b1a8693252ded6e626da7d3ccf78920eea2ec11889020bb7d8443ef",
+    "test_truth_uncompressed": "0cc2aab32fe2bc34f936710800cec1e3d8d6081bb4e144fd58812d2617e216df",
+    "reconstructed_adapted_test": "7259ff69b5b7fcf01a855470012df8cdf88cf113a9c7c9887d9dd8e54bd15b19"
+  },
+  "models": {
+    "ATT": {
+      "variant": "ATT",
+      "seed": 0,
+      "impressions": 73152,
+      "candidates": 2740998,
+      "tied_impressions": 54,
+      "all_ranks_verified": true,
+      "all_candidate_keys_verified": true,
+      "raw_scores_verified": true,
+      "sha256": {
+        "test.json": "fe7b696cb7319aae5ee67b8373f98ad5c7cac25ef5749df524636e297d4c7415",
+        "verification.json": "3dfebf73edcb89adc8b8da1638dba8b6955e000ec3206baf2aebbce7651b5660",
+        "author_ranks.txt.gz": "a65af8aa38cdb4266a3fb0304d9396141c6d731ac4095d42bba5c9190dc485b7",
+        "predictions.csv.gz": "c1933d2db62bfdb833510fa57d56c8d9364bbcf7188898a55bd34ed67b43159c",
+        "per_impression.csv.gz": "7e26b607bc667bd94a669828191b17b02679dfa5ec84d86ca847546adbf5c62e",
+        "author_ranks_uncompressed": "a2bef85beddcd46eeed94df02453292ce81928c4b74a24b14bf6cb65cd6986b1",
+        "reconstructed_raw_scores_npy": "b4fd0d39e352d91dba1c0b8fc2f1acceebbb590cafcd19b239ed4fd5ec9c7569"
+      },
+      "author_metrics": {
+        "auc": 0.6673098098271185,
+        "mrr": 0.3156003157423721,
+        "ndcg5": 0.35194327234376976,
+        "ndcg10": 0.41416835665272617
+      },
+      "recomputed_metrics": {
+        "auc": 0.6673098098271185,
+        "mrr": 0.3156003157423721,
+        "ndcg5": 0.35194327234376976,
+        "ndcg10": 0.41416835665272617
+      },
+      "abs_errors": {
+        "auc": 0.0,
+        "mrr": 0.0,
+        "ndcg5": 0.0,
+        "ndcg10": 0.0
+      },
+      "max_abs_error": 0.0,
+      "exact_match": true,
+      "legacy_fsum_metrics": {
+        "auc": 0.6673098098271185,
+        "mrr": 0.3156003157423721,
+        "ndcg5": 0.35194327234376976,
+        "ndcg10": 0.41416835665272617
+      },
+      "legacy_abs_errors": {
+        "auc": 0.0,
+        "mrr": 0.0,
+        "ndcg5": 0.0,
+        "ndcg10": 0.0
+      },
+      "legacy_per_impression_max_abs_errors": {
+        "auc": 2.220446049250313e-16,
+        "mrr": 1.1102230246251565e-16,
+        "ndcg5": 0.0,
+        "ndcg10": 2.220446049250313e-16
+      },
+      "legacy_tolerance": 1e-10
+    },
+    "CROWN": {
+      "variant": "CROWN",
+      "seed": 0,
+      "impressions": 73152,
+      "candidates": 2740998,
+      "tied_impressions": 25,
+      "all_ranks_verified": true,
+      "all_candidate_keys_verified": true,
+      "raw_scores_verified": true,
+      "sha256": {
+        "test.json": "c456e95c66d76468c421803ae8a591b31016b1371da7cf863cc96fa920108a85",
+        "verification.json": "9deeaceaf17fc0927f066972e963403fa44fb409d9071de6bfd93b7be30fecd0",
+        "author_ranks.txt.gz": "cc886dd9bf5317bc33ca4e23dd1599394b59ab0c6ea19627a7405993ee09fbbb",
+        "predictions.csv.gz": "49952fdd1a699775483c110ad6a8f56cbc1bc993d7f1bf9fd7f32abba2e53bd9",
+        "per_impression.csv.gz": "5de0a29d6b95c336dd23d532112325997bbc2bc9cb523016f74cf81a539aabf5",
+        "author_ranks_uncompressed": "f61ac9937f12a869affa701bcbbdb671e5e63eba9d251f67fd828ee7a6548294",
+        "reconstructed_raw_scores_npy": "5dc094526422b55b6d6bc7bf64dd452d4211a0ddeee914122d8872a78921ce1b"
+      },
+      "author_metrics": {
+        "auc": 0.6719696737231855,
+        "mrr": 0.32472838111831903,
+        "ndcg5": 0.358331772762177,
+        "ndcg10": 0.42041481179771684
+      },
+      "recomputed_metrics": {
+        "auc": 0.6719696737231855,
+        "mrr": 0.32472838111831903,
+        "ndcg5": 0.358331772762177,
+        "ndcg10": 0.42041481179771684
+      },
+      "abs_errors": {
+        "auc": 0.0,
+        "mrr": 0.0,
+        "ndcg5": 0.0,
+        "ndcg10": 0.0
+      },
+      "max_abs_error": 0.0,
+      "exact_match": true,
+      "legacy_fsum_metrics": {
+        "auc": 0.6719696737231855,
+        "mrr": 0.32472838111831903,
+        "ndcg5": 0.358331772762177,
+        "ndcg10": 0.4204148117977168
+      },
+      "legacy_abs_errors": {
+        "auc": 0.0,
+        "mrr": 0.0,
+        "ndcg5": 0.0,
+        "ndcg10": 5.551115123125783e-17
+      },
+      "legacy_per_impression_max_abs_errors": {
+        "auc": 2.220446049250313e-16,
+        "mrr": 1.1102230246251565e-16,
+        "ndcg5": 0.0,
+        "ndcg10": 2.220446049250313e-16
+      },
+      "legacy_tolerance": 1e-10
+    }
+  },
+  "crown_minus_att": {
+    "auc": 0.004659863896066985,
+    "mrr": 0.009128065375946959,
+    "ndcg5": 0.006388500418407217,
+    "ndcg10": 0.00624645514499067
+  },
+  "max_abs_error": 0.0,
+  "exact_match": true,
+  "environment": {
+    "python": "3.13.15",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1"
+  },
+  "method": "Stable descending FP32 score, original index for ties, reciprocal-rank AUC, mean reciprocal rank of all clicks, binary nDCG, NumPy mean in original row order. Exact comparison to unrounded test.json. Separate legacy math.fsum residuals."
+}

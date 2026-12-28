@@ -1,0 +1,23 @@
+[
+  {
+    "epoch": 1,
+    "elapsed": 4237.202431176001,
+    "validation_seconds": 309.5830519660001,
+    "skipped_updates": 8,
+    "scaler": {
+      "scale": 16384.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 0
+    },
+    "cumulative_adam_steps": 14036,
+    "validation": {
+      "auc": 0.7101119761307706,
+      "mrr": 0.3646311698375061,
+      "ndcg5": 0.39954032924884125,
+      "ndcg10": 0.45352028156262786
+    },
+    "peak_bytes": 1691243520
+  }
+]

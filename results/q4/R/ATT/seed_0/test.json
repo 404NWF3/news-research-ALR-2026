@@ -1,0 +1,19 @@
+{
+  "variant": "ATT",
+  "seed": 0,
+  "best_epoch": 6,
+  "metrics": {
+    "auc": 0.6673098098271185,
+    "mrr": 0.3156003157423721,
+    "ndcg5": 0.35194327234376976,
+    "ndcg10": 0.41416835665272617
+  },
+  "seconds": 26887.466203565,
+  "test_seconds": 2640.243004357999,
+  "peak_cuda_bytes": 3962768384,
+  "peak_reserved_bytes": 5236588544,
+  "device": "Tesla T4",
+  "epochs": 6,
+  "test_candidates": 2740998,
+  "author_ranks_sha256": "a2bef85beddcd46eeed94df02453292ce81928c4b74a24b14bf6cb65cd6986b1"
+}

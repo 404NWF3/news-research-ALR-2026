@@ -1,0 +1,1 @@
+{"name": "e06_s14044.pt", "sha256": "714113407d11dbf78f7f9b954fbb1bc5b2b52a11dd39090d5dd883190fb5a426", "bytes": 193897199, "precision": "fp16", "scaler": {"scale": 32768.0, "growth_factor": 2.0, "backoff_factor": 0.5, "growth_interval": 2000, "_growth_tracker": 0}, "skipped_updates": 37, "variant": "ATT", "seed": 0, "epoch": 6, "step": 14044, "elapsed": 23894.387745027}

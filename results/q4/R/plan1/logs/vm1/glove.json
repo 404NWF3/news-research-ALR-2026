@@ -1,0 +1,60 @@
+{
+  "wheel": "torchtext-0.15.2-cp310-cp310-manylinux1_x86_64.whl",
+  "wheel_sha256": "d265a648722164043bd76e59a8d49a44a96a2f4f74e5e1f84801c047db9f20ce",
+  "torchtext": "0.15.2",
+  "torch": "2.14.1+cu130",
+  "source_sha256": "b9f7b09ad070f4e623dcbf1d06a71eb41a51ffc3073eb2bee100ec13dd1d7b0d",
+  "source": "torchtext/vocab/vectors.py",
+  "parser": "original _infer_shape, Vectors.cache parsing loop and GloVe constructor",
+  "omitted": [
+    "binary imports",
+    "TLS override",
+    "download",
+    "pickle cache"
+  ],
+  "max_vectors": 10000000000,
+  "fixture": {
+    "rows": 5,
+    "dim": 300,
+    "exact_vectors": true,
+    "exact_token_indices": true,
+    "exact_mean": true,
+    "cases": [
+      "header",
+      "utf8",
+      "nonbreaking_space",
+      "invalid_utf8",
+      "duplicate_token",
+      "missing"
+    ]
+  },
+  "archive_sha256": "f47355dd5b267bd10f08671e513790690233c76a9ffd73aa915d78f894a8912e",
+  "text_sha256": "3546fe00b5659a045c7fd9879b7a70f02985205c43f9b90bf9ea1434adc38db2",
+  "text_bytes": 5646239124,
+  "text_crc32": "11eb8e17",
+  "zip_crc_matches": true,
+  "shape": [
+    2196018,
+    300
+  ],
+  "text_rows": 2196018,
+  "last_token": "<unk>",
+  "loaded_tokens": 2196018,
+  "unique_tokens": 2196017,
+  "all_finite": true,
+  "sample_indices": {
+    ",": 0,
+    ".": 1,
+    "the": 2,
+    "-": 16,
+    "did": 127,
+    "tax": 1024,
+    "implications": 8192,
+    "13:40": 65536,
+    "smart-mouthed": 524288,
+    "wave-dancer": 1048576,
+    "Intervarsities": 2097152,
+    "<unk>": 2196017
+  },
+  "sample_max_abs_error": 0.0
+}

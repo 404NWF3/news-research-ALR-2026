@@ -1,0 +1,13 @@
+{
+  "precision": "fp16",
+  "independent_dropout": true,
+  "eval_cache": true,
+  "benchmark": null,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "numpy": "2.4.6",
+    "sklearn": "1.6.1",
+    "pyg": "2.8.0"
+  }
+}

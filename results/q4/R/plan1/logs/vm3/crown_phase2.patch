@@ -1,0 +1,135 @@
+--- a/config.py
++++ b/config.py
+@@ -171,9 +171,9 @@
+             ]   
+         else:
+             dataset_files = [
+-                self.train_root + '/news.tsv', self.train_root + '/behaviors.tsv', self.train_root + '/entity_embedding.vec', self.train_root + '/context_embedding.vec', 
+-                self.dev_root + '/news.tsv', self.dev_root + '/behaviors.tsv', self.dev_root + '/entity_embedding.vec', self.dev_root + '/context_embedding.vec', 
+-                self.test_root + '/news.tsv', self.test_root + '/behaviors.tsv', self.test_root + '/entity_embedding.vec', self.test_root + '/context_embedding.vec'
++                self.train_root + '/news.tsv', self.train_root + '/behaviors.tsv', 
++                self.dev_root + '/news.tsv', self.dev_root + '/behaviors.tsv', 
++                self.test_root + '/news.tsv', self.test_root + '/behaviors.tsv'
+             ]
+         if not all(list(map(os.path.exists, dataset_files))):
+             if self.dataset in ['adressa']:
+--- a/corpus.py
++++ b/corpus.py
+@@ -4,10 +4,8 @@
+ import gzip
+ import collections
+ import re
+-from nltk.tokenize import word_tokenize
+ # import torchtext
+ # torchtext.disable_torchtext_deprecation_warning()
+-from torchtext.vocab import GloVe
+ from config import Config
+ import torch
+ import numpy as np
+@@ -18,6 +16,10 @@
+         return True
+     except ValueError:
+         return False
++def word_tokenize(s):
++    from nltk.tokenize import word_tokenize as tokenize
++    return tokenize(s)
++
+ pat = re.compile(r"[\w]+|[.,!?;|]")
+ 
+ class Corpus:
+@@ -162,6 +164,7 @@
+                 json.dump(word_dict, vocabulary_f)
+ 
+             # 4. Glove word embedding
++            from r_glove import GloVe
+             if config.word_embedding_dim == 300:
+                 glove = GloVe(name='840B', dim=300, cache='../../glove', max_vectors=10000000000)
+             else:
+@@ -186,24 +189,7 @@
+             if config.dataset in ['mind']:
+                 entity_embedding_vectors = torch.zeros([len(entity_dict), config.entity_embedding_dim])
+                 context_embedding_vectors = torch.zeros([len(entity_dict), config.context_embedding_dim])
+-                for prefix in [config.train_root, config.dev_root, config.test_root]:
+-                    with open(os.path.join(prefix, 'entity_embedding.vec'), 'r', encoding='utf-8') as entity_f:
+-                        for line in entity_f:
+-                            if len(line.strip()) > 0:
+-                                terms = line.strip().split('\t')
+-                                assert len(terms) == config.entity_embedding_dim + 1, 'entity embedding dim does not match'
+-                                WikidataId = terms[0]
+-                                if WikidataId in entity_dict:
+-                                    entity_embedding_vectors[entity_dict[WikidataId]] = torch.FloatTensor(list(map(float, terms[1:])))
+-                for prefix in [config.train_root, config.dev_root, config.test_root]:
+-                    with open(os.path.join(prefix, 'context_embedding.vec'), 'r', encoding='utf-8') as context_f:
+-                        for line in context_f:
+-                            if len(line.strip()) > 0:
+-                                terms = line.strip().split('\t')
+-                                assert len(terms) == config.context_embedding_dim + 1, 'context embedding dim does not match'
+-                                WikidataId = terms[0]
+-                                if WikidataId in entity_dict:
+-                                    context_embedding_vectors[entity_dict[WikidataId]] = torch.FloatTensor(list(map(float, terms[1:])))
++                # Unused entity and context vectors remain zero.
+                 with open(entity_file, 'w', encoding='utf-8') as entity_f:
+                     json.dump(entity_dict, entity_f)
+                 with open(entity_embedding_file, 'wb') as entity_embedding_f:
+--- a/newsEncoders.py
++++ b/newsEncoders.py
+@@ -2,8 +2,6 @@
+ import pickle
+ import math
+ import numpy as np
+-from sklearn.manifold import TSNE
+-import matplotlib.pyplot as plt
+ import warnings
+ warnings.filterwarnings("ignore", category=FutureWarning)
+ import time
+@@ -16,8 +14,6 @@
+ from torch.nn import TransformerEncoder, TransformerEncoderLayer
+ from torch.nn.utils.rnn import pack_padded_sequence
+ from torch.nn.utils.rnn import pad_packed_sequence
+-from fastformer import FastformerEncoder
+-from transformers import RobertaConfig, RobertaModel, RobertaPreTrainedModel
+ from layers import Conv1D, Conv2D_Pool, MultiHeadAttention, Attention, ScaledDotProduct_CandidateAttention, CandidateAttention, ScaledDotProduct_Attention
+ 
+ 
+--- a/trainer.py
++++ b/trainer.py
+@@ -26,7 +26,7 @@
+         self.negative_sample_num = config.negative_sample_num
+         self.loss = self.negative_log_softmax if config.click_predictor in ['dot_product', 'mlp', 'FIM'] else self.negative_log_sigmoid
+         self.optimizer = optim.Adam(filter(lambda p: p.requires_grad, self.model.parameters()), lr=config.lr, weight_decay=config.weight_decay)
+-        self.scheduler = optim.lr_scheduler.ReduceLROnPlateau(self.optimizer, mode='max', factor=0.5, patience=3, verbose=True)
++        self.scheduler = optim.lr_scheduler.ReduceLROnPlateau(self.optimizer, mode='max', factor=0.5, patience=3)
+         self._dataset = config.dataset
+         self._corpus = corpus
+         self.train_dataset = Train_Dataset(corpus)
+@@ -114,6 +114,8 @@
+                 if model.user_encoder.auxiliary_loss is not None:
+                     user_encoder_auxiliary_loss = model.user_encoder.auxiliary_loss.mean()
+                     loss += user_encoder_auxiliary_loss
++                if hasattr(model, '_record_loss'):
++                    model._record_loss(logits, news_auxiliary_loss, loss)
+                 epoch_loss += float(loss) * user_ID.size(0)
+                 self.optimizer.zero_grad()
+                 loss.backward()
+--- a/userEncoders.py
++++ b/userEncoders.py
+@@ -7,7 +7,6 @@
+ from torch.nn.utils.rnn import pack_padded_sequence
+ from layers import MultiHeadAttention, Attention, ScaledDotProduct_CandidateAttention, CandidateAttention, GCN_, Conv1D
+ from newsEncoders import NewsEncoder
+-from torch_scatter import scatter_sum, scatter_softmax # need to be installed by following `https://pytorch-scatter.readthedocs.io/en/latest`
+ import numpy as np
+ import pickle
+ 
+--- a/util.py
++++ b/util.py
+@@ -51,6 +51,9 @@
+             scores[index: index+batch_size] = model(user_ID, user_category, user_subCategory, user_title_text, user_title_mask, user_title_entity, user_content_text, user_content_mask, user_content_entity, user_history_mask, user_history_graph, user_history_category_mask, user_history_category_indices, \
+                                                     news_category, news_subCategory, news_title_text, news_title_mask, news_title_entity, news_content_text, news_content_mask, news_content_entity).squeeze(dim=1) # [batch_size]
+             index += batch_size
++    if mode == 'test' and os.environ.get('R_SCORE_PATH'):
++        import numpy as np
++        np.save(os.environ['R_SCORE_PATH'], scores.detach().cpu().numpy(), allow_pickle=False)
+     scores = scores.tolist()
+     sub_scores = [[] for _ in range(indices[-1] + 1)]
+     for i, index in enumerate(indices):

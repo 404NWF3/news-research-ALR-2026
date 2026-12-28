@@ -1,0 +1,19 @@
+{
+  "variant": "CROWN",
+  "seed": 0,
+  "best_epoch": 6,
+  "metrics": {
+    "auc": 0.6719696737231855,
+    "mrr": 0.32472838111831903,
+    "ndcg5": 0.358331772762177,
+    "ndcg10": 0.42041481179771684
+  },
+  "seconds": 30383.967537235996,
+  "test_seconds": 4350.155872556001,
+  "peak_cuda_bytes": 3999555072,
+  "peak_reserved_bytes": 5280628736,
+  "device": "Tesla T4",
+  "epochs": 6,
+  "test_candidates": 2740998,
+  "author_ranks_sha256": "f61ac9937f12a869affa701bcbbdb671e5e63eba9d251f67fd828ee7a6548294"
+}
